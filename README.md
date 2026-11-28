@@ -15,63 +15,54 @@ Sistema de reservas e gestão para a pousada Casa Sete Mares.
 ## Pré-requisitos
 
 - Node.js 20+
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) rodando (para o Supabase local)
+- Um projeto no [Supabase](https://supabase.com/dashboard) (não usamos banco local)
 
-## Desenvolvimento local
+## Configuração
 
 ```bash
 npm install
-npm run db:start          # sobe o Supabase local (Docker); aplica migrations + seed
-npx supabase status       # mostra URL e Publishable key
-cp .env.local.example .env.local   # e preencha com os valores acima
-npm run dev               # http://localhost:3000
+cp .env.local.example .env.local   # preencha com Project Settings → API Keys
+npx supabase login                 # uma vez por máquina
+npx supabase link --project-ref <ref-do-projeto>   # pede a senha do banco
+npm run db:push                    # aplica as migrations no projeto
+npm run db:types                   # gera src/types/database.ts a partir do banco
+npm run dev                        # http://localhost:3000
 ```
 
-- Supabase Studio: http://127.0.0.1:54323
-- E-mails de teste (Mailpit): http://127.0.0.1:54324
+No painel do Supabase, em **Authentication → URL Configuration**:
+- Site URL: `http://localhost:3000` (em produção, o domínio real)
+- Redirect URLs: `http://localhost:3000/auth/callback` e `https://<seu-dominio>/auth/callback`
 
-### Usuários de teste (seed)
+Para criar o primeiro administrador, cadastre-se pelo site e promova a conta no SQL Editor:
 
-| E-mail                | Senha    | Papel |
-| --------------------- | -------- | ----- |
-| admin@example.com     | senha123 | admin |
-| hospede@example.com   | senha123 | guest |
+```sql
+update public.profiles set role = 'admin'
+where id = (select id from auth.users where email = 'voce@exemplo.com');
+```
 
 ### Scripts
 
-| Script              | O que faz                                              |
-| ------------------- | ------------------------------------------------------ |
-| `npm run db:start`  | Sobe o Supabase local                                  |
-| `npm run db:stop`   | Para o Supabase local                                  |
-| `npm run db:reset`  | Recria o banco local (migrations + `supabase/seed.sql`) |
-| `npm run db:types`  | Regenera `src/types/database.ts` a partir do banco local |
-| `npm run db:push`   | Aplica as migrations no projeto cloud vinculado        |
-| `npm run typecheck` | Checagem de tipos                                      |
+| Script                    | O que faz                                              |
+| ------------------------- | ------------------------------------------------------ |
+| `npm run db:new <nome>`   | Cria uma nova migration em `supabase/migrations/`      |
+| `npm run db:push`         | Aplica as migrations pendentes no projeto vinculado    |
+| `npm run db:types`        | Regenera `src/types/database.ts` a partir do projeto   |
+| `npm run typecheck`       | Checagem de tipos                                      |
 
 ### Alterando o banco
 
+Toda mudança de schema passa por uma migration versionada (não altere tabelas pelo painel):
+
 ```bash
-npx supabase migration new nome_da_mudanca   # cria supabase/migrations/<ts>_nome_da_mudanca.sql
-npm run db:reset                              # aplica localmente
-npm run db:types                              # atualiza os tipos
+npm run db:new nome_da_mudanca   # edite o .sql gerado
+npm run db:push
+npm run db:types
 ```
 
-## Supabase cloud
+### Dados de exemplo
 
-1. Crie um projeto em [supabase.com](https://supabase.com/dashboard).
-2. Vincule e envie as migrations (o seed **não** é aplicado):
-   ```bash
-   npx supabase login
-   npx supabase link --project-ref <ref-do-projeto>
-   npm run db:push
-   ```
-3. Em **Authentication → URL Configuration**, defina o Site URL e adicione
-   `https://<seu-dominio>/auth/callback` nas Redirect URLs.
-4. Configure `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` no ambiente de deploy.
-5. Promova o primeiro administrador pelo SQL Editor:
-   ```sql
-   update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'voce@exemplo.com');
-   ```
+`supabase/seed.sql` tem quartos e usuários de teste (senha fraca). O `db:push` **não** aplica o seed.
+Use apenas em projeto de desenvolvimento, colando o conteúdo no SQL Editor.
 
 > O `next build` pré-renderiza a home e `/quartos` com dados do banco, então o Supabase precisa estar acessível durante o build.
 

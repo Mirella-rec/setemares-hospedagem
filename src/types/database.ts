@@ -1,4 +1,4 @@
-// Tipos do banco. Regere com `npm run db:types` (requer `supabase start`).
+// Tipos do banco. Regere com `npm run db:types` (requer projeto vinculado: `supabase link`).
 // Versão inicial escrita à mão a partir de supabase/migrations/*_init_schema.sql.
 
 export type Json =
