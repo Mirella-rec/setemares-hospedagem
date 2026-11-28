@@ -12,12 +12,19 @@ const items = [
   { href: "/admin/hospedes", label: "Hóspedes", icon: Users },
 ] as const;
 
+/** Destaca o item ativo. Lê a URL: renderize dentro de <Suspense>. */
 export function AdminNav() {
-  const pathname = usePathname();
+  return <AdminNavLinks pathname={usePathname()} />;
+}
+
+/** Versão sem destaque, usada como fallback estático. */
+export function AdminNavLinks({ pathname }: { pathname: string | null }) {
   return (
     <nav className="flex gap-1 overflow-x-auto md:flex-col">
       {items.map(({ href, label, icon: Icon }) => {
-        const active = href === "/admin" ? pathname === href : pathname.startsWith(href);
+        const active =
+          pathname !== null &&
+          (href === "/admin" ? pathname === href : pathname.startsWith(href));
         return (
           <Link
             key={href}

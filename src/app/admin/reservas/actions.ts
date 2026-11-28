@@ -1,0 +1,83 @@
+"use server";
+
+import { refresh } from "next/cache";
+import { redirect } from "next/navigation";
+import { requireStaff } from "@/lib/auth";
+import { nightsBetween } from "@/lib/format";
+import { dbErrorMessage, zodErrorState, type FormState } from "@/lib/form-state";
+import { statusTransitions } from "@/lib/reservations";
+import { staffReservationSchema } from "@/lib/schemas";
+import { createClient } from "@/lib/supabase/server";
+
+export async function createReservation(_: FormState, formData: FormData): Promise<FormState> {
+  const user = await requireStaff();
+  const parsed = staffReservationSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) return zodErrorState(parsed.error);
+  const input = parsed.data;
+
+  const supabase = await createClient();
+  const { data: room } = await supabase
+    .from("rooms")
+    .select("status, room_types(capacity, base_price)")
+    .eq("id", input.room_id)
+    .single();
+
+  if (!room?.room_types) return { fieldErrors: { room_id: ["Quarto não encontrado"] } };
+  if (room.status !== "available") {
+    return { fieldErrors: { room_id: ["Este quarto está em manutenção ou inativo"] } };
+  }
+  if (input.adults + input.children > room.room_types.capacity) {
+    return {
+      fieldErrors: { adults: [`Capacidade máxima do quarto: ${room.room_types.capacity} pessoas`] },
+    };
+  }
+
+  const total =
+    input.total_amount ?? room.room_types.base_price * nightsBetween(input.check_in, input.check_out);
+
+  const { data, error } = await supabase
+    .from("reservations")
+    .insert({
+      guest_id: input.guest_id,
+      room_id: input.room_id,
+      check_in: input.check_in,
+      check_out: input.check_out,
+      adults: input.adults,
+      children: input.children,
+      total_amount: total,
+      status: input.status,
+      notes: input.notes,
+      created_by: user.id,
+    })
+    .select("id")
+    .single();
+
+  if (error) return { error: dbErrorMessage(error) };
+  redirect(`/admin/reservas/${data.id}`);
+}
+
+export async function updateReservationStatus(
+  id: string,
+  to: keyof typeof statusTransitions,
+): Promise<void> {
+  await requireStaff();
+  const transition = statusTransitions[to];
+  if (!transition) throw new Error("Status inválido");
+
+  const supabase = await createClient();
+  // O filtro por status de origem torna a transição atômica
+  const { data, error } = await supabase
+    .from("reservations")
+    .update({ status: to })
+    .eq("id", id)
+    .in("status", transition.from)
+    .select("id");
+
+  if (error) redirect(`/admin/reservas/${id}?erro=${encodeURIComponent(dbErrorMessage(error))}`);
+  if (!data?.length) {
+    redirect(
+      `/admin/reservas/${id}?erro=${encodeURIComponent("A reserva mudou de status. Atualize a página e tente novamente.")}`,
+    );
+  }
+  refresh();
+}

@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { Waves } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { requireStaff } from "@/lib/auth";
-import { AdminNav } from "./admin-nav";
+import { AdminNav, AdminNavLinks } from "./admin-nav";
 
 export const metadata: Metadata = {
   title: { default: "Painel", template: "%s · Painel Sete Mares" },
@@ -19,7 +19,9 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
           <Waves className="size-5 text-primary" aria-hidden />
           Sete Mares
         </Link>
-        <AdminNav />
+        <Suspense fallback={<AdminNavLinks pathname={null} />}>
+          <AdminNav />
+        </Suspense>
         <div className="mt-4 grid gap-1 border-t pt-4">
           <Link href="/" className={buttonVariants({ variant: "ghost", size: "sm", className: "justify-start" })}>
             Ver site

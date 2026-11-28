@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
 import { PageHeader } from "@/components/page-header";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatBRL, roomStatusLabel } from "@/lib/format";
@@ -16,7 +18,19 @@ export default async function AdminQuartosPage() {
 
   return (
     <>
-      <PageHeader title="Quartos" />
+      <PageHeader
+        title="Quartos"
+        actions={
+          <>
+            <Link href="/admin/quartos/tipos" className={buttonVariants({ variant: "outline" })}>
+              Tipos de quarto
+            </Link>
+            <Link href="/admin/quartos/novo" className={buttonVariants()}>
+              Novo quarto
+            </Link>
+          </>
+        }
+      />
       {error && <p className="text-destructive">{error.message}</p>}
       <Table>
         <TableHeader>
@@ -32,7 +46,11 @@ export default async function AdminQuartosPage() {
         <TableBody>
           {rooms?.map((room) => (
             <TableRow key={room.id}>
-              <TableCell className="font-medium">{room.number}</TableCell>
+              <TableCell className="font-medium">
+                <Link href={`/admin/quartos/${room.id}`} className="hover:underline">
+                  {room.number}
+                </Link>
+              </TableCell>
               <TableCell>{room.floor ?? "—"}</TableCell>
               <TableCell>{room.room_types?.name}</TableCell>
               <TableCell className="text-right tabular-nums">{room.room_types?.capacity}</TableCell>
@@ -46,6 +64,13 @@ export default async function AdminQuartosPage() {
               </TableCell>
             </TableRow>
           ))}
+          {rooms?.length === 0 && (
+            <TableRow>
+              <TableCell colSpan={6} className="text-center text-muted-foreground">
+                Nenhum quarto cadastrado.
+              </TableCell>
+            </TableRow>
+          )}
         </TableBody>
       </Table>
     </>

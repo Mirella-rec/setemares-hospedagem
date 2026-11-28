@@ -1,23 +1,55 @@
 import type { Metadata } from "next";
-import { Badge } from "@/components/ui/badge";
+import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button";
 import { PageHeader } from "@/components/page-header";
+import { ReservationStatusBadge } from "@/components/reservation-status-badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatBRL, formatDate, reservationStatusLabel } from "@/lib/format";
+import type { ReservationStatus } from "@/lib/reservations";
 import { createClient } from "@/lib/supabase/server";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Reservas" };
 
-export default async function AdminReservasPage() {
+const filters = ["pending", "confirmed", "checked_in", "checked_out", "cancelled"] as const;
+
+export default async function AdminReservasPage({ searchParams }: PageProps<"/admin/reservas">) {
+  const { status } = await searchParams;
+  const active = filters.find((f) => f === status) as ReservationStatus | undefined;
+
   const supabase = await createClient();
-  const { data: reservations, error } = await supabase
+  let query = supabase
     .from("reservations")
     .select("id, check_in, check_out, adults, children, total_amount, status, guests(full_name), rooms(number, room_types(name))")
     .order("check_in", { ascending: false })
-    .limit(100);
+    .limit(200);
+  if (active) query = query.eq("status", active);
+  const { data: reservations, error } = await query;
 
   return (
     <>
-      <PageHeader title="Reservas" description="Últimas 100 reservas" />
+      <PageHeader
+        title="Reservas"
+        actions={
+          <Link href="/admin/reservas/nova" className={buttonVariants()}>
+            Nova reserva
+          </Link>
+        }
+      />
+      <nav className="mb-4 flex flex-wrap gap-1 text-sm">
+        {[undefined, ...filters].map((f) => (
+          <Link
+            key={f ?? "todas"}
+            href={f ? `/admin/reservas?status=${f}` : "/admin/reservas"}
+            className={cn(
+              "rounded-md px-3 py-1.5 text-muted-foreground hover:bg-muted",
+              active === f && "bg-muted font-medium text-foreground",
+            )}
+          >
+            {f ? reservationStatusLabel[f] : "Todas"}
+          </Link>
+        ))}
+      </nav>
       {error && <p className="text-destructive">{error.message}</p>}
       <Table>
         <TableHeader>
@@ -34,7 +66,11 @@ export default async function AdminReservasPage() {
         <TableBody>
           {reservations?.map((r) => (
             <TableRow key={r.id}>
-              <TableCell className="font-medium">{r.guests?.full_name}</TableCell>
+              <TableCell className="font-medium">
+                <Link href={`/admin/reservas/${r.id}`} className="hover:underline">
+                  {r.guests?.full_name}
+                </Link>
+              </TableCell>
               <TableCell>
                 {r.rooms?.number} <span className="text-muted-foreground">· {r.rooms?.room_types?.name}</span>
               </TableCell>
@@ -43,9 +79,7 @@ export default async function AdminReservasPage() {
               <TableCell className="text-right tabular-nums">{r.adults + r.children}</TableCell>
               <TableCell className="text-right tabular-nums">{formatBRL(r.total_amount)}</TableCell>
               <TableCell>
-                <Badge variant={r.status === "cancelled" ? "destructive" : "secondary"}>
-                  {reservationStatusLabel[r.status]}
-                </Badge>
+                <ReservationStatusBadge status={r.status} />
               </TableCell>
             </TableRow>
           ))}
