@@ -59,10 +59,10 @@ npm run db:push
 npm run db:types
 ```
 
-### Dados de exemplo
+### Dados iniciais
 
-`supabase/seed.sql` tem quartos e usuários de teste (senha fraca). O `db:push` **não** aplica o seed.
-Use apenas em projeto de desenvolvimento, colando o conteúdo no SQL Editor.
+`supabase/seed.sql` cria os tipos de quarto e os quartos iniciais. O `db:push` **não** aplica o seed:
+ajuste os valores e cole o conteúdo no SQL Editor uma única vez.
 
 > O `next build` pré-renderiza a home e `/quartos` com dados do banco, então o Supabase precisa estar acessível durante o build.
 
