@@ -25,7 +25,7 @@ export async function reserveAction(formData: FormData) {
     p_check_out: input.check_out,
     p_adults: input.adults,
     p_children: input.children,
-    p_notes: input.notes ?? null,
+    p_notes: input.notes,
   });
 
   if (error) {

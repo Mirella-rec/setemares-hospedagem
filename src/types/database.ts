@@ -1,295 +1,421 @@
-// Tipos do banco. Regere com `npm run db:types` (requer projeto vinculado: `supabase link`).
-// Versão inicial escrita à mão a partir de supabase/migrations/*_init_schema.sql.
-
 export type Json =
   | string
   | number
   | boolean
   | null
   | { [key: string]: Json | undefined }
-  | Json[];
+  | Json[]
 
 export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: "17.1"
+  }
   public: {
     Tables: {
-      profiles: {
-        Row: {
-          id: string;
-          full_name: string | null;
-          phone: string | null;
-          role: Database["public"]["Enums"]["user_role"];
-          created_at: string;
-          updated_at: string;
-        };
-        Insert: {
-          id: string;
-          full_name?: string | null;
-          phone?: string | null;
-          role?: Database["public"]["Enums"]["user_role"];
-          created_at?: string;
-          updated_at?: string;
-        };
-        Update: {
-          id?: string;
-          full_name?: string | null;
-          phone?: string | null;
-          role?: Database["public"]["Enums"]["user_role"];
-          created_at?: string;
-          updated_at?: string;
-        };
-        Relationships: [];
-      };
-      room_types: {
-        Row: {
-          id: string;
-          name: string;
-          description: string | null;
-          capacity: number;
-          base_price: number;
-          photos: string[];
-          active: boolean;
-          created_at: string;
-          updated_at: string;
-        };
-        Insert: {
-          id?: string;
-          name: string;
-          description?: string | null;
-          capacity: number;
-          base_price: number;
-          photos?: string[];
-          active?: boolean;
-          created_at?: string;
-          updated_at?: string;
-        };
-        Update: {
-          id?: string;
-          name?: string;
-          description?: string | null;
-          capacity?: number;
-          base_price?: number;
-          photos?: string[];
-          active?: boolean;
-          created_at?: string;
-          updated_at?: string;
-        };
-        Relationships: [];
-      };
-      rooms: {
-        Row: {
-          id: string;
-          number: string;
-          room_type_id: string;
-          floor: number | null;
-          status: Database["public"]["Enums"]["room_status"];
-          notes: string | null;
-          created_at: string;
-          updated_at: string;
-        };
-        Insert: {
-          id?: string;
-          number: string;
-          room_type_id: string;
-          floor?: number | null;
-          status?: Database["public"]["Enums"]["room_status"];
-          notes?: string | null;
-          created_at?: string;
-          updated_at?: string;
-        };
-        Update: {
-          id?: string;
-          number?: string;
-          room_type_id?: string;
-          floor?: number | null;
-          status?: Database["public"]["Enums"]["room_status"];
-          notes?: string | null;
-          created_at?: string;
-          updated_at?: string;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "rooms_room_type_id_fkey";
-            columns: ["room_type_id"];
-            isOneToOne: false;
-            referencedRelation: "room_types";
-            referencedColumns: ["id"];
-          },
-        ];
-      };
       guests: {
         Row: {
-          id: string;
-          profile_id: string | null;
-          full_name: string;
-          document: string | null;
-          email: string | null;
-          phone: string | null;
-          birth_date: string | null;
-          notes: string | null;
-          created_at: string;
-          updated_at: string;
-        };
+          birth_date: string | null
+          created_at: string
+          document: string | null
+          email: string | null
+          full_name: string
+          id: string
+          notes: string | null
+          phone: string | null
+          profile_id: string | null
+          updated_at: string
+        }
         Insert: {
-          id?: string;
-          profile_id?: string | null;
-          full_name: string;
-          document?: string | null;
-          email?: string | null;
-          phone?: string | null;
-          birth_date?: string | null;
-          notes?: string | null;
-          created_at?: string;
-          updated_at?: string;
-        };
+          birth_date?: string | null
+          created_at?: string
+          document?: string | null
+          email?: string | null
+          full_name: string
+          id?: string
+          notes?: string | null
+          phone?: string | null
+          profile_id?: string | null
+          updated_at?: string
+        }
         Update: {
-          id?: string;
-          profile_id?: string | null;
-          full_name?: string;
-          document?: string | null;
-          email?: string | null;
-          phone?: string | null;
-          birth_date?: string | null;
-          notes?: string | null;
-          created_at?: string;
-          updated_at?: string;
-        };
+          birth_date?: string | null
+          created_at?: string
+          document?: string | null
+          email?: string | null
+          full_name?: string
+          id?: string
+          notes?: string | null
+          phone?: string | null
+          profile_id?: string | null
+          updated_at?: string
+        }
         Relationships: [
           {
-            foreignKeyName: "guests_profile_id_fkey";
-            columns: ["profile_id"];
-            isOneToOne: true;
-            referencedRelation: "profiles";
-            referencedColumns: ["id"];
+            foreignKeyName: "guests_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
-        ];
-      };
+        ]
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          full_name: string | null
+          id: string
+          phone: string | null
+          role: Database["public"]["Enums"]["user_role"]
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          full_name?: string | null
+          id: string
+          phone?: string | null
+          role?: Database["public"]["Enums"]["user_role"]
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          full_name?: string | null
+          id?: string
+          phone?: string | null
+          role?: Database["public"]["Enums"]["user_role"]
+          updated_at?: string
+        }
+        Relationships: []
+      }
       reservations: {
         Row: {
-          id: string;
-          room_id: string;
-          guest_id: string;
-          check_in: string;
-          check_out: string;
-          stay: unknown;
-          adults: number;
-          children: number;
-          total_amount: number;
-          status: Database["public"]["Enums"]["reservation_status"];
-          notes: string | null;
-          created_by: string | null;
-          created_at: string;
-          updated_at: string;
-        };
+          adults: number
+          check_in: string
+          check_out: string
+          children: number
+          created_at: string
+          created_by: string | null
+          guest_id: string
+          id: string
+          notes: string | null
+          room_id: string
+          status: Database["public"]["Enums"]["reservation_status"]
+          stay: unknown
+          total_amount: number
+          updated_at: string
+        }
         Insert: {
-          id?: string;
-          room_id: string;
-          guest_id: string;
-          check_in: string;
-          check_out: string;
-          adults?: number;
-          children?: number;
-          total_amount?: number;
-          status?: Database["public"]["Enums"]["reservation_status"];
-          notes?: string | null;
-          created_by?: string | null;
-          created_at?: string;
-          updated_at?: string;
-        };
+          adults?: number
+          check_in: string
+          check_out: string
+          children?: number
+          created_at?: string
+          created_by?: string | null
+          guest_id: string
+          id?: string
+          notes?: string | null
+          room_id: string
+          status?: Database["public"]["Enums"]["reservation_status"]
+          stay?: unknown
+          total_amount?: number
+          updated_at?: string
+        }
         Update: {
-          id?: string;
-          room_id?: string;
-          guest_id?: string;
-          check_in?: string;
-          check_out?: string;
-          adults?: number;
-          children?: number;
-          total_amount?: number;
-          status?: Database["public"]["Enums"]["reservation_status"];
-          notes?: string | null;
-          created_by?: string | null;
-          created_at?: string;
-          updated_at?: string;
-        };
+          adults?: number
+          check_in?: string
+          check_out?: string
+          children?: number
+          created_at?: string
+          created_by?: string | null
+          guest_id?: string
+          id?: string
+          notes?: string | null
+          room_id?: string
+          status?: Database["public"]["Enums"]["reservation_status"]
+          stay?: unknown
+          total_amount?: number
+          updated_at?: string
+        }
         Relationships: [
           {
-            foreignKeyName: "reservations_room_id_fkey";
-            columns: ["room_id"];
-            isOneToOne: false;
-            referencedRelation: "rooms";
-            referencedColumns: ["id"];
+            foreignKeyName: "reservations_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "reservations_guest_id_fkey";
-            columns: ["guest_id"];
-            isOneToOne: false;
-            referencedRelation: "guests";
-            referencedColumns: ["id"];
+            foreignKeyName: "reservations_guest_id_fkey"
+            columns: ["guest_id"]
+            isOneToOne: false
+            referencedRelation: "guests"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "reservations_created_by_fkey";
-            columns: ["created_by"];
-            isOneToOne: false;
-            referencedRelation: "profiles";
-            referencedColumns: ["id"];
+            foreignKeyName: "reservations_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "rooms"
+            referencedColumns: ["id"]
           },
-        ];
-      };
-    };
+        ]
+      }
+      room_types: {
+        Row: {
+          active: boolean
+          base_price: number
+          capacity: number
+          created_at: string
+          description: string | null
+          id: string
+          name: string
+          photos: string[]
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          base_price: number
+          capacity: number
+          created_at?: string
+          description?: string | null
+          id?: string
+          name: string
+          photos?: string[]
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          base_price?: number
+          capacity?: number
+          created_at?: string
+          description?: string | null
+          id?: string
+          name?: string
+          photos?: string[]
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      rooms: {
+        Row: {
+          created_at: string
+          floor: number | null
+          id: string
+          notes: string | null
+          number: string
+          room_type_id: string
+          status: Database["public"]["Enums"]["room_status"]
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          floor?: number | null
+          id?: string
+          notes?: string | null
+          number: string
+          room_type_id: string
+          status?: Database["public"]["Enums"]["room_status"]
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          floor?: number | null
+          id?: string
+          notes?: string | null
+          number?: string
+          room_type_id?: string
+          status?: Database["public"]["Enums"]["room_status"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "rooms_room_type_id_fkey"
+            columns: ["room_type_id"]
+            isOneToOne: false
+            referencedRelation: "room_types"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+    }
     Views: {
-      [_ in never]: never;
-    };
+      [_ in never]: never
+    }
     Functions: {
       available_room_types: {
-        Args: { p_check_in: string; p_check_out: string; p_guests?: number };
+        Args: { p_check_in: string; p_check_out: string; p_guests?: number }
         Returns: {
-          id: string;
-          name: string;
-          description: string | null;
-          capacity: number;
-          base_price: number;
-          photos: string[];
-          available_rooms: number;
-          nights: number;
-          total_price: number;
-        }[];
-      };
+          available_rooms: number
+          base_price: number
+          capacity: number
+          description: string
+          id: string
+          name: string
+          nights: number
+          photos: string[]
+          total_price: number
+        }[]
+      }
       create_reservation: {
         Args: {
-          p_room_type_id: string;
-          p_check_in: string;
-          p_check_out: string;
-          p_adults?: number;
-          p_children?: number;
-          p_notes?: string | null;
-        };
-        Returns: string;
-      };
-      is_admin: { Args: never; Returns: boolean };
-      is_staff: { Args: never; Returns: boolean };
-    };
+          p_adults?: number
+          p_check_in: string
+          p_check_out: string
+          p_children?: number
+          p_notes?: string
+          p_room_type_id: string
+        }
+        Returns: string
+      }
+      is_admin: { Args: never; Returns: boolean }
+      is_staff: { Args: never; Returns: boolean }
+    }
     Enums: {
-      user_role: "admin" | "staff" | "guest";
-      room_status: "available" | "maintenance" | "inactive";
       reservation_status:
         | "pending"
         | "confirmed"
         | "checked_in"
         | "checked_out"
-        | "cancelled";
-    };
+        | "cancelled"
+      room_status: "available" | "maintenance" | "inactive"
+      user_role: "admin" | "staff" | "guest"
+    }
     CompositeTypes: {
-      [_ in never]: never;
-    };
-  };
-};
+      [_ in never]: never
+    }
+  }
+}
 
-type PublicSchema = Database["public"];
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
 
-export type Tables<T extends keyof PublicSchema["Tables"]> =
-  PublicSchema["Tables"][T]["Row"];
-export type TablesInsert<T extends keyof PublicSchema["Tables"]> =
-  PublicSchema["Tables"][T]["Insert"];
-export type TablesUpdate<T extends keyof PublicSchema["Tables"]> =
-  PublicSchema["Tables"][T]["Update"];
-export type Enums<T extends keyof PublicSchema["Enums"]> =
-  PublicSchema["Enums"][T];
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R
+      }
+      ? R
+      : never
+    : never
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I
+      }
+      ? I
+      : never
+    : never
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U
+      }
+      ? U
+      : never
+    : never
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never) = never,
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+    : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never) = never,
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+    : never
+
+export const Constants = {
+  public: {
+    Enums: {
+      reservation_status: [
+        "pending",
+        "confirmed",
+        "checked_in",
+        "checked_out",
+        "cancelled",
+      ],
+      room_status: ["available", "maintenance", "inactive"],
+      user_role: ["admin", "staff", "guest"],
+    },
+  },
+} as const

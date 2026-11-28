@@ -7,8 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "db:types": "supabase gen types typescript --linked --schema public > src/types/database.ts",
-    "db:push": "supabase db push --linked",
+    "db:types": "supabase gen types typescript --remote --schema public > src/types/database.ts",
+    "db:push": "supabase db push --remote",
     "typecheck": "tsc --noEmit",
     "db:new": "supabase migration new"
   },
