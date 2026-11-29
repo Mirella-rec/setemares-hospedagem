@@ -41,6 +41,10 @@ export function CalendarPopover({ anchor }: { anchor: React.RefObject<HTMLElemen
       title="Quando você vem?"
       description={description}
       mobile="full"
+      initialFocus={() =>
+        document.querySelector<HTMLElement>('[data-date][aria-pressed="true"]') ??
+        document.querySelector<HTMLElement>("[data-date]:not([aria-disabled])")
+      }
     >
       {state.open === "calendar" && <CalendarBody />}
     </ResponsivePanel>

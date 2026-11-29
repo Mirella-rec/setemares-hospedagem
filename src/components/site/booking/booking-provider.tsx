@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, use, useEffect, useMemo, useReducer, useRef } from "react";
+import { createContext, use, useEffect, useMemo, useReducer } from "react";
 import { todayISO } from "@/lib/format";
 import { isISODate } from "@/lib/pricing";
 
@@ -15,6 +15,8 @@ export type BookingState = {
   open: Panel;
   /** Ao abrir o calendário pela barra, qual campo originou (para o foco voltar a ele). */
   origin: HTMLElement | null;
+  /** true depois de restaurar a busca da URL/localStorage (antes disso não salvamos nada). */
+  ready: boolean;
 };
 
 type Action =
@@ -34,6 +36,7 @@ const initial: BookingState = {
   coupon: "",
   open: null,
   origin: null,
+  ready: false,
 };
 
 function reducer(state: BookingState, action: Action): BookingState {
@@ -47,7 +50,7 @@ function reducer(state: BookingState, action: Action): BookingState {
     case "open":
       return { ...state, open: action.panel, origin: action.origin ?? (action.panel ? state.origin : null) };
     case "hydrate":
-      return { ...state, ...action.state };
+      return { ...state, ...action.state, ready: true };
   }
 }
 
@@ -76,10 +79,14 @@ function fromUrl(params: URLSearchParams, settings: BookingSettings): Partial<Bo
     out.checkIn = checkIn;
     if (checkOut && isISODate(checkOut) && checkOut > checkIn) out.checkOut = checkOut;
   }
-  const adults = Number(params.get("adultos") ?? params.get("guests"));
-  const children = Number(params.get("criancas"));
-  if (adults >= 1) out.adults = Math.min(adults, settings.maxGuests);
-  if (children >= 0 && (out.adults ?? 2) + children <= settings.maxGuests) out.children = children || 0;
+  const adultsParam = params.get("adultos") ?? params.get("guests");
+  const childrenParam = params.get("criancas");
+  const adults = Number(adultsParam);
+  const children = Number(childrenParam);
+  if (adultsParam && Number.isInteger(adults) && adults >= 1) out.adults = Math.min(adults, settings.maxGuests);
+  if (childrenParam && Number.isInteger(children) && children >= 0 && (out.adults ?? 2) + children <= settings.maxGuests) {
+    out.children = children;
+  }
   const coupon = params.get("cupom");
   if (coupon) out.coupon = coupon.toUpperCase().slice(0, 20);
   return out;
@@ -93,7 +100,6 @@ export function BookingProvider({
   children: React.ReactNode;
 }) {
   const [state, dispatch] = useReducer(reducer, initial);
-  const hydrated = useRef(false);
 
   // Estado inicial: URL (links de campanha) tem prioridade; senão, a última busca salva
   useEffect(() => {
@@ -108,12 +114,11 @@ export function BookingProvider({
       }
     }
     dispatch({ type: "hydrate", state: restored });
-    hydrated.current = true;
   }, [settings]);
 
   // Sincroniza a busca com a URL (sem navegação) e guarda as preferências
   useEffect(() => {
-    if (!hydrated.current) return;
+    if (!state.ready) return;
     const params = new URLSearchParams(window.location.search);
     for (const k of ["in", "out", "adultos", "criancas", "cupom", "check_in", "check_out", "guests"]) params.delete(k);
     if (state.checkIn) params.set("in", state.checkIn);
@@ -131,7 +136,7 @@ export function BookingProvider({
     } catch {
       // ignora
     }
-  }, [state.checkIn, state.checkOut, state.adults, state.children, state.coupon]);
+  }, [state.ready, state.checkIn, state.checkOut, state.adults, state.children, state.coupon]);
 
   const value = useMemo<BookingContextValue>(
     () => ({

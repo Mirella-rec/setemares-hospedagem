@@ -1,29 +1,14 @@
-import { Cormorant_Garamond, Jost } from "next/font/google";
 import { BookingProvider } from "@/components/site/booking/booking-provider";
 import { Header } from "@/components/site/header";
 import { site } from "@/content/site";
 import { getCatalog } from "@/lib/catalog";
 import { waLink } from "@/lib/whatsapp";
-import { cn } from "@/lib/utils";
-
-const serif = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
-});
-
-const sans = Jost({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  variable: "--font-jost",
-});
 
 export default async function PublicLayout({ children }: LayoutProps<"/">) {
   const { ctx } = await getCatalog();
 
   return (
-    <div className={cn("site flex flex-1 flex-col bg-paper font-site text-ink antialiased", serif.variable, sans.variable)}>
+    <div className="site flex flex-1 flex-col bg-paper font-site text-ink antialiased">
       <BookingProvider settings={{ maxGuests: ctx.settings.maxGuests }}>
         <Header />
         <main className="flex-1">{children}</main>

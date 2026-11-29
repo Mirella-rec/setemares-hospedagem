@@ -19,6 +19,8 @@ type Props = {
   className?: string;
   /** No celular: tela cheia (calendário) ou bottom sheet (hóspedes). */
   mobile?: "full" | "sheet";
+  /** Elemento que recebe o foco ao abrir (padrão: primeiro focável). */
+  initialFocus?: () => HTMLElement | null;
 };
 
 const closeButton =
@@ -38,9 +40,11 @@ export function ResponsivePanel({
   children,
   className,
   mobile = "sheet",
+  initialFocus,
 }: Props) {
   const isMobile = useMediaQuery(MOBILE_QUERY);
   const finalFocus = returnFocus ? { current: returnFocus } : true;
+  const firstFocus = initialFocus ? () => initialFocus() ?? true : true;
 
   if (isMobile) {
     return (
@@ -48,6 +52,7 @@ export function ResponsivePanel({
         <Dialog.Portal>
           <Dialog.Backdrop className="site fixed inset-0 z-50 bg-ink/45 animate-fade-in" />
           <Dialog.Popup
+            initialFocus={firstFocus}
             finalFocus={finalFocus}
             className={cn(
               "site fixed z-50 flex flex-col bg-white font-site text-ink outline-none",
@@ -79,6 +84,7 @@ export function ResponsivePanel({
       <Popover.Portal>
         <Popover.Positioner anchor={anchor} side="bottom" align="start" sideOffset={10} collisionPadding={16} className="z-50">
           <Popover.Popup
+            initialFocus={firstFocus}
             finalFocus={finalFocus}
             className={cn(
               "site bg-white px-[26px] pb-[18px] pt-[22px] font-site text-ink shadow-pop outline-none animate-pop-in",

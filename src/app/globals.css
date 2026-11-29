@@ -128,6 +128,12 @@
     @apply font-sans;
   }
 }
+/* Fontes do site: "inline" porque as variáveis do next/font só existem no wrapper .site */
+@theme inline {
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-site: var(--font-jost), system-ui, sans-serif;
+}
+
 /* =============================================================================
    Site público — "pousada boutique"
    Tokens da especificação. "forest" corresponde ao --green do documento
@@ -148,9 +154,6 @@
   --color-wa: #25d366;
   --color-err: #a3261c;
   --color-ok: #2e7d4f;
-
-  --font-serif: var(--font-cormorant), Georgia, serif;
-  --font-site: var(--font-jost), system-ui, sans-serif;
 
   /* Breakpoints da especificação: ≤760 mobile, ≤1080 menu hambúrguer, ≤1180 header compacto */
   --breakpoint-tab: 761px;
