@@ -89,7 +89,11 @@ function CalendarBody() {
   function select(date: string) {
     const next = nextSelection(date, state.checkIn, state.checkOut);
     setDates(next.checkIn, next.checkOut);
-    if (next.checkOut) close(); // intervalo completo: fecha e atualiza o resumo
+    // Intervalo completo: fecha (ou volta ao modal, se veio do "Alterar")
+    if (next.checkOut) {
+      if (state.resume) open("modal", state.origin);
+      else close();
+    }
   }
 
   function onKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {

@@ -17,13 +17,15 @@ export type BookingState = {
   origin: HTMLElement | null;
   /** true depois de restaurar a busca da URL/localStorage (antes disso não salvamos nada). */
   ready: boolean;
+  /** Calendário aberto pelo "Alterar" do modal: ao concluir as datas, volta ao modal. */
+  resume: boolean;
 };
 
 type Action =
   | { type: "dates"; checkIn: string | null; checkOut: string | null }
   | { type: "guests"; adults: number; children: number }
   | { type: "coupon"; coupon: string }
-  | { type: "open"; panel: Panel; origin?: HTMLElement | null }
+  | { type: "open"; panel: Panel; origin?: HTMLElement | null; resume?: boolean }
   | { type: "hydrate"; state: Partial<BookingState> };
 
 export type BookingSettings = { maxGuests: number };
@@ -37,6 +39,7 @@ const initial: BookingState = {
   open: null,
   origin: null,
   ready: false,
+  resume: false,
 };
 
 function reducer(state: BookingState, action: Action): BookingState {
@@ -48,7 +51,12 @@ function reducer(state: BookingState, action: Action): BookingState {
     case "coupon":
       return { ...state, coupon: action.coupon.toUpperCase().replace(/\s+/g, "") };
     case "open":
-      return { ...state, open: action.panel, origin: action.origin ?? (action.panel ? state.origin : null) };
+      return {
+        ...state,
+        open: action.panel,
+        origin: action.origin ?? (action.panel ? state.origin : null),
+        resume: action.resume ?? (action.panel === "calendar" ? false : state.resume),
+      };
     case "hydrate":
       return { ...state, ...action.state, ready: true };
   }
@@ -60,7 +68,7 @@ type BookingContextValue = {
   setDates: (checkIn: string | null, checkOut: string | null) => void;
   setGuests: (adults: number, children: number) => void;
   setCoupon: (coupon: string) => void;
-  open: (panel: Exclude<Panel, null>, origin?: HTMLElement | null) => void;
+  open: (panel: Exclude<Panel, null>, origin?: HTMLElement | null, opts?: { resume?: boolean }) => void;
   close: () => void;
   /** "Reservar": abre o calendário se faltam datas, senão o modal. */
   reserve: (origin?: HTMLElement | null) => void;
@@ -145,14 +153,23 @@ export function BookingProvider({
       setDates: (checkIn, checkOut) => dispatch({ type: "dates", checkIn, checkOut }),
       setGuests: (adults, children) => dispatch({ type: "guests", adults, children }),
       setCoupon: (coupon) => dispatch({ type: "coupon", coupon }),
-      open: (panel, origin) => dispatch({ type: "open", panel, origin }),
+      open: (panel, origin, opts) => dispatch({ type: "open", panel, origin, resume: opts?.resume }),
       close: () => dispatch({ type: "open", panel: null }),
-      reserve: (origin) =>
-        dispatch({
-          type: "open",
-          panel: state.checkIn && state.checkOut ? "modal" : "calendar",
-          origin,
-        }),
+      reserve: (origin) => {
+        if (state.checkIn && state.checkOut) {
+          dispatch({ type: "open", panel: "modal", origin });
+          return;
+        }
+        // Sem datas: leva até a barra de busca e abre o calendário ancorado nela
+        const bar = document.getElementById("busca");
+        const rect = bar?.getBoundingClientRect();
+        if (bar && rect && (rect.top < 80 || rect.bottom > window.innerHeight)) {
+          bar.scrollIntoView({ behavior: "smooth", block: "center" });
+          window.setTimeout(() => dispatch({ type: "open", panel: "calendar", origin }), 450);
+        } else {
+          dispatch({ type: "open", panel: "calendar", origin });
+        }
+      },
     }),
     [state, settings],
   );

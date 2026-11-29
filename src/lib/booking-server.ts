@@ -50,6 +50,12 @@ export type QuoteOption = {
   slug: string;
   name: string;
   capacity: number;
+  description: string | null;
+  beds: string | null;
+  areaM2: number | null;
+  highlight: string | null;
+  badge: string | null;
+  photo: string | null;
   available: boolean;
   unitsLeft: number;
   /** Motivo de indisponibilidade/bloqueio (capacidade, estadia mínima, esgotado). */
@@ -85,6 +91,12 @@ export async function getQuoteOptions(req: QuoteRequest): Promise<QuoteResponse>
       slug: acc.slug,
       name: acc.name,
       capacity: acc.capacity,
+      description: acc.description,
+      beds: acc.beds,
+      areaM2: acc.areaM2,
+      highlight: acc.highlight,
+      badge: acc.badge,
+      photo: acc.photos[0] ?? null,
       available: reason === null,
       unitsLeft: free.length,
       reason,
@@ -163,6 +175,13 @@ export async function createBooking(req: BookingRequest): Promise<BookingRespons
   // Libera pedidos vencidos antes de procurar quarto (o cron roda a cada 5 min)
   await db.rpc("expire_stale_reservations");
 
+  // Disponibilidade antes de gravar qualquer coisa
+  const occupied = await getOccupancy(req.checkIn, req.checkOut);
+  const free = freeUnitsForStay(acc.id, catalog.units, occupied, req.checkIn, req.checkOut);
+  if (!free.length) {
+    throw new BookingError("Essas datas acabaram de ser reservadas. Escolha outras datas ou outra acomodação.", 409, "sold_out");
+  }
+
   // Hóspede: reaproveita pelo e-mail, se já existir
   const email = req.email.toLowerCase();
   const { data: existing } = await db
@@ -197,12 +216,6 @@ export async function createBooking(req: BookingRequest): Promise<BookingRespons
       .single();
     if (error) throw new BookingError("Não foi possível registrar o pedido", 500, "server");
     guestId = data.id;
-  }
-
-  const occupied = await getOccupancy(req.checkIn, req.checkOut);
-  const free = freeUnitsForStay(acc.id, catalog.units, occupied, req.checkIn, req.checkOut);
-  if (!free.length) {
-    throw new BookingError("Essas datas acabaram de ser reservadas. Escolha outras datas ou outra acomodação.", 409, "sold_out");
   }
 
   const total = req.rate === "pix" ? q.pix : q.flex;

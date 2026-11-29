@@ -1,4 +1,6 @@
+import { BookingModal } from "@/components/site/booking/booking-modal";
 import { BookingProvider } from "@/components/site/booking/booking-provider";
+import { ToastProvider } from "@/components/site/toast";
 import { Header } from "@/components/site/header";
 import { site } from "@/content/site";
 import { getCatalog } from "@/lib/catalog";
@@ -9,6 +11,7 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
 
   return (
     <div className="site flex flex-1 flex-col bg-paper font-site text-ink antialiased">
+      <ToastProvider>
       <BookingProvider settings={{ maxGuests: ctx.settings.maxGuests }}>
         <Header />
         <main className="flex-1">{children}</main>
@@ -20,7 +23,9 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
             </a>
           </p>
         </footer>
+        <BookingModal />
       </BookingProvider>
+      </ToastProvider>
     </div>
   );
 }
