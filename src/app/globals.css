@@ -128,3 +128,108 @@
     @apply font-sans;
   }
 }
+/* =============================================================================
+   Site público — "pousada boutique"
+   Tokens da especificação. "forest" corresponde ao --green do documento
+   (renomeado para não confundir com a paleta green-* do Tailwind).
+   ============================================================================= */
+@theme {
+  --color-ink: #14231c;
+  --color-ink2: #2b3a33;
+  --color-mut: #6b7069;
+  --color-line: #e4dccf;
+  --color-sand: #f6f1e9;
+  --color-sand2: #eee6d9;
+  --color-paper: #fbf8f3;
+  --color-forest: #1c3d30;
+  --color-sea: #2a6f73;
+  --color-terra: #b86a3e;
+  --color-gold: #c9a46a;
+  --color-wa: #25d366;
+  --color-err: #a3261c;
+  --color-ok: #2e7d4f;
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-site: var(--font-jost), system-ui, sans-serif;
+
+  /* Breakpoints da especificação: ≤760 mobile, ≤1080 menu hambúrguer, ≤1180 header compacto */
+  --breakpoint-tab: 761px;
+  --breakpoint-desk: 1081px;
+  --breakpoint-wide: 1181px;
+
+  --ease-site: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --shadow-pop: 0 30px 80px rgba(20, 35, 28, 0.25);
+
+  --animate-hdr-in: hdrIn 0.6s var(--ease-site) both;
+  --animate-kb: kb 14s ease-out both;
+  --animate-pop-in: popIn 0.22s var(--ease-site) both;
+  --animate-fade-in: fadeIn 0.2s ease-out both;
+
+  @keyframes hdrIn {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes kb {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(6px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+@layer components {
+  /* Eyebrow: rótulo acima dos títulos */
+  .eyebrow {
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 3.45px;
+    text-transform: uppercase;
+  }
+  /* Botões do site: caixa alta espaçada */
+  .btn-site {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 2px;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: background-color 0.2s var(--ease-site), color 0.2s var(--ease-site), opacity 0.2s;
+  }
+  .btn-site:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn-ink {
+    height: 58px;
+    padding: 0 36px;
+    border-radius: 0;
+    font-size: 13px;
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .btn-ink:hover:not(:disabled) {
+    background: var(--color-ink2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site *,
+  .site *::before,
+  .site *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

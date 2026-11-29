@@ -20,6 +20,14 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // Páginas do fluxo antigo (antes da reserva via WhatsApp)
+  async redirects() {
+    return [
+      { source: "/reservar", destination: "/", permanent: false },
+      { source: "/minhas-reservas", destination: "/", permanent: false },
+      { source: "/quartos", destination: "/#acomodacoes", permanent: false },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

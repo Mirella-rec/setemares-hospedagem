@@ -1,6 +1,5 @@
 "use server";
 
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { isStaffRole } from "@/lib/auth";
@@ -31,30 +30,4 @@ export async function signInAction(_: AuthState, formData: FormData): Promise<Au
     .eq("id", data.user.id)
     .single();
   redirect(profile && isStaffRole(profile.role) ? "/admin" : "/");
-}
-
-const signUpSchema = credentials.extend({
-  full_name: z.string().trim().min(2, { error: "Informe seu nome" }),
-});
-
-export async function signUpAction(_: AuthState, formData: FormData): Promise<AuthState> {
-  const parsed = signUpSchema.safeParse(Object.fromEntries(formData));
-  if (!parsed.success) return { error: parsed.error.issues[0].message };
-
-  const origin = (await headers()).get("origin") ?? "";
-  const next = safeNext(formData.get("next"));
-  const supabase = await createClient();
-  const { data, error } = await supabase.auth.signUp({
-    email: parsed.data.email,
-    password: parsed.data.password,
-    options: {
-      data: { full_name: parsed.data.full_name },
-      emailRedirectTo: `${origin}/auth/callback?next=${encodeURIComponent(next)}`,
-    },
-  });
-  if (error) return { error: error.message };
-
-  // Com confirmação de e-mail desligada (padrão local), a sessão já vem criada
-  if (data.session) redirect(next);
-  return { message: "Enviamos um link de confirmação para o seu e-mail." };
 }

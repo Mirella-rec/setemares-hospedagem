@@ -464,31 +464,6 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      available_room_types: {
-        Args: { p_check_in: string; p_check_out: string; p_guests?: number }
-        Returns: {
-          available_rooms: number
-          base_price: number
-          capacity: number
-          description: string
-          id: string
-          name: string
-          nights: number
-          photos: string[]
-          total_price: number
-        }[]
-      }
-      create_reservation: {
-        Args: {
-          p_adults?: number
-          p_check_in: string
-          p_check_out: string
-          p_children?: number
-          p_notes?: string
-          p_room_type_id: string
-        }
-        Returns: string
-      }
       expire_stale_reservations: { Args: never; Returns: number }
       is_admin: { Args: never; Returns: boolean }
       is_staff: { Args: never; Returns: boolean }
