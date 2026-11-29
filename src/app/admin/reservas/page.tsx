@@ -20,7 +20,7 @@ export default async function AdminReservasPage({ searchParams }: PageProps<"/ad
   const supabase = await createClient();
   let query = supabase
     .from("reservations")
-    .select("id, check_in, check_out, adults, children, total_amount, status, guests(full_name), rooms(number, room_types(name))")
+    .select("id, code, source, check_in, check_out, adults, children, total_amount, status, guests(full_name), rooms(number, room_types(name))")
     .order("check_in", { ascending: false })
     .limit(200);
   if (active) query = query.eq("status", active);
@@ -70,6 +70,7 @@ export default async function AdminReservasPage({ searchParams }: PageProps<"/ad
                 <Link href={`/admin/reservas/${r.id}`} className="hover:underline">
                   {r.guests?.full_name}
                 </Link>
+                {r.code && <div className="font-mono text-xs text-muted-foreground">{r.code}</div>}
               </TableCell>
               <TableCell>
                 {r.rooms?.number} <span className="text-muted-foreground">· {r.rooms?.room_types?.name}</span>

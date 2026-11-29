@@ -3,7 +3,8 @@
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
-import { nightsBetween } from "@/lib/format";
+import { getCatalog } from "@/lib/catalog";
+import { quote } from "@/lib/pricing";
 import { dbErrorMessage, zodErrorState, type FormState } from "@/lib/form-state";
 import { statusTransitions } from "@/lib/reservations";
 import { staffReservationSchema } from "@/lib/schemas";
@@ -18,7 +19,7 @@ export async function createReservation(_: FormState, formData: FormData): Promi
   const supabase = await createClient();
   const { data: room } = await supabase
     .from("rooms")
-    .select("status, room_types(capacity, base_price)")
+    .select("status, room_type_id, room_types(capacity, base_price)")
     .eq("id", input.room_id)
     .single();
 
@@ -32,8 +33,16 @@ export async function createReservation(_: FormState, formData: FormData): Promi
     };
   }
 
-  const total =
-    input.total_amount ?? room.room_types.base_price * nightsBetween(input.check_in, input.check_out);
+  // Mesmo cálculo do site (temporada e fim de semana); a equipe pode sobrescrever.
+  // A estadia mínima não se aplica a reservas feitas pela equipe.
+  let total = input.total_amount;
+  if (total === undefined) {
+    const catalog = await getCatalog();
+    const acc = catalog.accommodations.find((a) => a.id === room.room_type_id);
+    total = acc
+      ? quote(acc, input.check_in, input.check_out, { adults: input.adults, children: input.children }, null, catalog.ctx).flex
+      : 0;
+  }
 
   const { data, error } = await supabase
     .from("reservations")

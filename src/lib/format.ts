@@ -38,3 +38,26 @@ export function todayISO() {
 export function nightsBetween(checkIn: string, checkOut: string) {
   return Math.round((Date.parse(checkOut) - Date.parse(checkIn)) / 86_400_000);
 }
+
+const reais = new Intl.NumberFormat("pt-BR", {
+  style: "currency",
+  currency: "BRL",
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 2,
+});
+
+/** Valor em reais sem centavos quando inteiro (R$ 1.620, R$ 437,40). */
+export function formatReais(value: number) {
+  return reais.format(value);
+}
+
+const dateTime = new Intl.DateTimeFormat("pt-BR", {
+  timeZone: "America/Sao_Paulo",
+  dateStyle: "short",
+  timeStyle: "short",
+});
+
+/** Data e hora em São Paulo (29/11/2026, 16:30). */
+export function formatDateTime(iso: string) {
+  return dateTime.format(new Date(iso));
+}

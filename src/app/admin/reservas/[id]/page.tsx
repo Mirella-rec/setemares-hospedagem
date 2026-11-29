@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHeader } from "@/components/page-header";
 import { ReservationStatusBadge } from "@/components/reservation-status-badge";
-import { formatBRL, formatDate, nightsBetween } from "@/lib/format";
+import { formatBRL, formatDate, formatDateTime, nightsBetween } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 import { StatusActions } from "../status-actions";
 
@@ -25,7 +25,7 @@ export default async function ReservaPage({ params, searchParams }: PageProps<"/
   return (
     <>
       <PageHeader
-        title={`Reserva · Quarto ${r.rooms?.number}`}
+        title={`${r.code ? `${r.code} · ` : "Reserva · "}Quarto ${r.rooms?.number}`}
         description={<ReservationStatusBadge status={r.status} />}
       />
       {typeof erro === "string" && (
@@ -53,6 +53,36 @@ export default async function ReservaPage({ params, searchParams }: PageProps<"/
               <dd>{r.adults} adulto(s), {r.children} criança(s)</dd>
               <dt className="text-muted-foreground">Total</dt>
               <dd className="font-medium">{formatBRL(r.total_amount)}</dd>
+              {r.rate && (
+                <>
+                  <dt className="text-muted-foreground">Tarifa</dt>
+                  <dd>
+                    {r.rate === "pix" ? "Pix Antecipado (pagamento integral)" : "Flexível"}
+                    {r.deposit !== null && r.rate === "flex" && (
+                      <> · sinal {formatBRL(r.deposit)}, restante {formatBRL(r.total_amount - r.deposit)} no check-in</>
+                    )}
+                  </dd>
+                </>
+              )}
+              {r.coupon_code && (
+                <>
+                  <dt className="text-muted-foreground">Cupom</dt>
+                  <dd>{r.coupon_code}</dd>
+                </>
+              )}
+              <dt className="text-muted-foreground">Origem</dt>
+              <dd>
+                {r.source === "site" ? "Pedido pelo site" : "Criada pelo painel"}
+                {r.status === "pending" && r.expires_at && (
+                  <> · segura as datas até {formatDateTime(r.expires_at)}</>
+                )}
+              </dd>
+              {r.arrival_window && (
+                <>
+                  <dt className="text-muted-foreground">Chegada</dt>
+                  <dd>{r.arrival_window}</dd>
+                </>
+              )}
               {r.notes && (
                 <>
                   <dt className="text-muted-foreground">Observações</dt>

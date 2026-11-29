@@ -48,6 +48,7 @@ where id = (select id from auth.users where email = 'voce@exemplo.com');
 | `npm run db:push`         | Aplica as migrations pendentes no projeto vinculado    |
 | `npm run db:types`        | Regenera `src/types/database.ts` a partir do projeto   |
 | `npm run typecheck`       | Checagem de tipos                                      |
+| `npm test`                | Testes unitários (Vitest): preço, disponibilidade, WhatsApp |
 
 ### Alterando o banco
 
@@ -79,6 +80,9 @@ A configuração já está no repositório (`vercel.json`, `next.config.ts`, `.n
    | -------------------------------------- | ---------------------------------------- |
    | `NEXT_PUBLIC_SUPABASE_URL`             | `https://<project-ref>.supabase.co`      |
    | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Publishable key do Supabase              |
+   | `SUPABASE_SECRET_KEY`                  | Secret key do Supabase (**só servidor**) |
+   | `NEXT_PUBLIC_WHATSAPP_NUMBER`          | WhatsApp da pousada, só dígitos (`5513996140472`) |
+   | `BOOKING_CODE_PREFIX`                  | Prefixo do código do pedido (`CSM`)      |
    | `NEXT_PUBLIC_SITE_URL` *(opcional)*    | Domínio final, quando houver um próprio  |
 
    As variáveis precisam existir **antes do primeiro build**: o build pré-renderiza a home e `/quartos` com dados do banco.

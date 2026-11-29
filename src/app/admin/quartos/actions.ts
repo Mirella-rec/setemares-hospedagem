@@ -26,6 +26,7 @@ export async function saveRoomType(
   if (error) return { error: dbErrorMessage(error) };
 
   updateTag("room_types"); // atualiza o site
+  updateTag("catalog");
   redirect("/admin/quartos/tipos");
 }
 
@@ -44,5 +45,6 @@ export async function saveRoom(
     : await supabase.from("rooms").insert(parsed.data);
   if (error) return { error: dbErrorMessage(error) };
 
+  updateTag("catalog"); // unidades disponíveis mudam a disponibilidade do site
   redirect("/admin/quartos");
 }
