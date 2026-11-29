@@ -66,6 +66,59 @@ ajuste os valores e cole o conteúdo no SQL Editor uma única vez.
 
 > O `next build` pré-renderiza a home e `/quartos` com dados do banco, então o Supabase precisa estar acessível durante o build.
 
+## Deploy na Vercel
+
+A configuração já está no repositório (`vercel.json`, `next.config.ts`, `.nvmrc`).
+
+### 1. Criar o projeto
+
+1. Em [vercel.com/new](https://vercel.com/new), importe o repositório do GitHub. O framework (Next.js) é detectado sozinho.
+2. Em **Environment Variables**, adicione para *Production* e *Preview*:
+
+   | Variável                               | Valor                                    |
+   | -------------------------------------- | ---------------------------------------- |
+   | `NEXT_PUBLIC_SUPABASE_URL`             | `https://<project-ref>.supabase.co`      |
+   | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Publishable key do Supabase              |
+   | `NEXT_PUBLIC_SITE_URL` *(opcional)*    | Domínio final, quando houver um próprio  |
+
+   As variáveis precisam existir **antes do primeiro build**: o build pré-renderiza a home e `/quartos` com dados do banco.
+3. Clique em **Deploy**. A branch `main` vira produção; outras branches e PRs geram *preview deployments*.
+
+### 2. Liberar o domínio no Supabase Auth
+
+Em **Authentication → URL Configuration** no Supabase:
+
+- **Site URL**: o domínio de produção (ex.: `https://setemares-hospedagem.vercel.app`)
+- **Redirect URLs**: adicione
+  - `https://<dominio-de-producao>/auth/callback`
+  - `https://*-<seu-time>.vercel.app/auth/callback` (previews)
+  - `http://localhost:3000/auth/callback` (desenvolvimento)
+
+Sem isso, o link de confirmação de cadastro volta para o lugar errado.
+
+### 3. Migrations do banco
+
+A Vercel não altera o banco. Mudanças de schema são aplicadas pelo workflow
+`.github/workflows/supabase-migrations.yml`, que roda `supabase db push` quando um arquivo novo em
+`supabase/migrations/` chega na `main` (ou manualmente, em *Actions → Supabase migrations → Run workflow*).
+
+Configure em **GitHub → Settings → Secrets and variables → Actions**:
+
+| Secret                  | Onde encontrar                                         |
+| ----------------------- | ------------------------------------------------------ |
+| `SUPABASE_ACCESS_TOKEN` | https://supabase.com/dashboard/account/tokens          |
+| `SUPABASE_PROJECT_REF`  | ID do projeto (`jafvgdopamrldxxkkntj`)                 |
+| `SUPABASE_DB_PASSWORD`  | Senha do banco (Project Settings → Database)           |
+
+Ordem segura para mudanças de schema: faça a migration ser compatível com o código atual
+(ex.: adicionar coluna opcional), faça o merge, e só depois publique o código que depende dela.
+
+### Região
+
+As funções rodam em `pdx1` (Oregon), ao lado do banco Supabase (`us-west-2`), para reduzir a latência
+entre servidor e banco. Se o projeto Supabase for migrado para São Paulo (`sa-east-1`), troque a região
+em `vercel.json` para `gru1`.
+
 ## Estrutura
 
 ```
