@@ -14,6 +14,51 @@ export type Database = {
   }
   public: {
     Tables: {
+      coupons: {
+        Row: {
+          active: boolean
+          code: string
+          created_at: string
+          description: string | null
+          kind: Database["public"]["Enums"]["coupon_kind"]
+          min_nights: number | null
+          room_type_slugs: string[] | null
+          rule_message: string | null
+          updated_at: string
+          valid_from: string | null
+          valid_to: string | null
+          value: number | null
+        }
+        Insert: {
+          active?: boolean
+          code: string
+          created_at?: string
+          description?: string | null
+          kind: Database["public"]["Enums"]["coupon_kind"]
+          min_nights?: number | null
+          room_type_slugs?: string[] | null
+          rule_message?: string | null
+          updated_at?: string
+          valid_from?: string | null
+          valid_to?: string | null
+          value?: number | null
+        }
+        Update: {
+          active?: boolean
+          code?: string
+          created_at?: string
+          description?: string | null
+          kind?: Database["public"]["Enums"]["coupon_kind"]
+          min_nights?: number | null
+          room_type_slugs?: string[] | null
+          rule_message?: string | null
+          updated_at?: string
+          valid_from?: string | null
+          valid_to?: string | null
+          value?: number | null
+        }
+        Relationships: []
+      }
       guests: {
         Row: {
           birth_date: string | null
@@ -61,6 +106,101 @@ export type Database = {
           },
         ]
       }
+      packages: {
+        Row: {
+          active: boolean
+          badge: string | null
+          check_in: string | null
+          check_out: string | null
+          coupon_code: string | null
+          created_at: string
+          description: string | null
+          id: string
+          includes: string[]
+          name: string
+          period_label: string | null
+          slug: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          badge?: string | null
+          check_in?: string | null
+          check_out?: string | null
+          coupon_code?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          includes?: string[]
+          name: string
+          period_label?: string | null
+          slug: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          badge?: string | null
+          check_in?: string | null
+          check_out?: string | null
+          coupon_code?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          includes?: string[]
+          name?: string
+          period_label?: string | null
+          slug?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "packages_coupon_code_fkey"
+            columns: ["coupon_code"]
+            isOneToOne: false
+            referencedRelation: "coupons"
+            referencedColumns: ["code"]
+          },
+        ]
+      }
+      pricing_settings: {
+        Row: {
+          deposit_rate: number
+          free_cancel_days: number
+          hold_hours: number
+          id: boolean
+          max_guests: number
+          pix_discount: number
+          updated_at: string
+          weekend_days: number[]
+          weekend_multiplier: number
+        }
+        Insert: {
+          deposit_rate?: number
+          free_cancel_days?: number
+          hold_hours?: number
+          id?: boolean
+          max_guests?: number
+          pix_discount?: number
+          updated_at?: string
+          weekend_days?: number[]
+          weekend_multiplier?: number
+        }
+        Update: {
+          deposit_rate?: number
+          free_cancel_days?: number
+          hold_hours?: number
+          id?: boolean
+          max_guests?: number
+          pix_discount?: number
+          updated_at?: string
+          weekend_days?: number[]
+          weekend_multiplier?: number
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
@@ -91,15 +231,24 @@ export type Database = {
       reservations: {
         Row: {
           adults: number
+          arrival_window: string | null
           check_in: string
           check_out: string
           children: number
+          code: string | null
+          coupon_code: string | null
           created_at: string
           created_by: string | null
+          deposit: number | null
+          discount: number
+          expires_at: string | null
           guest_id: string
           id: string
           notes: string | null
+          price_breakdown: Json | null
+          rate: Database["public"]["Enums"]["booking_rate"] | null
           room_id: string
+          source: Database["public"]["Enums"]["booking_source"]
           status: Database["public"]["Enums"]["reservation_status"]
           stay: unknown
           total_amount: number
@@ -107,15 +256,24 @@ export type Database = {
         }
         Insert: {
           adults?: number
+          arrival_window?: string | null
           check_in: string
           check_out: string
           children?: number
+          code?: string | null
+          coupon_code?: string | null
           created_at?: string
           created_by?: string | null
+          deposit?: number | null
+          discount?: number
+          expires_at?: string | null
           guest_id: string
           id?: string
           notes?: string | null
+          price_breakdown?: Json | null
+          rate?: Database["public"]["Enums"]["booking_rate"] | null
           room_id: string
+          source?: Database["public"]["Enums"]["booking_source"]
           status?: Database["public"]["Enums"]["reservation_status"]
           stay?: unknown
           total_amount?: number
@@ -123,15 +281,24 @@ export type Database = {
         }
         Update: {
           adults?: number
+          arrival_window?: string | null
           check_in?: string
           check_out?: string
           children?: number
+          code?: string | null
+          coupon_code?: string | null
           created_at?: string
           created_by?: string | null
+          deposit?: number | null
+          discount?: number
+          expires_at?: string | null
           guest_id?: string
           id?: string
           notes?: string | null
+          price_breakdown?: Json | null
+          rate?: Database["public"]["Enums"]["booking_rate"] | null
           room_id?: string
+          source?: Database["public"]["Enums"]["booking_source"]
           status?: Database["public"]["Enums"]["reservation_status"]
           stay?: unknown
           total_amount?: number
@@ -164,35 +331,53 @@ export type Database = {
       room_types: {
         Row: {
           active: boolean
+          area_m2: number | null
+          badge: string | null
           base_price: number
+          beds: string | null
           capacity: number
           created_at: string
           description: string | null
+          highlight: string | null
           id: string
           name: string
           photos: string[]
+          slug: string
+          sort_order: number
           updated_at: string
         }
         Insert: {
           active?: boolean
+          area_m2?: number | null
+          badge?: string | null
           base_price: number
+          beds?: string | null
           capacity: number
           created_at?: string
           description?: string | null
+          highlight?: string | null
           id?: string
           name: string
           photos?: string[]
+          slug: string
+          sort_order?: number
           updated_at?: string
         }
         Update: {
           active?: boolean
+          area_m2?: number | null
+          badge?: string | null
           base_price?: number
+          beds?: string | null
           capacity?: number
           created_at?: string
           description?: string | null
+          highlight?: string | null
           id?: string
           name?: string
           photos?: string[]
+          slug?: string
+          sort_order?: number
           updated_at?: string
         }
         Relationships: []
@@ -238,6 +423,42 @@ export type Database = {
           },
         ]
       }
+      seasons: {
+        Row: {
+          created_at: string
+          ends_on: string
+          id: string
+          min_nights: number
+          multiplier: number
+          name: string
+          priority: number
+          starts_on: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          ends_on: string
+          id?: string
+          min_nights?: number
+          multiplier?: number
+          name: string
+          priority?: number
+          starts_on: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          ends_on?: string
+          id?: string
+          min_nights?: number
+          multiplier?: number
+          name?: string
+          priority?: number
+          starts_on?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -268,16 +489,22 @@ export type Database = {
         }
         Returns: string
       }
+      expire_stale_reservations: { Args: never; Returns: number }
       is_admin: { Args: never; Returns: boolean }
       is_staff: { Args: never; Returns: boolean }
     }
     Enums: {
+      booking_rate: "flex" | "pix"
+      booking_source: "site" | "admin"
+      coupon_kind: "percent" | "cheapest_night_free"
       reservation_status:
         | "pending"
+        | "deposit_paid"
         | "confirmed"
         | "checked_in"
         | "checked_out"
         | "cancelled"
+        | "expired"
       room_status: "available" | "maintenance" | "inactive"
       user_role: "admin" | "staff" | "guest"
     }
@@ -407,12 +634,17 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      booking_rate: ["flex", "pix"],
+      booking_source: ["site", "admin"],
+      coupon_kind: ["percent", "cheapest_night_free"],
       reservation_status: [
         "pending",
+        "deposit_paid",
         "confirmed",
         "checked_in",
         "checked_out",
         "cancelled",
+        "expired",
       ],
       room_status: ["available", "maintenance", "inactive"],
       user_role: ["admin", "staff", "guest"],

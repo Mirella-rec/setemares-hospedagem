@@ -4,7 +4,7 @@ import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
 import { dbErrorMessage, zodErrorState, type FormState } from "@/lib/form-state";
-import { roomSchema, roomTypeSchema } from "@/lib/schemas";
+import { roomSchema, roomTypeSchema, slugify } from "@/lib/schemas";
 import { createClient } from "@/lib/supabase/server";
 
 export async function saveRoomType(
@@ -16,13 +16,16 @@ export async function saveRoomType(
   const parsed = roomTypeSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return zodErrorState(parsed.error);
 
+  const data = { ...parsed.data, slug: parsed.data.slug || slugify(parsed.data.name) };
+  if (!data.slug) return { fieldErrors: { slug: ["Informe um identificador"] } };
+
   const supabase = await createClient();
   const { error } = id
-    ? await supabase.from("room_types").update(parsed.data).eq("id", id)
-    : await supabase.from("room_types").insert(parsed.data);
+    ? await supabase.from("room_types").update(data).eq("id", id)
+    : await supabase.from("room_types").insert(data);
   if (error) return { error: dbErrorMessage(error) };
 
-  updateTag("room_types"); // atualiza home e /quartos do site
+  updateTag("room_types"); // atualiza o site
   redirect("/admin/quartos/tipos");
 }
 

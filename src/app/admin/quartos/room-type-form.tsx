@@ -10,9 +10,33 @@ export function RoomTypeForm({ roomType }: { roomType?: Tables<"room_types"> }) 
       <Field name="name" label="Nome">
         <Input id="name" name="name" defaultValue={roomType?.name} required />
       </Field>
+      <Field
+        name="slug"
+        label="Identificador"
+        hint="Usado em links e cupons (ex.: suite-master). Deixe em branco para gerar a partir do nome."
+      >
+        <Input id="slug" name="slug" defaultValue={roomType?.slug ?? ""} />
+      </Field>
       <Field name="description" label="Descrição" hint="Aparece no site público.">
         <Textarea id="description" name="description" defaultValue={roomType?.description ?? ""} />
       </Field>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field name="beds" label="Camas">
+          <Input id="beds" name="beds" placeholder="1 casal + 2 solteiro" defaultValue={roomType?.beds ?? ""} />
+        </Field>
+        <Field name="area_m2" label="Área (m²)">
+          <Input id="area_m2" name="area_m2" type="number" min={1} defaultValue={roomType?.area_m2 ?? ""} />
+        </Field>
+        <Field name="highlight" label="Diferencial" hint="Ex.: Varanda com vista">
+          <Input id="highlight" name="highlight" defaultValue={roomType?.highlight ?? ""} />
+        </Field>
+        <Field name="badge" label="Selo" hint="Ex.: Mais pedida">
+          <Input id="badge" name="badge" defaultValue={roomType?.badge ?? ""} />
+        </Field>
+        <Field name="sort_order" label="Ordem no site">
+          <Input id="sort_order" name="sort_order" type="number" min={0} defaultValue={roomType?.sort_order ?? 0} />
+        </Field>
+      </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field name="capacity" label="Capacidade (pessoas)">
           <Input id="capacity" name="capacity" type="number" min={1} max={20} defaultValue={roomType?.capacity ?? 2} required />

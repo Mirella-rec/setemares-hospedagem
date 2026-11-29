@@ -13,9 +13,29 @@ export const checkbox = z.preprocess((v) => v === "on" || v === "true", z.boolea
 
 export const isoDate = z.iso.date({ error: "Data inválida" });
 
+/** "Suíte Master" → "suite-master" */
+export function slugify(value: string) {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 export const roomTypeSchema = z.object({
   name: z.string().trim().min(2, { error: "Informe o nome" }).max(80),
+  slug: z
+    .string()
+    .trim()
+    .transform((v) => slugify(v))
+    .pipe(z.string().max(60)),
   description: optionalText(1000),
+  beds: optionalText(80),
+  area_m2: optionalNumber(z.coerce.number().int().min(1).max(1000)).transform((v) => v ?? null),
+  highlight: optionalText(60),
+  badge: optionalText(30),
+  sort_order: optionalNumber(z.coerce.number().int().min(0).max(999)).transform((v) => v ?? 0),
   capacity: z.coerce.number({ error: "Informe a capacidade" }).int().min(1, { error: "Mínimo 1" }).max(20),
   base_price: z.coerce.number({ error: "Informe a diária" }).min(0, { error: "Valor inválido" }),
   active: checkbox,

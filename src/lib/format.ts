@@ -15,10 +15,12 @@ export function formatDate(isoDate: string) {
 
 export const reservationStatusLabel = {
   pending: "Pendente",
+  deposit_paid: "Sinal pago",
   confirmed: "Confirmada",
   checked_in: "Check-in",
   checked_out: "Check-out",
   cancelled: "Cancelada",
+  expired: "Expirada",
 } as const;
 
 export const roomStatusLabel = {

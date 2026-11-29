@@ -3,6 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { PageHeader } from "@/components/page-header";
 import { ReservationStatusBadge } from "@/components/reservation-status-badge";
 import { formatDate, todayISO } from "@/lib/format";
+import type { ReservationStatus } from "@/lib/reservations";
 import { createClient } from "@/lib/supabase/server";
 
 const listSelect = "id, check_in, check_out, status, guests(full_name), rooms(number)" as const;
@@ -54,7 +55,7 @@ type Item = {
   id: string;
   check_in: string;
   check_out: string;
-  status: "pending" | "confirmed" | "checked_in" | "checked_out" | "cancelled";
+  status: ReservationStatus;
   guests: { full_name: string } | null;
   rooms: { number: string } | null;
 };

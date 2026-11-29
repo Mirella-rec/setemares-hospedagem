@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Reservas" };
 
-const filters = ["pending", "confirmed", "checked_in", "checked_out", "cancelled"] as const;
+const filters = ["pending", "deposit_paid", "confirmed", "checked_in", "checked_out", "cancelled", "expired"] as const;
 
 export default async function AdminReservasPage({ searchParams }: PageProps<"/admin/reservas">) {
   const { status } = await searchParams;
