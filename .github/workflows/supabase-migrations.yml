@@ -1,0 +1,43 @@
+# Aplica as migrations de supabase/migrations no projeto de produção
+# sempre que uma migration nova chega na main.
+#
+# Secrets necessários (Settings → Secrets and variables → Actions):
+#   SUPABASE_ACCESS_TOKEN  — https://supabase.com/dashboard/account/tokens
+#   SUPABASE_PROJECT_REF   — ex.: jafvgdopamrldxxkkntj
+#   SUPABASE_DB_PASSWORD   — senha do banco (Project Settings → Database)
+name: Supabase migrations
+
+on:
+  push:
+    branches: [main]
+    paths: ["supabase/migrations/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: supabase-migrations
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Vincular projeto
+        run: npx supabase link --project-ref "${{ secrets.SUPABASE_PROJECT_REF }}"
+
+      - name: Migrations pendentes
+        run: npx supabase migration list --remote
+
+      - name: Aplicar migrations
+        run: npx supabase db push --remote --yes
