@@ -31,6 +31,8 @@ export default async function NovaReservaPage({ searchParams }: PageProps<"/admi
         <Field name="guest_id" label="Hóspede">
           <div className="flex gap-2">
             <NativeSelect
+              // A key recria o campo quando o hóspede da URL muda (o Next preserva o estado da página ao voltar)
+              key={typeof hospede === "string" ? hospede : "vazio"}
               id="guest_id"
               name="guest_id"
               defaultValue={typeof hospede === "string" ? hospede : ""}
