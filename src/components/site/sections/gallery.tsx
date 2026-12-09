@@ -67,7 +67,7 @@ export function GallerySection() {
           >
             <Dialog.Title className="sr-only">Galeria de fotos</Dialog.Title>
             {current && (
-              <figure className="w-[min(92vw,1100px)]">
+              <figure className="w-[min(92vw,1100px,calc((100svh-140px)*1.5))]">
                 <div
                   role="img"
                   aria-label={current.alt}

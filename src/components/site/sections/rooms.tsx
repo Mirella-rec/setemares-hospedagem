@@ -2,6 +2,7 @@ import { Check } from "lucide-react";
 import { site } from "@/content/site";
 import type { Catalog } from "@/lib/catalog";
 import { formatReais } from "@/lib/format";
+import { cn } from "@/lib/utils";
 import { fromPrice } from "@/lib/site-pricing";
 import { Photo } from "../photo";
 import { ReserveButton } from "../reserve-button";
@@ -12,7 +13,13 @@ export function RoomsSection({ catalog }: { catalog: Catalog }) {
     <section id="acomodacoes" className="scroll-mt-[78px] px-5 py-20 tab:px-8 tab:py-28">
       <div className="mx-auto max-w-[1180px]">
         <SectionHeading eyebrow="Acomodações" title="Escolha o seu canto" className="max-w-2xl" />
-        <div className="mt-10 grid gap-5 tab:grid-cols-2 desk:grid-cols-3">
+        <div
+          className={cn(
+            "mt-10 grid gap-5 tab:grid-cols-2",
+            // Evita um card sozinho na última linha: 4 → 2×2 / 4 em linha; senão 3 colunas
+            catalog.accommodations.length % 3 === 1 ? "wide:grid-cols-4" : "desk:grid-cols-3",
+          )}
+        >
           {catalog.accommodations.map((acc) => {
             const chips = [
               `até ${acc.capacity} ${acc.capacity === 1 ? "pessoa" : "pessoas"}`,
@@ -46,7 +53,7 @@ export function RoomsSection({ catalog }: { catalog: Catalog }) {
                     ))}
                   </ul>
                   <div className="mt-auto flex items-end justify-between gap-4 border-t border-line pt-5 [margin-top:max(1.5rem,auto)]">
-                    <p className="leading-tight">
+                    <p className="whitespace-nowrap leading-tight">
                       <span className="block text-[11px] uppercase tracking-[1.5px] text-mut">A partir de</span>
                       <span className="font-serif text-[28px]">{formatReais(fromPrice(acc))}</span>
                       <span className="text-sm text-mut"> /noite</span>
