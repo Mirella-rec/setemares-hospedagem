@@ -50,37 +50,37 @@
 
 :root {
   --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --foreground: #0f2d45;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
+  --primary: #0b6fa8;
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --accent: #e8f5fe;
+  --accent-foreground: #0f2d45;
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --ring: #38b7fe;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
+  --sidebar: #f5fbff;
   --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary: #0b6fa8;
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.97 0 0);
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar-ring: #38b7fe;
 }
 
 .dark {
@@ -128,32 +128,34 @@
     @apply font-sans;
   }
 }
-/* Fontes do site: "inline" porque as variáveis do next/font só existem no wrapper .site */
+/* Fontes da marca (variáveis do next/font definidas no <html>, em src/app/layout.tsx) */
 @theme inline {
-  --font-serif: var(--font-cormorant), Georgia, serif;
-  --font-site: var(--font-jost), system-ui, sans-serif;
+  --font-serif: var(--font-dm-serif), Georgia, serif;
+  --font-site: var(--font-sans), system-ui, sans-serif;
+  --font-script: var(--font-sacramento), cursive;
 }
 
 /* =============================================================================
-   Site público — "pousada boutique"
-   Tokens da especificação. "forest" corresponde ao --green do documento
-   (renomeado para não confundir com a paleta green-* do Tailwind).
+   Site público — identidade Suítes Sete Mares
+   Cores tiradas do logo e das fotos da pousada (céu, sol, telhado coral).
    ============================================================================= */
 @theme {
-  --color-ink: #14231c;
-  --color-ink2: #2b3a33;
-  --color-mut: #6b7069;
-  --color-line: #e4dccf;
-  --color-sand: #f6f1e9;
-  --color-sand2: #eee6d9;
-  --color-paper: #fbf8f3;
-  --color-forest: #1c3d30;
-  --color-sea: #2a6f73;
-  --color-terra: #b86a3e;
-  --color-gold: #c9a46a;
+  /* Suítes Sete Mares — cores do logo (céu #38B7FE e sol #FFDE59) + apoio */
+  --color-ink: #0f2d45; /* azul-marinho: texto e botão escuro */
+  --color-ink2: #2a4a63;
+  --color-mut: #5c7083;
+  --color-line: #dbe8f1;
+  --color-paper: #fffcf5;
+  --color-sand: #fff5db; /* areia: seções alternadas */
+  --color-sand2: #e8f5fe; /* céu claro: seções alternadas */
+  --color-sky: #38b7fe; /* azul do logo: fundos e destaques grandes */
+  --color-sea: #0b6fa8; /* azul profundo: links, ícones, botões com texto branco */
+  --color-navy: #0c3553; /* faixas escuras */
+  --color-sun: #ffde59; /* amarelo do logo: CTA principal (texto ink) e selos */
+  --color-coral: #c23d27; /* telhado da pousada: alta temporada, escassez */
   --color-wa: #25d366;
-  --color-err: #a3261c;
-  --color-ok: #2e7d4f;
+  --color-err: #b42318;
+  --color-ok: #1f7a46;
 
   /* Breakpoints da especificação: ≤760 mobile, ≤1080 menu hambúrguer, ≤1180 header compacto */
   --breakpoint-tab: 761px;
@@ -161,7 +163,8 @@
   --breakpoint-wide: 1181px;
 
   --ease-site: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --shadow-pop: 0 30px 80px rgba(20, 35, 28, 0.25);
+  --shadow-pop: 0 24px 64px rgba(12, 53, 83, 0.22);
+  --shadow-card: 0 6px 24px rgba(12, 53, 83, 0.08);
 
   --animate-hdr-in: hdrIn 0.6s var(--ease-site) both;
   --animate-kb: kb 14s ease-out both;
@@ -190,7 +193,7 @@
   /* Eyebrow: rótulo acima dos títulos */
   .eyebrow {
     font-size: 11.5px;
-    font-weight: 500;
+    font-weight: 700;
     letter-spacing: 3.45px;
     text-transform: uppercase;
   }
@@ -202,9 +205,9 @@
     gap: 8px;
     height: 44px;
     padding: 0 20px;
-    border-radius: 2px;
+    border-radius: 999px;
     font-size: 12.5px;
-    font-weight: 500;
+    font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
     transition: background-color 0.2s var(--ease-site), color 0.2s var(--ease-site), opacity 0.2s;
@@ -235,4 +238,10 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Anel pulsante do botão flutuante do WhatsApp */
+@keyframes anel {
+  0% { transform: scale(1); opacity: 0.6; }
+  80%, 100% { transform: scale(1.45); opacity: 0; }
 }

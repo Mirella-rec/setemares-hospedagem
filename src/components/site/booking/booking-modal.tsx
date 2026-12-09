@@ -1,6 +1,7 @@
 "use client";
 
 import { Dialog } from "@base-ui/react/dialog";
+import Image from "next/image";
 import { ArrowLeft, Check, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
@@ -15,6 +16,7 @@ import { WhatsAppIcon } from "../whatsapp-icon";
 import { useBooking } from "./booking-provider";
 import { clearAvailabilityCache } from "./use-availability";
 import { useQuote } from "./use-quote";
+import { Logo } from "../logo";
 
 type Rate = "flex" | "pix";
 type Step = 1 | 2 | 3;
@@ -31,7 +33,7 @@ export function BookingModal() {
         <Dialog.Backdrop className="site fixed inset-0 z-50 bg-ink/55 animate-fade-in" />
         <Dialog.Popup
           finalFocus={state.origin ? { current: state.origin } : true}
-          className="site fixed inset-0 z-50 flex flex-col bg-paper font-site text-ink outline-none animate-pop-in tab:inset-x-6 tab:inset-y-6 tab:mx-auto tab:max-w-[980px] tab:shadow-pop"
+          className="site fixed inset-0 z-50 flex flex-col overflow-hidden bg-paper font-site text-ink outline-none animate-pop-in tab:inset-x-6 tab:inset-y-6 tab:mx-auto tab:max-w-[980px] tab:rounded-2xl tab:shadow-pop"
         >
           {isOpen && <ModalContent />}
         </Dialog.Popup>
@@ -77,17 +79,18 @@ function ModalContent() {
   return (
     <>
       {/* Topo: marca, etapas e fechar */}
-      <div className="flex items-center justify-between gap-4 bg-forest px-5 py-4 text-white tab:px-7">
+      <div className="flex items-center justify-between gap-4 bg-navy px-5 py-4 text-white tab:px-7">
         <div className="min-w-0">
-          <Dialog.Title className="truncate font-serif text-2xl leading-none">{site.name}</Dialog.Title>
-          <p className="eyebrow mt-1.5 text-[10px] text-gold">Solicitação de reserva</p>
+          <Dialog.Title className="sr-only">{site.name} · solicitação de reserva</Dialog.Title>
+          <Logo tone="sun" size="sm" />
+          <p className="eyebrow mt-1.5 text-[10px] text-white/70">Solicitação de reserva</p>
         </div>
         <ol className="hidden items-center gap-5 text-[12px] uppercase tracking-[1.5px] tab:flex" aria-label="Etapas">
           {STEPS.map((label, i) => {
             const n = (i + 1) as Step;
             return (
               <li key={label} aria-current={step === n ? "step" : undefined} className={cn("flex items-center gap-2", step >= n ? "text-white" : "text-white/45")}>
-                <span className={cn("inline-flex size-6 items-center justify-center rounded-full border text-[11px]", step > n ? "border-gold bg-gold text-forest" : step === n ? "border-white" : "border-white/40")}>
+                <span className={cn("inline-flex size-6 items-center justify-center rounded-full border text-[11px]", step > n ? "border-sun bg-sun text-ink" : step === n ? "border-white" : "border-white/40")}>
                   {step > n ? <Check className="size-3.5" /> : n}
                 </span>
                 {label}
@@ -99,7 +102,7 @@ function ModalContent() {
           <X className="size-5" />
         </Dialog.Close>
       </div>
-      <p className="bg-forest px-5 pb-3 text-[12px] uppercase tracking-[1.5px] text-white/70 tab:hidden">
+      <p className="bg-navy px-5 pb-3 text-[12px] uppercase tracking-[1.5px] text-white/70 tab:hidden">
         Etapa {step} de 3 · {STEPS[step - 1]}
       </p>
 
@@ -196,7 +199,7 @@ function StepRooms({
     return (
       <div className="grid gap-4" aria-busy="true">
         {[0, 1, 2].map((i) => (
-          <div key={i} className="h-52 animate-pulse border border-line bg-white" />
+          <div key={i} className="h-52 animate-pulse rounded-2xl border border-line bg-white" />
         ))}
         <span className="sr-only">Carregando tarifas…</span>
       </div>
@@ -237,20 +240,20 @@ function RoomCard({
   const couponNote = o.coupon?.applied ? o.coupon.message : null;
 
   return (
-    <article className={cn("grid border border-line bg-white tab:grid-cols-[240px_1fr]", !o.available && "opacity-60")}>
+    <article className={cn("grid overflow-hidden rounded-2xl border border-line bg-white shadow-card tab:grid-cols-[240px_1fr]", !o.available && "opacity-60")}>
       <div
-        className="relative min-h-40 bg-cover bg-center"
-        style={{ backgroundImage: o.photo ? `url(${o.photo})` : "linear-gradient(135deg,#2a6f73,#1c3d30)" }}
-        role="img"
-        aria-label={o.photo ? `Foto: ${o.name}` : `Foto da acomodação ${o.name} (em breve)`}
+        className="relative min-h-48"
+        style={o.photo ? undefined : { backgroundImage: "linear-gradient(135deg,#38b7fe,#0b6fa8)" }}
       >
-        {o.available && o.unitsLeft === 1 && (
-          <span className="absolute left-3 top-3 bg-terra px-2 py-1 text-[11px] font-medium uppercase tracking-[1.5px] text-white">
+        {o.photo && <Image src={o.photo} alt={`Foto: ${o.name}`} fill sizes="(max-width: 760px) 100vw, 240px" className="object-cover" />}
+        {/* Escassez só é real quando há várias unidades e resta uma */}
+        {o.available && o.units > 1 && o.unitsLeft === 1 && (
+          <span className="absolute left-3 top-3 rounded-full bg-coral px-2.5 py-1 text-[11px] font-bold uppercase tracking-[1.5px] text-white">
             Última disponível!
           </span>
         )}
-        {o.badge && !(o.available && o.unitsLeft === 1) && (
-          <span className="absolute left-3 top-3 bg-gold px-2 py-1 text-[11px] font-medium uppercase tracking-[1.5px] text-forest">{o.badge}</span>
+        {o.badge && !(o.available && o.units > 1 && o.unitsLeft === 1) && (
+          <span className="absolute left-3 top-3 rounded-full bg-sun px-2.5 py-1 text-[11px] font-bold uppercase tracking-[1.5px] text-ink">{o.badge}</span>
         )}
       </div>
 
@@ -284,7 +287,7 @@ function RoomCard({
             <Plan
               title={
                 <>
-                  Pix Antecipado <span className="text-terra">−{pct}%</span>
+                  Pix Antecipado <span className="text-coral">−{pct}%</span>
                 </>
               }
               lines={["Pagamento integral via Pix · não reembolsável"]}
@@ -293,7 +296,7 @@ function RoomCard({
               total={q.pix}
               perNight={`${plural(q.nights, "noite", "noites")} · ${formatReais(Math.round(q.pix / q.nights))}/noite`}
               onSelect={() => onSelect(o.slug, "pix")}
-              tone="terra"
+              tone="sun"
               label={`Selecionar ${o.name}, Pix antecipado, ${formatReais(q.pix)}`}
             />
           </div>
@@ -321,7 +324,7 @@ function Plan({
   total: number;
   perNight: string;
   onSelect: () => void;
-  tone: "ink" | "terra";
+  tone: "ink" | "sun";
   label: string;
 }) {
   return (
@@ -335,7 +338,7 @@ function Plan({
         ))}
       </div>
       <div className="tab:text-right">
-        {note && <p className="text-[12px] font-medium text-terra">{note}</p>}
+        {note && <p className="text-[12px] font-bold text-sea">{note}</p>}
         {strike !== undefined && <p className="text-sm text-mut line-through">{formatReais(strike)}</p>}
         <p className="font-serif text-[30px] leading-none">{formatReais(total)}</p>
         <p className="mt-1 text-[12px] text-mut">{perNight}</p>
@@ -344,7 +347,7 @@ function Plan({
         type="button"
         aria-label={label}
         onClick={onSelect}
-        className={cn("btn-site text-white", tone === "ink" ? "bg-ink hover:bg-ink2" : "bg-terra hover:bg-terra/90")}
+        className={cn("btn-site", tone === "ink" ? "bg-ink text-white hover:bg-ink2" : "bg-sun text-ink hover:brightness-95")}
       >
         Selecionar
       </button>
@@ -365,7 +368,7 @@ function maskPhone(value: string) {
 }
 
 const inputClass =
-  "h-12 w-full border border-line bg-white px-3 text-[15px] outline-none transition-colors focus:border-ink aria-invalid:border-err";
+  "h-12 w-full rounded-lg border border-line bg-white px-3 text-[15px] outline-none transition-colors focus:border-ink aria-invalid:border-err";
 
 function StepDetails({
   option,
@@ -520,7 +523,7 @@ function StepDetails({
         </div>
       </div>
 
-      <aside className="grid gap-4 border border-line bg-white p-5 tab:sticky tab:top-0">
+      <aside className="grid gap-4 rounded-2xl border border-line bg-white p-5 tab:sticky tab:top-0">
         <div>
           <p className="eyebrow text-mut">Sua escolha</p>
           <p className="mt-1 font-serif text-2xl leading-tight">{option.name}</p>
@@ -618,7 +621,7 @@ function StepDone({ result }: { result: BookingResponse }) {
 
   return (
     <div className="mx-auto max-w-lg py-6 text-center">
-      <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-forest text-white">
+      <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-navy text-white">
         <Check className="size-8" aria-hidden />
       </span>
       <h2 className="mt-5 font-serif text-[34px] leading-tight">Pronto! O pedido está montado</h2>
@@ -626,7 +629,7 @@ function StepDone({ result }: { result: BookingResponse }) {
         Envie pelo WhatsApp para a pousada confirmar a disponibilidade e combinar o pagamento. Seguramos as datas até as {expires}.
       </p>
 
-      <dl className="mx-auto mt-6 grid max-w-sm grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 border border-line bg-white p-5 text-left text-sm">
+      <dl className="mx-auto mt-6 grid max-w-sm grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 rounded-2xl border border-line bg-white p-5 text-left text-sm">
         <dt className="text-mut">Pedido</dt>
         <dd className="font-mono font-medium">{result.code}</dd>
         <dt className="text-mut">Acomodação</dt>

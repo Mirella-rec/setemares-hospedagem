@@ -87,7 +87,7 @@ export function ResponsivePanel({
             initialFocus={firstFocus}
             finalFocus={finalFocus}
             className={cn(
-              "site bg-white px-[26px] pb-[18px] pt-[22px] font-site text-ink shadow-pop outline-none animate-pop-in",
+              "site rounded-2xl bg-white px-[26px] pb-[18px] pt-[22px] font-site text-ink shadow-pop outline-none animate-pop-in",
               className,
             )}
           >

@@ -37,7 +37,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               key={t.id}
               role="status"
               className={cn(
-                "pointer-events-auto flex gap-3 border-l-4 bg-white p-4 font-site text-ink shadow-[0_12px_40px_rgba(20,35,28,0.18)] animate-pop-in",
+                "pointer-events-auto flex gap-3 border-l-4 bg-white p-4 font-site text-ink shadow-[0_12px_40px_rgba(12,53,83,0.18)] animate-pop-in",
                 t.tone === "ok" ? "border-ok" : "border-err",
               )}
             >

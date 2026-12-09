@@ -1,14 +1,27 @@
 import { BookingBar } from "@/components/site/booking/booking-bar";
 import { HeroSlider } from "@/components/site/hero-slider";
+import { AboutSection } from "@/components/site/sections/about";
+import { DirectSection } from "@/components/site/sections/direct";
+import { FaqSection } from "@/components/site/sections/faq";
+import { GallerySection } from "@/components/site/sections/gallery";
+import { LocationSection } from "@/components/site/sections/location";
+import { PackagesSection } from "@/components/site/sections/packages";
+import { ReviewsSection } from "@/components/site/sections/reviews";
+import { RoomsSection } from "@/components/site/sections/rooms";
+import { ServicesSection } from "@/components/site/sections/services";
+import { StructureSection } from "@/components/site/sections/structure";
 import { site } from "@/content/site";
+import { getCatalog } from "@/lib/catalog";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const catalog = await getCatalog();
+
   return (
     <>
       <section id="topo" className="relative flex min-h-[100svh] items-center overflow-hidden bg-ink text-white">
         <HeroSlider />
         <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 pb-40 pt-32 tab:px-8">
-          <p className="eyebrow text-gold">{site.hero.eyebrow}</p>
+          <p className="eyebrow text-sun">{site.hero.eyebrow}</p>
           <h1 className="mt-5 max-w-3xl font-serif text-[clamp(44px,7vw,65px)] font-normal leading-[1.02]">
             {site.hero.titleLine1}
             <br />
@@ -22,7 +35,16 @@ export default function HomePage() {
         <BookingBar />
       </div>
 
-      <div className="h-24" />
+      <AboutSection />
+      <StructureSection />
+      <RoomsSection catalog={catalog} />
+      <DirectSection />
+      <ServicesSection />
+      <PackagesSection catalog={catalog} />
+      <GallerySection />
+      <ReviewsSection />
+      <LocationSection />
+      <FaqSection />
     </>
   );
 }

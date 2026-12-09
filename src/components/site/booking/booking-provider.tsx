@@ -72,6 +72,11 @@ type BookingContextValue = {
   close: () => void;
   /** "Reservar": abre o calendário se faltam datas, senão o modal. */
   reserve: (origin?: HTMLElement | null) => void;
+  /** Reservar já com cupom e/ou datas definidos (pacotes, links de campanha). */
+  reserveWith: (
+    preset: { coupon?: string | null; checkIn?: string | null; checkOut?: string | null },
+    origin?: HTMLElement | null,
+  ) => void;
 };
 
 const BookingContext = createContext<BookingContextValue | null>(null);
@@ -146,8 +151,19 @@ export function BookingProvider({
     }
   }, [state.ready, state.checkIn, state.checkOut, state.adults, state.children, state.coupon]);
 
-  const value = useMemo<BookingContextValue>(
-    () => ({
+  const value = useMemo<BookingContextValue>(() => {
+    // Sem datas: leva até a barra de busca e abre o calendário ancorado nela
+    function openCalendarAtBar(origin?: HTMLElement | null) {
+      const bar = document.getElementById("busca");
+      const rect = bar?.getBoundingClientRect();
+      if (bar && rect && (rect.top < 80 || rect.bottom > window.innerHeight)) {
+        bar.scrollIntoView({ behavior: "smooth", block: "center" });
+        window.setTimeout(() => dispatch({ type: "open", panel: "calendar", origin }), 450);
+      } else {
+        dispatch({ type: "open", panel: "calendar", origin });
+      }
+    }
+    return {
       state,
       settings,
       setDates: (checkIn, checkOut) => dispatch({ type: "dates", checkIn, checkOut }),
@@ -155,24 +171,25 @@ export function BookingProvider({
       setCoupon: (coupon) => dispatch({ type: "coupon", coupon }),
       open: (panel, origin, opts) => dispatch({ type: "open", panel, origin, resume: opts?.resume }),
       close: () => dispatch({ type: "open", panel: null }),
+      reserveWith: (preset, origin) => {
+        if (preset.coupon) dispatch({ type: "coupon", coupon: preset.coupon });
+        const hasDates = Boolean(preset.checkIn && preset.checkOut && preset.checkIn >= todayISO());
+        if (hasDates) dispatch({ type: "dates", checkIn: preset.checkIn!, checkOut: preset.checkOut! });
+        if (hasDates || (state.checkIn && state.checkOut)) {
+          dispatch({ type: "open", panel: "modal", origin });
+          return;
+        }
+        openCalendarAtBar(origin);
+      },
       reserve: (origin) => {
         if (state.checkIn && state.checkOut) {
           dispatch({ type: "open", panel: "modal", origin });
           return;
         }
-        // Sem datas: leva até a barra de busca e abre o calendário ancorado nela
-        const bar = document.getElementById("busca");
-        const rect = bar?.getBoundingClientRect();
-        if (bar && rect && (rect.top < 80 || rect.bottom > window.innerHeight)) {
-          bar.scrollIntoView({ behavior: "smooth", block: "center" });
-          window.setTimeout(() => dispatch({ type: "open", panel: "calendar", origin }), 450);
-        } else {
-          dispatch({ type: "open", panel: "calendar", origin });
-        }
+        openCalendarAtBar(origin);
       },
-    }),
-    [state, settings],
-  );
+    };
+  }, [state, settings]);
 
   return <BookingContext value={value}>{children}</BookingContext>;
 }

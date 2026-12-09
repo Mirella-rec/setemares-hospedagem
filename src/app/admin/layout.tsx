@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Waves } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { requireStaff } from "@/lib/auth";
 import { AdminNav, AdminNavLinks } from "./admin-nav";
+import { Logo } from "@/components/site/logo";
 
 export const metadata: Metadata = {
-  title: { default: "Painel", template: "%s · Painel Sete Mares" },
+  title: { default: "Painel", template: "%s · Painel Suítes Sete Mares" },
   robots: { index: false },
 };
 
@@ -15,9 +15,8 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
     <div className="flex flex-1 flex-col md:flex-row">
       <aside className="border-b bg-muted/30 p-4 md:w-60 md:border-r md:border-b-0">
-        <Link href="/admin" className="mb-4 flex items-center gap-2 px-3 font-semibold">
-          <Waves className="size-5 text-primary" aria-hidden />
-          Sete Mares
+        <Link href="/admin" className="mb-5 block px-2" aria-label="Painel Suítes Sete Mares">
+          <Logo size="sm" />
         </Link>
         <Suspense fallback={<AdminNavLinks pathname={null} />}>
           <AdminNav />

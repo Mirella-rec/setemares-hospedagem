@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Originais da marca (fotos em alta, HEIC) — as versões otimizadas ficam em public/img
+/brand/
