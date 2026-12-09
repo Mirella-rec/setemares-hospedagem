@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
 
@@ -27,13 +28,17 @@ export function HeroSlider() {
           >
             <div
               key={i === active ? `on-${active}` : "off"}
-              className={cn("absolute inset-0 bg-cover bg-center", i === active && "animate-kb")}
-              style={{ backgroundImage: s.src ? `url(${s.src})` : s.placeholder }}
-            />
+              className={cn("absolute inset-0", i === active && "animate-kb")}
+              style={s.src ? undefined : { backgroundImage: s.placeholder }}
+            >
+              {s.src && (
+                <Image src={s.src} alt="" fill priority={i === 0} sizes="100vw" className="object-cover" />
+              )}
+            </div>
           </div>
         ))}
         {/* Escurece para o texto branco ter contraste */}
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/45 via-ink/20 to-ink/60" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/25 to-ink/65" />
       </div>
       <div className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 gap-2 tab:bottom-auto tab:left-auto tab:right-8 tab:top-1/2 tab:translate-x-0 tab:flex-col">
         {slides.map((s, i) => (

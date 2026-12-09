@@ -1,6 +1,7 @@
 "use client";
 
 import { Dialog } from "@base-ui/react/dialog";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { site } from "@/content/site";
@@ -35,12 +36,22 @@ export function GallerySection() {
                   setIndex(i);
                 }}
                 aria-label={`Ampliar foto ${i + 1} de ${photos.length}: ${p.alt}`}
-                className="group block h-full w-full overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sea"
+                className="group block h-full w-full overflow-hidden rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sea"
               >
                 <span
-                  className="block aspect-[4/3] h-full w-full bg-cover bg-center transition-transform duration-500 ease-site group-hover:scale-105"
-                  style={{ backgroundImage: p.src ? `url(${p.src})` : p.placeholder }}
-                />
+                  className="relative block aspect-[4/3] h-full w-full overflow-hidden rounded-xl transition-transform duration-500 ease-site group-hover:scale-[1.03]"
+                  style={p.src ? undefined : { backgroundImage: p.placeholder }}
+                >
+                  {p.src && (
+                    <Image
+                      src={p.src}
+                      alt=""
+                      fill
+                      sizes={i === 0 ? "(max-width: 1080px) 100vw, 33vw" : "(max-width: 1080px) 50vw, 33vw"}
+                      className="object-cover"
+                    />
+                  )}
+                </span>
               </button>
             </li>
           ))}
@@ -69,11 +80,15 @@ export function GallerySection() {
             {current && (
               <figure className="w-[min(92vw,1100px,calc((100svh-140px)*1.5))]">
                 <div
-                  role="img"
-                  aria-label={current.alt}
-                  className="aspect-[3/2] w-full bg-cover bg-center"
-                  style={{ backgroundImage: current.src ? `url(${current.src})` : current.placeholder }}
-                />
+                  className="relative aspect-[3/2] w-full"
+                  style={current.src ? undefined : { backgroundImage: current.placeholder }}
+                >
+                  {current.src ? (
+                    <Image src={current.src} alt={current.alt} fill sizes="92vw" className="object-contain" />
+                  ) : (
+                    <span role="img" aria-label={current.alt} />
+                  )}
+                </div>
                 <figcaption className="mt-3 text-center text-sm text-white/80" aria-live="polite">
                   {current.alt} · {index! + 1}/{photos.length}
                 </figcaption>

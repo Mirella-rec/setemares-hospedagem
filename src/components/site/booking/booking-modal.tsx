@@ -1,6 +1,7 @@
 "use client";
 
 import { Dialog } from "@base-ui/react/dialog";
+import Image from "next/image";
 import { ArrowLeft, Check, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
@@ -241,11 +242,10 @@ function RoomCard({
   return (
     <article className={cn("grid overflow-hidden rounded-2xl border border-line bg-white shadow-card tab:grid-cols-[240px_1fr]", !o.available && "opacity-60")}>
       <div
-        className="relative min-h-40 bg-cover bg-center"
-        style={{ backgroundImage: o.photo ? `url(${o.photo})` : "linear-gradient(135deg,#2a6f73,#1c3d30)" }}
-        role="img"
-        aria-label={o.photo ? `Foto: ${o.name}` : `Foto da acomodação ${o.name} (em breve)`}
+        className="relative min-h-48"
+        style={o.photo ? undefined : { backgroundImage: "linear-gradient(135deg,#38b7fe,#0b6fa8)" }}
       >
+        {o.photo && <Image src={o.photo} alt={`Foto: ${o.name}`} fill sizes="(max-width: 760px) 100vw, 240px" className="object-cover" />}
         {o.available && o.unitsLeft === 1 && (
           <span className="absolute left-3 top-3 rounded-full bg-coral px-2.5 py-1 text-[11px] font-bold uppercase tracking-[1.5px] text-white">
             Última disponível!

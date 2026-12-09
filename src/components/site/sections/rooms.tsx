@@ -33,8 +33,9 @@ export function RoomsSection({ catalog }: { catalog: Catalog }) {
                   <Photo
                     src={acc.photos[0] ?? null}
                     alt={acc.photos[0] ? `Foto: ${acc.name}` : `[Foto: ${acc.name}]`}
-                    placeholder="linear-gradient(135deg,#2a6f73,#1c3d30)"
+                    placeholder="linear-gradient(135deg,#38b7fe,#0b6fa8)"
                     className="aspect-[4/3]"
+                    sizes="(max-width: 760px) 100vw, (max-width: 1180px) 50vw, 25vw"
                   />
                   {acc.badge && (
                     <span className="absolute left-3 top-3 rounded-full bg-sun px-2.5 py-1 text-[11px] font-bold uppercase tracking-[1.5px] text-ink">

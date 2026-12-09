@@ -30,12 +30,12 @@ export const site = {
     titleLine2: "do jeito que você gosta",
     subtitle:
       "Suítes e casas aconchegantes na Vila Júlia, a cerca de 5 minutos a pé da Praia da Enseada. Piscina, ar-condicionado e aquele clima de casa de praia. Reserve direto e pague menos.",
-    // As fotos reais entram em src (lista gerada pelo scripts/import-photos); enquanto isso, degradês da marca.
+    // Fotos de public/img/acomodacoes (geradas por scripts/import-photos.py). Sem foto, usa o degradê.
     slides: [
-      { src: null, alt: "Fachada das Suítes Sete Mares", placeholder: g.sky },
-      { src: null, alt: "Piscina", placeholder: g.sunset },
-      { src: null, alt: "Suíte de casal", placeholder: g.sea },
-      { src: null, alt: "Praia da Enseada", placeholder: g.sand },
+      { src: "/img/acomodacoes/guaiuba/03.webp", alt: "Área externa colorida da Casa Guaiuba", placeholder: g.sky },
+      { src: "/img/acomodacoes/asturias/02.webp", alt: "Rede e cadeira de vime na Casa Asturias", placeholder: g.sunset },
+      { src: "/img/acomodacoes/enseada/02.webp", alt: "Suíte de parede amarela na Casa Enseada", placeholder: g.sea },
+      { src: "/img/acomodacoes/suite-2/06.webp", alt: "Suíte familiar com beliche", placeholder: g.sand },
     ] as { src: string | null; alt: string; placeholder: string }[],
   },
 
@@ -116,14 +116,14 @@ export const site = {
     },
   ],
 
-  /** Galeria (#galeria): substituída pelas fotos reais em public/img */
+  /** Galeria (#galeria): fotos de public/img/acomodacoes */
   gallery: [
-    { src: null, alt: "Fachada das Suítes Sete Mares", placeholder: g.sky },
-    { src: null, alt: "Suíte de casal", placeholder: g.sea },
-    { src: null, alt: "Piscina", placeholder: g.sunset },
-    { src: null, alt: "Suíte familiar", placeholder: g.sand },
-    { src: null, alt: "Varanda com jardim", placeholder: g.sky },
-    { src: null, alt: "Praia da Enseada", placeholder: g.sea },
+    { src: "/img/acomodacoes/asturias/02.webp", alt: "Rede e cadeira de vime na Casa Asturias", placeholder: g.sky },
+    { src: "/img/acomodacoes/guaiuba/03.webp", alt: "Área externa da Casa Guaiuba", placeholder: g.sea },
+    { src: "/img/acomodacoes/enseada/01.webp", alt: "Detalhe da Casa Enseada", placeholder: g.sunset },
+    { src: "/img/acomodacoes/suite-1/03.webp", alt: "Suíte 1, de casal", placeholder: g.sand },
+    { src: "/img/acomodacoes/suite-2/05.webp", alt: "Beliche da Suíte 2", placeholder: g.sky },
+    { src: "/img/acomodacoes/suite-9/04.webp", alt: "Suíte 9, familiar", placeholder: g.sea },
   ] as { src: string | null; alt: string; placeholder: string }[],
 
   /**
