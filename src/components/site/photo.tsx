@@ -30,7 +30,7 @@ export function Photo({
   return (
     <div role="img" aria-label={alt} className={cn("relative overflow-hidden", className)} style={{ backgroundImage: placeholder }}>
       <span className="absolute bottom-2 left-2 rounded bg-ink/40 px-2 py-0.5 text-[11px] text-white/90" aria-hidden>
-        [Foto: {alt}]
+        [{alt}]
       </span>
     </div>
   );

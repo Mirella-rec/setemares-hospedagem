@@ -57,6 +57,8 @@ export type QuoteOption = {
   badge: string | null;
   photo: string | null;
   available: boolean;
+  /** Unidades que a acomodação tem no total e quantas estão livres nas datas. */
+  units: number;
   unitsLeft: number;
   /** Motivo de indisponibilidade/bloqueio (capacidade, estadia mínima, esgotado). */
   reason: string | null;
@@ -98,6 +100,7 @@ export async function getQuoteOptions(req: QuoteRequest): Promise<QuoteResponse>
       badge: acc.badge,
       photo: acc.photos[0] ?? null,
       available: reason === null,
+      units: acc.units,
       unitsLeft: free.length,
       reason,
       quote: {

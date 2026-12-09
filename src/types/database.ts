@@ -29,6 +29,7 @@ export type Database = {
           valid_to: string | null
           value: number | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           code: string
@@ -72,6 +73,7 @@ export type Database = {
           profile_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           birth_date?: string | null
           created_at?: string
@@ -123,6 +125,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           badge?: string | null
@@ -177,6 +180,7 @@ export type Database = {
           weekend_days: number[]
           weekend_multiplier: number
         }
+        ComputedFields: never
         Insert: {
           deposit_rate?: number
           free_cancel_days?: number
@@ -210,6 +214,7 @@ export type Database = {
           role: Database["public"]["Enums"]["user_role"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name?: string | null
@@ -254,6 +259,7 @@ export type Database = {
           total_amount: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           adults?: number
           arrival_window?: string | null
@@ -275,7 +281,7 @@ export type Database = {
           room_id: string
           source?: Database["public"]["Enums"]["booking_source"]
           status?: Database["public"]["Enums"]["reservation_status"]
-          stay?: unknown
+          stay?: never
           total_amount?: number
           updated_at?: string
         }
@@ -300,7 +306,7 @@ export type Database = {
           room_id?: string
           source?: Database["public"]["Enums"]["booking_source"]
           status?: Database["public"]["Enums"]["reservation_status"]
-          stay?: unknown
+          stay?: never
           total_amount?: number
           updated_at?: string
         }
@@ -346,6 +352,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           area_m2?: number | null
@@ -393,6 +400,7 @@ export type Database = {
           status: Database["public"]["Enums"]["room_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           floor?: number | null
@@ -435,6 +443,7 @@ export type Database = {
           starts_on: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           ends_on: string
@@ -464,9 +473,12 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      expire_stale_reservations: { Args: never; Returns: number }
-      is_admin: { Args: never; Returns: boolean }
-      is_staff: { Args: never; Returns: boolean }
+      expire_stale_reservations: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       booking_rate: "flex" | "pix"

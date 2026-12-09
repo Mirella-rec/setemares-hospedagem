@@ -246,12 +246,13 @@ function RoomCard({
         style={o.photo ? undefined : { backgroundImage: "linear-gradient(135deg,#38b7fe,#0b6fa8)" }}
       >
         {o.photo && <Image src={o.photo} alt={`Foto: ${o.name}`} fill sizes="(max-width: 760px) 100vw, 240px" className="object-cover" />}
-        {o.available && o.unitsLeft === 1 && (
+        {/* Escassez só é real quando há várias unidades e resta uma */}
+        {o.available && o.units > 1 && o.unitsLeft === 1 && (
           <span className="absolute left-3 top-3 rounded-full bg-coral px-2.5 py-1 text-[11px] font-bold uppercase tracking-[1.5px] text-white">
             Última disponível!
           </span>
         )}
-        {o.badge && !(o.available && o.unitsLeft === 1) && (
+        {o.badge && !(o.available && o.units > 1 && o.unitsLeft === 1) && (
           <span className="absolute left-3 top-3 rounded-full bg-sun px-2.5 py-1 text-[11px] font-bold uppercase tracking-[1.5px] text-ink">{o.badge}</span>
         )}
       </div>

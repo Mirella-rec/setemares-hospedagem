@@ -16,8 +16,10 @@ export function RoomsSection({ catalog }: { catalog: Catalog }) {
         <div
           className={cn(
             "mt-10 grid gap-5 tab:grid-cols-2",
-            // Evita um card sozinho na última linha: 4 → 2×2 / 4 em linha; senão 3 colunas
-            catalog.accommodations.length % 3 === 1 ? "wide:grid-cols-4" : "desk:grid-cols-3",
+            // Evita cards sobrando na última linha: múltiplos de 4 (ou resto 1 em 3) → 4 colunas; senão 3
+            catalog.accommodations.length % 4 === 0 || catalog.accommodations.length % 3 === 1
+              ? "wide:grid-cols-4"
+              : "desk:grid-cols-3",
           )}
         >
           {catalog.accommodations.map((acc) => {
@@ -32,7 +34,7 @@ export function RoomsSection({ catalog }: { catalog: Catalog }) {
                 <div className="relative">
                   <Photo
                     src={acc.photos[0] ?? null}
-                    alt={acc.photos[0] ? `Foto: ${acc.name}` : `[Foto: ${acc.name}]`}
+                    alt={`Foto: ${acc.name}`}
                     placeholder="linear-gradient(135deg,#38b7fe,#0b6fa8)"
                     className="aspect-[4/3]"
                     sizes="(max-width: 760px) 100vw, (max-width: 1180px) 50vw, 25vw"
