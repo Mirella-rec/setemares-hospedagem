@@ -28,7 +28,7 @@ export function RoomsSection({ catalog }: { catalog: Catalog }) {
               acc.highlight,
             ].filter(Boolean) as string[];
             return (
-              <article key={acc.id} className="flex flex-col border border-line bg-white">
+              <article key={acc.id} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-card">
                 <div className="relative">
                   <Photo
                     src={acc.photos[0] ?? null}
@@ -37,7 +37,7 @@ export function RoomsSection({ catalog }: { catalog: Catalog }) {
                     className="aspect-[4/3]"
                   />
                   {acc.badge && (
-                    <span className="absolute left-3 top-3 bg-gold px-2 py-1 text-[11px] font-medium uppercase tracking-[1.5px] text-forest">
+                    <span className="absolute left-3 top-3 rounded-full bg-sun px-2.5 py-1 text-[11px] font-bold uppercase tracking-[1.5px] text-ink">
                       {acc.badge}
                     </span>
                   )}

@@ -10,7 +10,7 @@ export function StructureSection() {
         <SectionHeading eyebrow={structure.eyebrow} title={structure.title} className="max-w-2xl" />
         <div className="mt-10 grid gap-5 tab:grid-cols-2 desk:grid-cols-3">
           {structure.items.map((item) => (
-            <article key={item.title} className="border border-line bg-white">
+            <article key={item.title} className="overflow-hidden rounded-2xl border border-line bg-white shadow-card">
               <Photo src={null} alt={`Foto: ${item.title}`} placeholder={item.placeholder} className="aspect-[4/3]" />
               <div className="p-6">
                 <h3 className="font-serif text-[26px] leading-tight">{item.title}</h3>

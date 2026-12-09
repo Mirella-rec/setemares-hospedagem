@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { useBooking } from "./booking/booking-provider";
 import { MobileMenu } from "./mobile-menu";
 import { WhatsAppIcon } from "./whatsapp-icon";
+import { Logo } from "./logo";
 
 /** Header fixo: transparente sobre o hero, sólido depois de rolar além dele. */
 export function Header() {
@@ -36,10 +37,7 @@ export function Header() {
     >
       <div className="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-6 px-5 tab:px-8">
         <Link href="/" className="leading-none" aria-label={`${site.name} — início`}>
-          <span className="block font-serif text-[26px]">{site.name}</span>
-          <span className={cn("eyebrow mt-1 block text-[9.5px] tracking-[3px]", solid ? "text-mut" : "text-white/80")}>
-            {site.subtitle}
-          </span>
+          <Logo tone={solid ? "navy" : "sun"} />
         </Link>
 
         <nav aria-label="Seções" className="hidden desk:block">
@@ -68,7 +66,7 @@ export function Header() {
             <WhatsAppIcon className="size-5" />
             <span className="hidden wide:inline">WhatsApp</span>
           </a>
-          <button type="button" className="btn-site hidden bg-terra text-white hover:bg-terra/90 tab:inline-flex" onClick={(e) => reserve(e.currentTarget)}>
+          <button type="button" className="btn-site hidden bg-sun text-ink hover:brightness-95 tab:inline-flex" onClick={(e) => reserve(e.currentTarget)}>
             Reserve já!
           </button>
           <button

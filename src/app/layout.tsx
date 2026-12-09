@@ -1,11 +1,31 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Geist, Geist_Mono, Jost } from "next/font/google";
+import { DM_Serif_Display, Geist_Mono, Nunito_Sans, Sacramento } from "next/font/google";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
-const geistSans = Geist({
+// Identidade Suítes Sete Mares. As variáveis ficam no <html> para valerem
+// também nos popovers/diálogos renderizados em portal.
+
+/** Texto do site e do painel. */
+const nunito = Nunito_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["300", "400", "600", "700"],
+});
+
+/** Títulos: serifa encorpada, próxima do "SETE MARES" do logo. */
+const serif = DM_Serif_Display({
+  variable: "--font-dm-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
+/** Manuscrito do "suites" do logo: só em detalhes. */
+const script = Sacramento({
+  variable: "--font-sacramento",
+  subsets: ["latin"],
+  weight: "400",
 });
 
 const geistMono = Geist_Mono({
@@ -13,35 +33,21 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// Fontes do site público. As variáveis ficam no <html> para valerem também
-// nos popovers/diálogos renderizados em portal; o painel continua com a Geist.
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-});
-
-const jost = Jost({
-  variable: "--font-jost",
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "Casa Sete Mares",
-    template: "%s · Casa Sete Mares",
+    default: "Suítes Sete Mares · Temporada no Guarujá",
+    template: "%s · Suítes Sete Mares",
   },
-  description: "Hospedagem à beira-mar. Reserve seu quarto online.",
+  description:
+    "Suítes e casas de temporada no Guarujá, a poucos minutos da Praia da Enseada. Reserve direto pelo site e confirme pelo WhatsApp.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${geistSans.variable} ${geistMono.variable} ${cormorant.variable} ${jost.variable} h-full antialiased`}
+      className={`${nunito.variable} ${serif.variable} ${script.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">{children}</body>
     </html>

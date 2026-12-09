@@ -22,9 +22,9 @@ export function BookingBar({ className }: { className?: string }) {
       : "Selecione as datas para ver as tarifas e a disponibilidade";
 
   return (
-    <section id="busca" aria-label="Buscar disponibilidade" className={cn("bg-white text-ink shadow-[0_10px_40px_rgba(20,35,28,0.12)]", className)}>
-      <div className="flex items-center justify-between gap-4 bg-forest px-5 py-3 text-white">
-        <span className="eyebrow text-gold">Reserve direto</span>
+    <section id="busca" aria-label="Buscar disponibilidade" className={cn("overflow-hidden rounded-2xl bg-white text-ink shadow-[0_10px_40px_rgba(12,53,83,0.14)]", className)}>
+      <div className="flex items-center justify-between gap-4 bg-navy px-5 py-3 text-white">
+        <span className="eyebrow text-sun">Reserve direto</span>
         <span className="font-serif text-lg italic">Melhor tarifa garantida</span>
       </div>
 
@@ -80,7 +80,7 @@ export function BookingBar({ className }: { className?: string }) {
         </p>
         <p className="text-mut">
           Reservando direto: sem taxas de plataforma ·{" "}
-          <span className="font-medium text-terra">{site.booking.directCouponLabel}</span>
+          <span className="font-bold text-sea">{site.booking.directCouponLabel}</span>
         </p>
       </div>
 

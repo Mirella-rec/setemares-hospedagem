@@ -37,7 +37,7 @@ export function FloatingActions({ fromPrice }: { fromPrice: number | null }) {
         rel="noopener noreferrer"
         aria-label="Falar no WhatsApp"
         className={cn(
-          "fixed bottom-5 right-5 z-30 flex size-14 items-center justify-center rounded-full bg-wa text-white shadow-[0_8px_24px_rgba(20,35,28,0.25)] transition-[opacity,transform] duration-300",
+          "fixed bottom-5 right-5 z-30 flex size-14 items-center justify-center rounded-full bg-wa text-white shadow-[0_8px_24px_rgba(12,53,83,0.25)] transition-[opacity,transform] duration-300",
           "before:absolute before:inset-0 before:animate-[anel_2.4s_ease-out_infinite] before:rounded-full before:border-2 before:border-wa",
           showBar && "pointer-events-none translate-y-4 opacity-0",
         )}
@@ -61,7 +61,7 @@ export function FloatingActions({ fromPrice }: { fromPrice: number | null }) {
             </>
           )}
         </div>
-        <button type="button" tabIndex={showBar ? 0 : -1} className="btn-site bg-terra text-white" onClick={(e) => reserve(e.currentTarget)}>
+        <button type="button" tabIndex={showBar ? 0 : -1} className="btn-site bg-sun text-ink hover:brightness-95" onClick={(e) => reserve(e.currentTarget)}>
           Reservar
         </button>
         <a

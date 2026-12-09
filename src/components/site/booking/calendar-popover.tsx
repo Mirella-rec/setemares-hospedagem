@@ -127,7 +127,7 @@ function CalendarBody() {
         >
           <ChevronLeft className="size-5" />
         </button>
-        <p aria-live="polite" className="min-h-5 text-center text-sm text-terra">
+        <p aria-live="polite" className="min-h-5 text-center text-sm text-coral">
           {minNightsHint}
         </p>
         <button
@@ -181,7 +181,7 @@ function CalendarBody() {
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-mut">
           <span>Valores por noite, a partir de</span>
           <span className="flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-terra" aria-hidden /> Alta temporada
+            <span className="size-2 rounded-full bg-coral" aria-hidden /> Alta temporada
           </span>
           <span>— Esgotado</span>
         </div>
@@ -254,12 +254,12 @@ function DayButton({
           soldOut && !selected && !isPast && "line-through",
         )}
       >
-        {isToday && <span className="absolute top-1 size-1 rounded-full bg-terra" aria-hidden />}
+        {isToday && <span className="absolute top-1 size-1 rounded-full bg-coral" aria-hidden />}
         <span>{Number(date.slice(8))}</span>
         <span
           className={cn(
             "mt-1 h-3 text-[10.5px] font-medium tabular-nums no-underline",
-            selected ? "text-white/80" : high ? "text-terra" : "text-sea",
+            selected ? "text-white/80" : high ? "text-coral" : "text-sea",
             disabled && !selected && "text-mut/45",
           )}
           aria-hidden

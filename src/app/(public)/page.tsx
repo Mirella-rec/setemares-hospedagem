@@ -21,7 +21,7 @@ export default async function HomePage() {
       <section id="topo" className="relative flex min-h-[100svh] items-center overflow-hidden bg-ink text-white">
         <HeroSlider />
         <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 pb-40 pt-32 tab:px-8">
-          <p className="eyebrow text-gold">{site.hero.eyebrow}</p>
+          <p className="eyebrow text-sun">{site.hero.eyebrow}</p>
           <h1 className="mt-5 max-w-3xl font-serif text-[clamp(44px,7vw,65px)] font-normal leading-[1.02]">
             {site.hero.titleLine1}
             <br />

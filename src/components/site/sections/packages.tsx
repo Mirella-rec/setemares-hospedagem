@@ -15,9 +15,9 @@ export function PackagesSection({ catalog }: { catalog: Catalog }) {
           {catalog.packages.map((pkg) => {
             const price = packagePrice(pkg, catalog);
             return (
-              <article key={pkg.slug} className="flex flex-col border border-line bg-white p-6">
+              <article key={pkg.slug} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white p-6 shadow-card">
                 {pkg.badge && (
-                  <span className="self-start bg-terra px-2 py-1 text-[11px] font-medium uppercase tracking-[1.5px] text-white">{pkg.badge}</span>
+                  <span className="self-start rounded-full bg-coral px-2.5 py-1 text-[11px] font-bold uppercase tracking-[1.5px] text-white">{pkg.badge}</span>
                 )}
                 {pkg.periodLabel && <p className="mt-4 text-[12px] uppercase tracking-[1.5px] text-mut">{pkg.periodLabel}</p>}
                 <h3 className="mt-1 font-serif text-[28px] leading-tight">{pkg.name}</h3>
@@ -32,7 +32,7 @@ export function PackagesSection({ catalog }: { catalog: Catalog }) {
                 <div className="mt-auto pt-6">
                   {pkg.couponCode && (
                     <p className="text-[13px] text-mut">
-                      Cupom <span className="font-medium tracking-[1px] text-terra">{pkg.couponCode}</span>
+                      Cupom <span className="font-bold tracking-[1px] text-sea">{pkg.couponCode}</span>
                     </p>
                   )}
                   {price && (

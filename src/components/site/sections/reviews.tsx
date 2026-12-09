@@ -23,8 +23,8 @@ export function ReviewsSection() {
         )}
         <ul className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4" aria-label="Avaliações">
           {items.map((r, i) => (
-            <li key={i} className="w-[min(86vw,380px)] shrink-0 snap-start border border-line bg-white p-6">
-              <p className="text-gold" aria-label="5 estrelas">★★★★★</p>
+            <li key={i} className="w-[min(86vw,380px)] shrink-0 snap-start rounded-2xl border border-line bg-white p-6">
+              <p className="text-sun" aria-label="5 estrelas">★★★★★</p>
               <blockquote className="mt-3 text-[15.5px] leading-relaxed text-ink2">“{r.text}”</blockquote>
               <p className="mt-4 text-sm">
                 <span className="font-medium">{r.author}</span>
