@@ -1,129 +1,165 @@
 /**
- * Textos e dados editáveis do site público.
- * Itens entre [colchetes] são placeholders: troque pelo conteúdo real da pousada.
+ * Textos e dados editáveis do site público — Suítes Sete Mares (Guarujá – SP).
+ * Fontes: Google Meu Negócio, fotos do Drive da pousada e o logo.
+ * Itens entre [colchetes] ainda precisam ser confirmados com a cliente.
  */
+
+/** Degradês da marca, usados enquanto uma foto não está disponível. */
+const g = {
+  sky: "linear-gradient(135deg,#38b7fe 0%,#0b6fa8 100%)",
+  sunset: "linear-gradient(160deg,#ffde59 0%,#38b7fe 70%)",
+  sea: "linear-gradient(140deg,#0b6fa8 0%,#0c3553 100%)",
+  sand: "linear-gradient(150deg,#fff5db 0%,#ffde59 100%)",
+};
+
 export const site = {
-  name: "Casa Sete Mares",
-  subtitle: "Pousada · [Cidade – UF]",
+  name: "Suítes Sete Mares",
+  subtitle: "Temporada no Guarujá",
+
+  address: {
+    street: "Av. Santa Maria, 80 – Vila Júlia",
+    city: "Guarujá – SP",
+    zip: "11440-110",
+  },
+  googleMapsPlaceUrl:
+    "https://www.google.com/maps/place/Suites+sete+mares/@-23.9899877,-46.2444653,17z/data=!4m6!3m5!1s0x94d1ffd25b55093f:0xc5a566c4a289659!8m2!3d-23.9899877!4d-46.2444653",
+
   hero: {
-    eyebrow: "[Cidade] · [Litoral de São Paulo]",
-    titleLine1: "Dias lentos,",
-    titleLine2: "o mar logo ali",
+    eyebrow: "Guarujá · Praia da Enseada",
+    titleLine1: "Temporada de praia,",
+    titleLine2: "do jeito que você gosta",
     subtitle:
-      "[Uma frase sobre a pousada: poucas acomodações, café da manhã caprichado e a praia a poucos passos.] Reserve direto e pague menos.",
-    // Troque por fotos reais em /public/img (webp, ~1920px). Enquanto isso, gradientes.
+      "Suítes e casas aconchegantes na Vila Júlia, a cerca de 5 minutos a pé da Praia da Enseada. Piscina, ar-condicionado e aquele clima de casa de praia. Reserve direto e pague menos.",
+    // As fotos reais entram em src (lista gerada pelo scripts/import-photos); enquanto isso, degradês da marca.
     slides: [
-      { src: null, alt: "[Vista aérea da pousada]", placeholder: "linear-gradient(135deg,#2a6f73 0%,#1c3d30 55%,#14231c 100%)" },
-      { src: null, alt: "[Piscina ao entardecer]", placeholder: "linear-gradient(160deg,#c9a46a 0%,#b86a3e 45%,#1c3d30 100%)" },
-      { src: null, alt: "[Café da manhã na varanda]", placeholder: "linear-gradient(140deg,#eee6d9 0%,#6b7069 50%,#14231c 100%)" },
-      { src: null, alt: "[Praia em frente à pousada]", placeholder: "linear-gradient(180deg,#2a6f73 0%,#e4dccf 60%,#c9a46a 100%)" },
+      { src: null, alt: "Fachada das Suítes Sete Mares", placeholder: g.sky },
+      { src: null, alt: "Piscina", placeholder: g.sunset },
+      { src: null, alt: "Suíte de casal", placeholder: g.sea },
+      { src: null, alt: "Praia da Enseada", placeholder: g.sand },
     ] as { src: string | null; alt: string; placeholder: string }[],
   },
+
   nav: [
     { href: "#pousada", label: "A pousada" },
     { href: "#acomodacoes", label: "Acomodações" },
-    { href: "#gastronomia", label: "Gastronomia" },
+    { href: "#comodidades", label: "Comodidades" },
     { href: "#lazer", label: "Lazer" },
     { href: "#pacotes", label: "Pacotes" },
     { href: "#localizacao", label: "Localização" },
   ],
+
   booking: {
     directCoupon: "DIRETO10",
     directCouponLabel: "cupom DIRETO10 = 10% off",
   },
 
-  /** Seção "Por que escolher" (#pousada) */
+  /** Seção "A pousada" (#pousada) */
   about: {
     eyebrow: "A pousada",
-    title: "Um refúgio pequeno, de propósito",
+    title: "Um cantinho de praia para chamar de seu",
     text: [
-      "[Conte a história da Casa Sete Mares: quem recebe, há quanto tempo, o que torna a estadia especial.]",
-      "[Segundo parágrafo: o clima da casa, o ritmo dos dias, o que o hóspede encontra ao chegar.]",
+      "As Suítes Sete Mares ficam na Vila Júlia, no Guarujá, a cerca de 5 minutos a pé da Praia da Enseada. São suítes e casas de temporada simples, limpas e aconchegantes, para quem quer aproveitar o mar e descansar sem complicação.",
+      "[Conte quem recebe os hóspedes e um pouco da história da pousada — as avaliações elogiam muito o atendimento atencioso e as dicas para conhecer a região.]",
     ],
     highlights: [
-      { icon: "waves", title: "[Pé na areia]", text: "[A praia a X passos do portão.]" },
-      { icon: "home", title: "Poucas acomodações", text: "Atendimento próximo e silêncio de verdade." },
-      { icon: "coffee", title: "[Café da manhã caprichado]", text: "[Pães da casa, frutas da estação, tapioca na hora.]" },
-      { icon: "leaf", title: "[Jardim tropical]", text: "[Redes à sombra e cantos para ler.]" },
+      { icon: "waves", title: "5 min da Praia da Enseada", text: "Dá para ir e voltar da praia a pé." },
+      { icon: "pool", title: "Piscina", text: "Para os dias de descanso sem sair da pousada." },
+      { icon: "paw", title: "Pet friendly", text: "Seu bichinho também pode vir. [Confirme as regras.]" },
+      { icon: "wifi", title: "Wi-Fi e ar-condicionado", text: "Conforto para os dias quentes do litoral." },
     ],
   },
 
   /** Seção "Estrutura" (#estrutura) */
   structure: {
     eyebrow: "Estrutura",
-    title: "Tudo o que você precisa, nada que atrapalhe",
+    title: "Tudo pensado para os dias de praia",
     items: [
-      { title: "[Café da manhã]", text: "[Servido das 8h às 10h30 na varanda.]", placeholder: "linear-gradient(150deg,#eee6d9,#c9a46a)" },
-      { title: "[Piscina]", text: "[Aberta das 8h às 20h, com espreguiçadeiras.]", placeholder: "linear-gradient(150deg,#2a6f73,#1c3d30)" },
-      { title: "[Varanda e jardim]", text: "[Redes, sombra e vista para o mar.]", placeholder: "linear-gradient(150deg,#6b7069,#1c3d30)" },
+      { title: "Piscina", text: "Área de piscina para refrescar entre um passeio e outro.", placeholder: g.sky },
+      { title: "Chuveiro externo", text: "Para tirar a areia antes de entrar na suíte.", placeholder: g.sunset },
+      { title: "Varanda com jardim", text: "Bancos, plantas e sombra para relaxar no fim de tarde.", placeholder: g.sea },
     ],
   },
 
-  /** Comodidades presentes em todas as acomodações */
-  amenities: ["Ar-condicionado", "Wi-Fi", "[Café da manhã]", "Enxoval de banho e cama", "[Amenities]", "[Estacionamento]"],
+  /** Comodidades presentes nas acomodações (confirme item a item com a cliente) */
+  amenities: ["Ar-condicionado", "Wi-Fi", "Frigobar", "[Micro-ondas]", "Roupa de cama e banho", "Estacionamento para motos"],
 
   /** Faixa "Reserve direto" */
   direct: {
     eyebrow: "Reserve direto",
     title: "Reservando aqui, você paga menos",
     text: "Sem taxas de plataforma: o valor vai direto para a pousada, e você ainda ganha 10% com o cupom DIRETO10.",
-    perks: ["[Late checkout, conforme disponibilidade]", "[Drink de boas-vindas]", "Atendimento direto pelo WhatsApp", "Cancelamento grátis na Tarifa Flexível"],
+    perks: [
+      "Sem taxas de plataforma",
+      "Atendimento direto pelo WhatsApp",
+      "Cancelamento grátis na Tarifa Flexível",
+      "10% de desconto com o cupom DIRETO10",
+    ],
   },
 
-  /** Serviços (#servicos), com âncoras #gastronomia e #lazer */
+  /** Comodidades e lazer (#servicos), com âncoras #comodidades e #lazer */
   services: [
     {
-      id: "gastronomia",
-      eyebrow: "Gastronomia",
-      title: "[Sabores da casa]",
-      text: "[Descreva o café da manhã e o que mais a pousada serve: lanches, petiscos, bar.]",
-      items: ["[Café da manhã incluso]", "[Pães e bolos feitos aqui]", "[Opções sem glúten sob pedido]"],
-      placeholder: "linear-gradient(150deg,#c9a46a,#b86a3e)",
+      id: "comodidades",
+      eyebrow: "Comodidades",
+      title: "Conforto de casa, perto do mar",
+      text: "As suítes têm ar-condicionado, Wi-Fi e frigobar, e você conta com chuveiro externo para chegar da praia sem levar areia para dentro.",
+      items: ["Ar-condicionado e Wi-Fi", "Frigobar [e micro-ondas]", "Chuveiro externo", "Estacionamento para motos"],
+      placeholder: g.sand,
     },
     {
       id: "lazer",
       eyebrow: "Lazer",
-      title: "[Dias para não fazer nada]",
-      text: "[Descreva a piscina, a praia, passeios próximos e o que emprestamos aos hóspedes.]",
-      items: ["[Piscina]", "[Cadeiras e guarda-sol para a praia]", "[Indicação de passeios de barco e trilhas]"],
-      placeholder: "linear-gradient(150deg,#2a6f73,#14231c)",
+      title: "Praia, piscina e o melhor do Guarujá",
+      text: "A Praia da Enseada fica a poucos minutos de caminhada, com restaurantes e comércio por perto. Para os dias de descanso, a piscina da pousada.",
+      items: ["Praia da Enseada a ~5 min a pé", "Piscina", "Restaurantes e mercados próximos"],
+      placeholder: g.sky,
     },
   ],
 
-  /** Galeria (#galeria): troque por fotos reais em /public/img */
+  /** Galeria (#galeria): substituída pelas fotos reais em public/img */
   gallery: [
-    { src: null, alt: "[Fachada da pousada]", placeholder: "linear-gradient(135deg,#2a6f73,#1c3d30)" },
-    { src: null, alt: "[Quarto Vista Mar]", placeholder: "linear-gradient(135deg,#e4dccf,#c9a46a)" },
-    { src: null, alt: "[Piscina]", placeholder: "linear-gradient(135deg,#2a6f73,#c9a46a)" },
-    { src: null, alt: "[Café da manhã]", placeholder: "linear-gradient(135deg,#eee6d9,#b86a3e)" },
-    { src: null, alt: "[Praia ao amanhecer]", placeholder: "linear-gradient(135deg,#c9a46a,#2a6f73)" },
-    { src: null, alt: "[Jardim]", placeholder: "linear-gradient(135deg,#6b7069,#1c3d30)" },
+    { src: null, alt: "Fachada das Suítes Sete Mares", placeholder: g.sky },
+    { src: null, alt: "Suíte de casal", placeholder: g.sea },
+    { src: null, alt: "Piscina", placeholder: g.sunset },
+    { src: null, alt: "Suíte familiar", placeholder: g.sand },
+    { src: null, alt: "Varanda com jardim", placeholder: g.sky },
+    { src: null, alt: "Praia da Enseada", placeholder: g.sea },
   ] as { src: string | null; alt: string; placeholder: string }[],
 
-  /** Depoimentos: use SÓ avaliações reais, com link para a fonte. A seção some se a lista estiver vazia. */
+  /**
+   * Depoimentos: nota real do Google; textos de avaliações só com autorização da cliente.
+   * A seção aparece se houver ao menos uma plataforma ou avaliação.
+   */
   reviews: {
-    platforms: [] as { name: string; score: string; url: string }[],
+    platforms: [
+      {
+        name: "Google",
+        score: "4,6",
+        count: "137 avaliações",
+        url: "https://www.google.com/maps/place/Suites+sete+mares/@-23.9899877,-46.2444653,17z/data=!4m6!3m5!1s0x94d1ffd25b55093f:0xc5a566c4a289659!8m2!3d-23.9899877!4d-46.2444653",
+      },
+    ] as { name: string; score: string; count?: string; url: string }[],
     items: [] as { text: string; author: string; source: string; url?: string }[],
   },
 
-  /** Localização (#localizacao): endereço exato vai na confirmação */
+  /** Localização (#localizacao) */
   location: {
     eyebrow: "Localização",
-    title: "[Bairro], [Cidade]",
-    text: "[Descreva a região: praia em frente, centrinho, o que dá para fazer a pé.] O endereço completo vai junto com a confirmação da reserva.",
+    title: "Vila Júlia, Guarujá",
+    text: "Estamos na Av. Santa Maria, na Vila Júlia, a cerca de 5 minutos a pé da Praia da Enseada, com restaurantes, mercados e farmácias por perto.",
     distances: [
-      { label: "[Praia]", value: "[50 m]" },
-      { label: "[Centro]", value: "[2 km]" },
-      { label: "[Aeroporto mais próximo]", value: "[120 km]" },
-      { label: "Estacionamento", value: "[Gratuito, no local]" },
+      { label: "Praia da Enseada", value: "~5 min a pé" },
+      { label: "Estacionamento", value: "Só para motos" },
+      { label: "Check-in", value: "A partir das 14h" },
+      { label: "Check-out", value: "Até as 11h" },
     ],
   },
 
-  /** Dúvidas frequentes (#duvidas). As respostas sobre reserva e tarifas seguem as regras do sistema. */
+  /** Dúvidas frequentes (#duvidas) */
   faq: [
     {
       q: "Quais são os horários de check-in e check-out?",
-      a: "[Check-in a partir das 14h e check-out até as 12h.] Se precisar de outro horário, fale com a gente pelo WhatsApp.",
+      a: "O check-in é a partir das 14h e o check-out até as 11h. Se precisar de outro horário, fale com a gente pelo WhatsApp.",
     },
     {
       q: "Como funciona a reserva pelo site?",
@@ -134,22 +170,22 @@ export const site = {
       a: "Na Tarifa Flexível você paga um sinal de 30% via Pix e o restante no check-in, com cancelamento grátis até 15 dias antes. No Pix Antecipado o pagamento é integral via Pix, com 8% de desconto, e não é reembolsável.",
     },
     {
-      q: "O café da manhã está incluso?",
-      a: "[Sim, o café da manhã está incluso em todas as tarifas e é servido das 8h às 10h30.]",
+      q: "Posso levar meu pet?",
+      a: "Sim, somos pet friendly. [Informe as regras: porte, quantidade e se há taxa.]",
+    },
+    {
+      q: "Tem estacionamento?",
+      a: "Temos estacionamento apenas para motos. Para carros, há opções na rua e estacionamentos pagos na região.",
     },
     {
       q: "Existe estadia mínima?",
       a: "Na alta temporada (15/12 a 05/03) a estadia mínima é de 3 noites, e no Réveillon, de 4 noites. Nas demais datas você pode reservar a partir de 1 noite.",
     },
-    {
-      q: "Vocês aceitam pets?",
-      a: "[Descreva a política de pets: se aceita, quais portes, se há taxa.]",
-    },
   ],
 
   /** Rodapé */
   footer: {
-    tagline: "[Pousada à beira-mar em Cidade – UF.]",
-    hours: ["[Check-in: a partir das 14h]", "[Check-out: até as 12h]", "[Café da manhã: 8h às 10h30]", "[Recepção: 8h às 22h]"],
+    tagline: "Suítes e casas de temporada a cerca de 5 minutos da Praia da Enseada, no Guarujá – SP.",
+    hours: ["Check-in: a partir das 14h", "Check-out: até as 11h", "Atendimento pelo WhatsApp"],
   },
 } as const;
