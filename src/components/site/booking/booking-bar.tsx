@@ -3,7 +3,6 @@
 import { CalendarDays, Tag, Users } from "lucide-react";
 import { useRef } from "react";
 import { brDate, guestsLabel, plural, shortDate } from "@/lib/calendar";
-import { site } from "@/content/site";
 import { nightsBetween } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 import { useBooking } from "./booking-provider";
@@ -79,8 +78,7 @@ export function BookingBar({ className }: { className?: string }) {
           {summary}
         </p>
         <p className="text-mut">
-          Reservando direto: sem taxas de plataforma ·{" "}
-          <span className="font-bold text-sea">{site.booking.directCouponLabel}</span>
+          Reservando direto: <span className="font-bold text-sea">sem taxas de plataforma</span>
         </p>
       </div>
 

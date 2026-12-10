@@ -5,7 +5,6 @@ import { DirectSection } from "@/components/site/sections/direct";
 import { FaqSection } from "@/components/site/sections/faq";
 import { GallerySection } from "@/components/site/sections/gallery";
 import { LocationSection } from "@/components/site/sections/location";
-import { PackagesSection } from "@/components/site/sections/packages";
 import { ReviewsSection } from "@/components/site/sections/reviews";
 import { RoomsSection } from "@/components/site/sections/rooms";
 import { ServicesSection } from "@/components/site/sections/services";
@@ -47,7 +46,6 @@ export default async function HomePage() {
       <RoomsSection catalog={catalog} />
       <DirectSection />
       <ServicesSection />
-      <PackagesSection catalog={catalog} />
       <GallerySection />
       <ReviewsSection />
       <LocationSection />

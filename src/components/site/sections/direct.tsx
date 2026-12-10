@@ -13,7 +13,7 @@ export function DirectSection() {
           <SectionHeading eyebrow={direct.eyebrow} title={direct.title} dark />
           <p className="mt-5 max-w-xl text-[17.5px] font-light leading-relaxed text-white/85">{direct.text}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <ReserveButton coupon={site.booking.directCoupon} className="bg-sun text-ink hover:brightness-95">
+            <ReserveButton className="bg-sun text-ink hover:brightness-95">
               Reservar agora
             </ReserveButton>
             <a href={waLink("duvidas")} target="_blank" rel="noopener noreferrer" className="btn-site border border-white/40 text-white hover:bg-white/10">

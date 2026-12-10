@@ -39,7 +39,7 @@ export function lodgingJsonLd(catalog: Catalog, siteUrl: string) {
     paymentAccepted: "Pix",
     address: {
       "@type": "PostalAddress",
-      streetAddress: street.replace(" – ", ", "),
+      streetAddress: street.split(" – ")[0],
       addressLocality: "Guarujá",
       addressRegion: "SP",
       postalCode: zip,
@@ -52,7 +52,7 @@ export function lodgingJsonLd(catalog: Catalog, siteUrl: string) {
     checkoutTime: "11:00",
     petsAllowed: true,
     numberOfRooms: catalog.accommodations.length,
-    amenityFeature: ["Wi-Fi", "Piscina", "Ar-condicionado", "Frigobar", "Chuveiro externo", "Estacionamento para motos"].map(
+    amenityFeature: ["Wi-Fi", "Ar-condicionado", "Frigobar", "Chuveiro externo", "Estacionamento para motos"].map(
       (name) => ({ "@type": "LocationFeatureSpecification", name, value: true }),
     ),
     containsPlace: catalog.accommodations.map((a) => ({
