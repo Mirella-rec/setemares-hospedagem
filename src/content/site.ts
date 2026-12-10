@@ -99,7 +99,7 @@ export const site = {
     {
       id: "comodidades",
       eyebrow: "Comodidades",
-      title: "Conforto de casa, perto do mar",
+      title: "Conforto e perto do mar",
       text: "As suítes têm ar-condicionado, Wi-Fi e frigobar, e você conta com chuveiro externo para chegar da praia sem levar areia para dentro.",
       items: ["Ar-condicionado e Wi-Fi", "Frigobar [e micro-ondas]", "Chuveiro externo", "Estacionamento para motos"],
       placeholder: g.sand,
