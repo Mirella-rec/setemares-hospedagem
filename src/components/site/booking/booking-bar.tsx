@@ -3,7 +3,6 @@
 import { CalendarDays, Tag, Users } from "lucide-react";
 import { useRef } from "react";
 import { brDate, guestsLabel, plural, shortDate } from "@/lib/calendar";
-import { site } from "@/content/site";
 import { nightsBetween } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 import { useBooking } from "./booking-provider";
@@ -25,7 +24,6 @@ export function BookingBar({ className }: { className?: string }) {
     <section id="busca" aria-label="Buscar disponibilidade" className={cn("overflow-hidden rounded-2xl bg-white text-ink shadow-[0_10px_40px_rgba(12,53,83,0.14)]", className)}>
       <div className="flex items-center justify-between gap-4 bg-navy px-5 py-3 text-white">
         <span className="eyebrow text-sun">Reserve direto</span>
-        <span className="font-serif text-lg italic">Melhor tarifa garantida</span>
       </div>
 
       <div ref={anchor} className="grid grid-cols-2 border-b border-line">
@@ -79,8 +77,7 @@ export function BookingBar({ className }: { className?: string }) {
           {summary}
         </p>
         <p className="text-mut">
-          Reservando direto: sem taxas de plataforma ·{" "}
-          <span className="font-bold text-sea">{site.booking.directCouponLabel}</span>
+          Reservando direto: <span className="font-bold text-sea">sem taxas de plataforma</span>
         </p>
       </div>
 

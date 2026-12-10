@@ -5,24 +5,30 @@ import { DirectSection } from "@/components/site/sections/direct";
 import { FaqSection } from "@/components/site/sections/faq";
 import { GallerySection } from "@/components/site/sections/gallery";
 import { LocationSection } from "@/components/site/sections/location";
-import { PackagesSection } from "@/components/site/sections/packages";
 import { ReviewsSection } from "@/components/site/sections/reviews";
 import { RoomsSection } from "@/components/site/sections/rooms";
 import { ServicesSection } from "@/components/site/sections/services";
 import { StructureSection } from "@/components/site/sections/structure";
 import { site } from "@/content/site";
 import { getCatalog } from "@/lib/catalog";
+import { faqJsonLd, jsonLdScript, lodgingJsonLd } from "@/lib/seo";
+import { getSiteUrl } from "@/lib/site-url";
 
 export default async function HomePage() {
   const catalog = await getCatalog();
 
+  const siteUrl = getSiteUrl();
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(lodgingJsonLd(catalog, siteUrl))} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(faqJsonLd())} />
       <section id="topo" className="relative flex min-h-[100svh] items-center overflow-hidden bg-ink text-white">
         <HeroSlider />
         <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 pb-40 pt-32 tab:px-8">
-          <p className="eyebrow text-sun">{site.hero.eyebrow}</p>
-          <h1 className="mt-5 max-w-3xl font-serif text-[clamp(44px,7vw,65px)] font-normal leading-[1.02]">
+          <h1 className="max-w-3xl font-hero text-[clamp(44px,7vw,65px)] font-normal leading-[1.02]">
+            {/* A linha de localização faz parte do título principal (palavras-chave da busca) */}
+            <span className="eyebrow mb-5 block font-site text-sun">{site.hero.eyebrow}</span>
             {site.hero.titleLine1}
             <br />
             <em>{site.hero.titleLine2}</em>
@@ -40,7 +46,6 @@ export default async function HomePage() {
       <RoomsSection catalog={catalog} />
       <DirectSection />
       <ServicesSection />
-      <PackagesSection catalog={catalog} />
       <GallerySection />
       <ReviewsSection />
       <LocationSection />

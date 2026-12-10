@@ -6,6 +6,7 @@ import { SectionHeading } from "../section-heading";
 
 export function DirectSection() {
   const { direct } = site;
+  if (!direct.visible) return null;
   return (
     <section id="reserve-direto" className="bg-navy px-5 py-20 text-white tab:px-8 tab:py-24">
       <div className="mx-auto grid max-w-[1180px] gap-10 desk:grid-cols-[1.2fr_1fr] desk:items-center">
@@ -13,7 +14,7 @@ export function DirectSection() {
           <SectionHeading eyebrow={direct.eyebrow} title={direct.title} dark />
           <p className="mt-5 max-w-xl text-[17.5px] font-light leading-relaxed text-white/85">{direct.text}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <ReserveButton coupon={site.booking.directCoupon} className="bg-sun text-ink hover:brightness-95">
+            <ReserveButton className="bg-sun text-ink hover:brightness-95">
               Reservar agora
             </ReserveButton>
             <a href={waLink("duvidas")} target="_blank" rel="noopener noreferrer" className="btn-site border border-white/40 text-white hover:bg-white/10">

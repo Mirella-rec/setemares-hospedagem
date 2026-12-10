@@ -17,19 +17,21 @@ export const site = {
   subtitle: "Temporada no Guarujá",
 
   address: {
-    street: "Av. Santa Maria, 80 – Vila Júlia",
+    street: "Av. Santa Maria, 80 – Praia da Enseada",
     city: "Guarujá – SP",
     zip: "11440-110",
+    /** Coordenadas do perfil no Google Maps */
+    geo: { lat: -23.9899877, lng: -46.2444653 },
   },
   googleMapsPlaceUrl:
     "https://www.google.com/maps/place/Suites+sete+mares/@-23.9899877,-46.2444653,17z/data=!4m6!3m5!1s0x94d1ffd25b55093f:0xc5a566c4a289659!8m2!3d-23.9899877!4d-46.2444653",
 
   hero: {
-    eyebrow: "Guarujá · Praia da Enseada",
+    eyebrow: "Suítes no Guarujá · Praia da Enseada",
     titleLine1: "Temporada de praia,",
     titleLine2: "do jeito que você gosta",
     subtitle:
-      "Suítes e casas aconchegantes na Vila Júlia, a cerca de 5 minutos a pé da Praia da Enseada. Piscina, ar-condicionado e aquele clima de casa de praia. Reserve direto e pague menos.",
+      "Suítes e casas aconchegantes na Praia da Enseada, a cerca de 5 minutos a pé do mar. Ar-condicionado, Wi-Fi e aquele clima de casa de praia. Reserve direto, sem taxas de plataforma.",
     // Fotos de public/img/acomodacoes (geradas por scripts/import-photos.py). Sem foto, usa o degradê.
     slides: [
       { src: "/img/acomodacoes/guaiuba/03.webp", alt: "Área externa colorida da Casa Guaiuba", placeholder: g.sky },
@@ -44,26 +46,20 @@ export const site = {
     { href: "#acomodacoes", label: "Acomodações" },
     { href: "#comodidades", label: "Comodidades" },
     { href: "#lazer", label: "Lazer" },
-    { href: "#pacotes", label: "Pacotes" },
     { href: "#localizacao", label: "Localização" },
   ],
-
-  booking: {
-    directCoupon: "DIRETO10",
-    directCouponLabel: "cupom DIRETO10 = 10% off",
-  },
 
   /** Seção "A pousada" (#pousada) */
   about: {
     eyebrow: "A pousada",
     title: "Um cantinho de praia para chamar de seu",
     text: [
-      "As Suítes Sete Mares ficam na Vila Júlia, no Guarujá, a cerca de 5 minutos a pé da Praia da Enseada. São suítes e casas de temporada simples, limpas e aconchegantes, para quem quer aproveitar o mar e descansar sem complicação.",
+      "As Suítes Sete Mares ficam na Praia da Enseada, no Guarujá, a cerca de 5 minutos a pé do mar. São suítes e casas de temporada simples, limpas e aconchegantes, para quem quer aproveitar o mar e descansar sem complicação.",
       "[Conte quem recebe os hóspedes e um pouco da história da pousada — as avaliações elogiam muito o atendimento atencioso e as dicas para conhecer a região.]",
     ],
     highlights: [
       { icon: "waves", title: "5 min da Praia da Enseada", text: "Dá para ir e voltar da praia a pé." },
-      { icon: "pool", title: "Piscina", text: "Para os dias de descanso sem sair da pousada." },
+      { icon: "home", title: "Suítes e casas", text: "Opções para casais e para famílias." },
       { icon: "paw", title: "Pet friendly", text: "Seu bichinho também pode vir. [Confirme as regras.]" },
       { icon: "wifi", title: "Wi-Fi e ar-condicionado", text: "Conforto para os dias quentes do litoral." },
     ],
@@ -74,7 +70,7 @@ export const site = {
     eyebrow: "Estrutura",
     title: "Tudo pensado para os dias de praia",
     items: [
-      { title: "Piscina", text: "Área de piscina para refrescar entre um passeio e outro.", placeholder: g.sky },
+      { title: "Pertinho do mar", text: "A Praia da Enseada fica a cerca de 5 minutos de caminhada.", placeholder: g.sky },
       { title: "Chuveiro externo", text: "Para tirar a areia antes de entrar na suíte.", placeholder: g.sunset },
       { title: "Varanda com jardim", text: "Bancos, plantas e sombra para relaxar no fim de tarde.", placeholder: g.sea },
     ],
@@ -85,14 +81,16 @@ export const site = {
 
   /** Faixa "Reserve direto" */
   direct: {
+    /** Seção oculta por enquanto; troque para true para exibir de novo (e o link no rodapé). */
+    visible: false,
     eyebrow: "Reserve direto",
     title: "Reservando aqui, você paga menos",
-    text: "Sem taxas de plataforma: o valor vai direto para a pousada, e você ainda ganha 10% com o cupom DIRETO10.",
+    text: "Sem taxas de plataforma: o valor vai direto para a pousada, e você fala com a gente pelo WhatsApp do pedido até o check-out.",
     perks: [
       "Sem taxas de plataforma",
       "Atendimento direto pelo WhatsApp",
       "Cancelamento grátis na Tarifa Flexível",
-      "10% de desconto com o cupom DIRETO10",
+      "8% de desconto pagando com Pix Antecipado",
     ],
   },
 
@@ -101,7 +99,7 @@ export const site = {
     {
       id: "comodidades",
       eyebrow: "Comodidades",
-      title: "Conforto de casa, perto do mar",
+      title: "Conforto e perto do mar",
       text: "As suítes têm ar-condicionado, Wi-Fi e frigobar, e você conta com chuveiro externo para chegar da praia sem levar areia para dentro.",
       items: ["Ar-condicionado e Wi-Fi", "Frigobar [e micro-ondas]", "Chuveiro externo", "Estacionamento para motos"],
       placeholder: g.sand,
@@ -109,9 +107,9 @@ export const site = {
     {
       id: "lazer",
       eyebrow: "Lazer",
-      title: "Praia, piscina e o melhor do Guarujá",
-      text: "A Praia da Enseada fica a poucos minutos de caminhada, com restaurantes e comércio por perto. Para os dias de descanso, a piscina da pousada.",
-      items: ["Praia da Enseada a ~5 min a pé", "Piscina", "Restaurantes e mercados próximos"],
+      title: "Praia e o melhor do Guarujá",
+      text: "A Praia da Enseada fica a poucos minutos de caminhada, com quiosques, restaurantes e comércio por perto. Para os dias de descanso, a varanda com rede e o jardim da pousada.",
+      items: ["Praia da Enseada a ~5 min a pé", "Varanda com rede e jardim", "Restaurantes e mercados próximos"],
       placeholder: g.sky,
     },
   ],
@@ -123,7 +121,6 @@ export const site = {
     { src: "/img/acomodacoes/enseada/01.webp", alt: "Detalhe da Casa Enseada", placeholder: g.sunset },
     { src: "/img/acomodacoes/suite-1/03.webp", alt: "Suíte 1, de casal", placeholder: g.sand },
     { src: "/img/acomodacoes/suite-2/05.webp", alt: "Beliche da Suíte 2", placeholder: g.sky },
-    { src: "/img/acomodacoes/suite-9/04.webp", alt: "Suíte 9, familiar", placeholder: g.sea },
   ] as { src: string | null; alt: string; placeholder: string }[],
 
   /**
@@ -139,14 +136,22 @@ export const site = {
         url: "https://www.google.com/maps/place/Suites+sete+mares/@-23.9899877,-46.2444653,17z/data=!4m6!3m5!1s0x94d1ffd25b55093f:0xc5a566c4a289659!8m2!3d-23.9899877!4d-46.2444653",
       },
     ] as { name: string; score: string; count?: string; url: string }[],
-    items: [] as { text: string; author: string; source: string; url?: string }[],
+    /**
+     * Avaliações reais do Google, copiadas com a autorização da pousada.
+     * Troque os textos entre [colchetes]; itens sem texto real não devem ir ao ar.
+     */
+    items: [
+      { text: "[Cole aqui o texto de uma avaliação do Google]", author: "[Nome do hóspede]", date: "[mês/ano]", rating: 5, source: "Google" },
+      { text: "[Cole aqui o texto de uma avaliação do Google]", author: "[Nome do hóspede]", date: "[mês/ano]", rating: 5, source: "Google" },
+      { text: "[Cole aqui o texto de uma avaliação do Google]", author: "[Nome do hóspede]", date: "[mês/ano]", rating: 5, source: "Google" },
+    ] as { text: string; author: string; date?: string; rating: number; source: string; url?: string }[],
   },
 
   /** Localização (#localizacao) */
   location: {
     eyebrow: "Localização",
-    title: "Vila Júlia, Guarujá",
-    text: "Estamos na Av. Santa Maria, na Vila Júlia, a cerca de 5 minutos a pé da Praia da Enseada, com restaurantes, mercados e farmácias por perto.",
+    title: "Praia da Enseada, Guarujá",
+    text: "Estamos na Av. Santa Maria, na Praia da Enseada, a cerca de 5 minutos a pé do mar, com restaurantes, mercados e farmácias por perto.",
     distances: [
       { label: "Praia da Enseada", value: "~5 min a pé" },
       { label: "Estacionamento", value: "Só para motos" },

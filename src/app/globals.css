@@ -130,9 +130,18 @@
 }
 /* Fontes da marca (variáveis do next/font definidas no <html>, em src/app/layout.tsx) */
 @theme inline {
-  --font-serif: var(--font-dm-serif), Georgia, serif;
+  --font-serif: var(--font-manrope), system-ui, sans-serif;
+  --font-hero: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-brand: var(--font-dm-serif), Georgia, serif;
   --font-site: var(--font-sans), system-ui, sans-serif;
   --font-script: var(--font-sacramento), cursive;
+}
+
+/* Títulos do site em Manrope (classe font-serif); o título da hero usa font-hero. */
+.site .font-serif,
+.site .font-hero {
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
 /* =============================================================================

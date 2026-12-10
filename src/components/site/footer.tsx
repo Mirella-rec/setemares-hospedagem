@@ -21,8 +21,7 @@ export function Footer() {
           title="Reservas"
           links={[
             { href: "#busca", label: "Ver disponibilidade" },
-            { href: "#pacotes", label: "Pacotes" },
-            { href: "#reserve-direto", label: "Por que reservar direto" },
+            ...(site.direct.visible ? [{ href: "#reserve-direto", label: "Por que reservar direto" }] : []),
             { href: "#duvidas", label: "Dúvidas frequentes" },
           ]}
         />
