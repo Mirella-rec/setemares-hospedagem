@@ -487,7 +487,7 @@ function StepDetails({
             name="notes"
             rows={3}
             maxLength={500}
-            placeholder="Aniversário, berço, pet, alergias, transfer…"
+            placeholder="Aniversário, berço, alergias, horário de chegada…"
             className={cn(inputClass, "h-auto py-2.5")}
           />
         </Field>

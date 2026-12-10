@@ -50,7 +50,7 @@ export function lodgingJsonLd(catalog: Catalog, siteUrl: string) {
     areaServed: city,
     checkinTime: "14:00",
     checkoutTime: "11:00",
-    petsAllowed: true,
+    petsAllowed: false,
     numberOfRooms: catalog.accommodations.length,
     amenityFeature: ["Wi-Fi", "Ar-condicionado", "Frigobar", "Chuveiro externo", "Estacionamento para motos"].map(
       (name) => ({ "@type": "LocationFeatureSpecification", name, value: true }),

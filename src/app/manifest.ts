@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Suítes Sete Mares · Temporada no Guarujá",
     short_name: "Sete Mares",
-    description: "Suítes e casas de temporada a 5 minutos da Praia da Enseada, no Guarujá – SP.",
+    description: "Suítes de temporada a 5 minutos da Praia da Enseada, no Guarujá – SP.",
     start_url: "/",
     display: "standalone",
     lang: "pt-BR",

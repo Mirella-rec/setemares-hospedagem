@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { site } from "@/content/site";
 import { waLink } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "./whatsapp-icon";
@@ -38,9 +37,6 @@ export function Footer() {
         <p>
           © {site.name}
         </p>
-        <Link href="/login" className="hover:text-white">
-          Acesso da equipe
-        </Link>
       </div>
     </footer>
   );
