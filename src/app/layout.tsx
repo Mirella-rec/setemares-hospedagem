@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { DM_Serif_Display, Geist_Mono, Nunito_Sans, Sacramento } from "next/font/google";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
@@ -33,14 +33,40 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const description =
+  "Suítes e casas de temporada no Guarujá, a cerca de 5 minutos a pé da Praia da Enseada. Piscina, Wi-Fi, ar-condicionado e pet friendly. Reserve direto pelo site e confirme pelo WhatsApp.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "Suítes Sete Mares · Temporada no Guarujá",
+    default: "Suítes Sete Mares · Pousada no Guarujá, perto da Praia da Enseada",
     template: "%s · Suítes Sete Mares",
   },
-  description:
-    "Suítes e casas de temporada no Guarujá, a poucos minutos da Praia da Enseada. Reserve direto pelo site e confirme pelo WhatsApp.",
+  description,
+  applicationName: "Suítes Sete Mares",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: "Suítes Sete Mares",
+    title: "Suítes Sete Mares · Temporada no Guarujá",
+    description,
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Suítes Sete Mares · Temporada no Guarujá",
+    description,
+  },
+  // Google Search Console: defina NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION com o código da meta tag
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
+  formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#38b7fe",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

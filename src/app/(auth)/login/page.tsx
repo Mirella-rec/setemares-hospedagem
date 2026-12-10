@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { LoginForm } from "./login-form";
 import { Logo } from "@/components/site/logo";
 
-export const metadata: Metadata = { title: "Entrar" };
+export const metadata: Metadata = { title: "Entrar", robots: { index: false, follow: false } };
 
 export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (

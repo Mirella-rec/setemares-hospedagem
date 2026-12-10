@@ -20,12 +20,14 @@ export const site = {
     street: "Av. Santa Maria, 80 – Vila Júlia",
     city: "Guarujá – SP",
     zip: "11440-110",
+    /** Coordenadas do perfil no Google Maps */
+    geo: { lat: -23.9899877, lng: -46.2444653 },
   },
   googleMapsPlaceUrl:
     "https://www.google.com/maps/place/Suites+sete+mares/@-23.9899877,-46.2444653,17z/data=!4m6!3m5!1s0x94d1ffd25b55093f:0xc5a566c4a289659!8m2!3d-23.9899877!4d-46.2444653",
 
   hero: {
-    eyebrow: "Guarujá · Praia da Enseada",
+    eyebrow: "Suítes no Guarujá · Praia da Enseada",
     titleLine1: "Temporada de praia,",
     titleLine2: "do jeito que você gosta",
     subtitle:

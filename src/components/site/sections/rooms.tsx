@@ -12,7 +12,7 @@ export function RoomsSection({ catalog }: { catalog: Catalog }) {
   return (
     <section id="acomodacoes" className="scroll-mt-[78px] px-5 py-20 tab:px-8 tab:py-28">
       <div className="mx-auto max-w-[1180px]">
-        <SectionHeading eyebrow="Acomodações" title="Escolha o seu canto" className="max-w-2xl" />
+        <SectionHeading eyebrow="Acomodações" title="Suítes e casas para a sua temporada" className="max-w-2xl" />
         <div
           className={cn(
             "mt-10 grid gap-5 tab:grid-cols-2",
