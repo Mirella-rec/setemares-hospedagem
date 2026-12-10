@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Serif_Display, Geist, Geist_Mono, Inter, Manrope, Nunito_Sans, Sacramento } from "next/font/google";
+import { DM_Serif_Display, Geist_Mono, Manrope, Nunito_Sans, Sacramento } from "next/font/google";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
@@ -13,12 +13,11 @@ const nunito = Nunito_Sans({
   weight: ["300", "400", "600", "700"],
 });
 
-/** Títulos: serifa encorpada, próxima do "SETE MARES" do logo. */
+/** Serifa do "SETE MARES" do logo (componente Logo). */
 const serif = DM_Serif_Display({
   variable: "--font-dm-serif",
   subsets: ["latin"],
   weight: "400",
-  style: ["normal", "italic"],
 });
 
 /** Manuscrito do "suites" do logo: só em detalhes. */
@@ -28,13 +27,8 @@ const script = Sacramento({
   weight: "400",
 });
 
-/**
- * Fontes em teste para os títulos (seletor em components/site/font-tester.tsx).
- * Sem preload: o navegador só baixa a que estiver em uso.
- */
-const geist = Geist({ variable: "--font-geist", subsets: ["latin"], preload: false });
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], preload: false });
-const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], preload: false });
+/** Títulos do site (exceto o da hero, em Helvetica). */
+const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], weight: ["600", "700", "800"] });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -81,7 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${nunito.variable} ${serif.variable} ${script.variable} ${geist.variable} ${inter.variable} ${manrope.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${nunito.variable} ${serif.variable} ${script.variable} ${manrope.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">{children}</body>
     </html>

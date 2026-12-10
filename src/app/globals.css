@@ -130,23 +130,16 @@
 }
 /* Fontes da marca (variáveis do next/font definidas no <html>, em src/app/layout.tsx) */
 @theme inline {
-  --font-serif: var(--font-title);
+  --font-serif: var(--font-manrope), system-ui, sans-serif;
+  --font-hero: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-brand: var(--font-dm-serif), Georgia, serif;
   --font-site: var(--font-sans), system-ui, sans-serif;
   --font-script: var(--font-sacramento), cursive;
 }
 
-/* Fonte dos títulos: DM Serif Display por padrão. O seletor de teste
-   (components/site/font-tester.tsx) troca via <html data-title-font="…">. */
-:root {
-  --font-title: var(--font-dm-serif), Georgia, serif;
-}
-html[data-title-font="geist"] { --font-title: var(--font-geist), system-ui, sans-serif; }
-html[data-title-font="inter"] { --font-title: var(--font-inter), system-ui, sans-serif; }
-html[data-title-font="manrope"] { --font-title: var(--font-manrope), system-ui, sans-serif; }
-html[data-title-font="helvetica"] { --font-title: "Helvetica Neue", Helvetica, Arial, sans-serif; }
-/* Fontes sem serifa pedem mais peso e espaçamento mais fechado nos títulos. */
-html[data-title-font] .site .font-serif {
+/* Títulos do site em Manrope (classe font-serif); o título da hero usa font-hero. */
+.site .font-serif,
+.site .font-hero {
   font-weight: 700;
   letter-spacing: -0.025em;
 }
