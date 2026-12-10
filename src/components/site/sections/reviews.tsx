@@ -46,9 +46,7 @@ export function ReviewsSection() {
           <h2 className="mt-3 font-serif text-[clamp(32px,4.2vw,41px)] font-normal leading-[1.08] tracking-[-0.2px]">
             Bem avaliada por quem já veio
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-[16.5px] leading-relaxed text-ink2">
-            A nota e os comentários vêm de quem já se hospedou com a gente no Google.
-          </p>
+         
         </div>
 
         {google && (
