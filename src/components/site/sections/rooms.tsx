@@ -55,13 +55,13 @@ export function RoomsSection({ catalog }: { catalog: Catalog }) {
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-auto flex items-end justify-between gap-4 border-t border-line pt-5 [margin-top:max(1.5rem,auto)]">
+                  <div className="mt-auto flex flex-col gap-4 border-t border-line pt-5 [margin-top:max(1.5rem,auto)]">
                     <p className="whitespace-nowrap leading-tight">
                       <span className="block text-[11px] uppercase tracking-[1.5px] text-mut">A partir de</span>
                       <span className="font-serif text-[28px]">{formatReais(fromPrice(acc))}</span>
                       <span className="text-sm text-mut"> /noite</span>
                     </p>
-                    <ReserveButton className="bg-ink text-white hover:bg-ink2" />
+                    <ReserveButton className="w-full bg-ink text-white hover:bg-ink2" />
                   </div>
                 </div>
               </article>
