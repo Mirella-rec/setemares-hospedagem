@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { site } from "@/content/site";
 import { waLink } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "./whatsapp-icon";
