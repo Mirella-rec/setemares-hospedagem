@@ -28,10 +28,10 @@ export const site = {
 
   hero: {
     eyebrow: "Suítes no Guarujá · Praia da Enseada",
-    titleLine1: "Temporada de praia,",
+    titleLine1: "Temporada de praia",
     titleLine2: "do jeito que você gosta",
     subtitle:
-      "Suítes e casas aconchegantes na Praia da Enseada, a cerca de 5 minutos a pé do mar. Ar-condicionado, Wi-Fi e aquele clima de casa de praia. Reserve direto, sem taxas de plataforma.",
+      "Suítes aconchegantes na Praia da Enseada, a cerca de 5 minutos a pé do mar. Ar-condicionado, Wi-Fi e aquele clima de casa de praia. Reserve direto, sem taxas de plataforma.",
     // Fotos de public/img/acomodacoes (geradas por scripts/import-photos.py). Sem foto, usa o degradê.
     slides: [
       { src: "/img/acomodacoes/guaiuba/03.webp", alt: "Área externa colorida da Casa Guaiuba", placeholder: g.sky },
@@ -54,12 +54,12 @@ export const site = {
     eyebrow: "A pousada",
     title: "Um cantinho de praia para chamar de seu",
     text: [
-      "As Suítes Sete Mares ficam na Praia da Enseada, no Guarujá, a cerca de 5 minutos a pé do mar. São suítes e casas de temporada simples, limpas e aconchegantes, para quem quer aproveitar o mar e descansar sem complicação.",
+      "As Suítes Sete Mares ficam na Praia da Enseada, no Guarujá, a cerca de 5 minutos a pé do mar. São suítes de temporada simples, limpas e aconchegantes, para quem quer aproveitar o mar e descansar sem complicação.",
       "[Conte quem recebe os hóspedes e um pouco da história da pousada — as avaliações elogiam muito o atendimento atencioso e as dicas para conhecer a região.]",
     ],
     highlights: [
       { icon: "waves", title: "5 min da Praia da Enseada", text: "Dá para ir e voltar da praia a pé." },
-      { icon: "home", title: "Suítes e casas", text: "Opções para casais e para famílias." },
+      { icon: "home", title: "Suítes", text: "Opções para casais e para famílias." },
       { icon: "chat", title: "Atendimento pelo WhatsApp", text: "Fale direto com a proprietária, do pedido ao check-out." },
       { icon: "wifi", title: "Wi-Fi e ar-condicionado", text: "Conforto para os dias quentes do litoral." },
     ],
@@ -186,7 +186,7 @@ export const site = {
 
   /** Rodapé */
   footer: {
-    tagline: "Suítes e casas de temporada a cerca de 5 minutos da Praia da Enseada, no Guarujá – SP.",
+    tagline: "Suítes de temporada a cerca de 5 minutos da Praia da Enseada, no Guarujá – SP.",
     hours: ["Check-in: a partir das 14h", "Check-out: até as 11h", "Atendimento pelo WhatsApp"],
   },
 } as const;

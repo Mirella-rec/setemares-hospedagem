@@ -36,7 +36,7 @@ const geistMono = Geist_Mono({
 });
 
 const description =
-  "Suítes e casas de temporada no Guarujá, a cerca de 5 minutos a pé da Praia da Enseada. Wi-Fi, ar-condicionado e atendimento direto pelo WhatsApp. Reserve direto pelo site e confirme pelo WhatsApp.";
+  "Suítes de temporada no Guarujá, a cerca de 5 minutos a pé da Praia da Enseada. Wi-Fi, ar-condicionado e atendimento direto pelo WhatsApp. Reserve direto pelo site e confirme pelo WhatsApp.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
