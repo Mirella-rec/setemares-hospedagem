@@ -1,8 +1,8 @@
-import { House, PawPrint, Waves, Wifi } from "lucide-react";
+import { House, MessageCircle, Waves, Wifi } from "lucide-react";
 import { site } from "@/content/site";
 import { SectionHeading } from "../section-heading";
 
-const icons = { waves: Waves, home: House, paw: PawPrint, wifi: Wifi } as const;
+const icons = { waves: Waves, home: House, chat: MessageCircle, wifi: Wifi } as const;
 
 export function AboutSection() {
   const { about } = site;

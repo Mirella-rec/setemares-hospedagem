@@ -60,7 +60,7 @@ export const site = {
     highlights: [
       { icon: "waves", title: "5 min da Praia da Enseada", text: "Dá para ir e voltar da praia a pé." },
       { icon: "home", title: "Suítes e casas", text: "Opções para casais e para famílias." },
-      { icon: "paw", title: "Pet friendly", text: "Seu bichinho também pode vir. [Confirme as regras.]" },
+      { icon: "chat", title: "Atendimento pelo WhatsApp", text: "Fale direto com a pousada, do pedido ao check-out." },
       { icon: "wifi", title: "Wi-Fi e ar-condicionado", text: "Conforto para os dias quentes do litoral." },
     ],
   },
@@ -176,7 +176,7 @@ export const site = {
     },
     {
       q: "Posso levar meu pet?",
-      a: "Sim, somos pet friendly. [Informe as regras: porte, quantidade e se há taxa.]",
+      a: "Não. A pousada não aceita animais de estimação.",
     },
     {
       q: "Tem estacionamento?",
