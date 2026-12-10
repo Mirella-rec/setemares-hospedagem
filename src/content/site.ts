@@ -134,12 +134,6 @@ export const site = {
         url: "https://www.google.com/maps/place/Suites+sete+mares/@-23.9899877,-46.2444653,17z/data=!4m6!3m5!1s0x94d1ffd25b55093f:0xc5a566c4a289659!8m2!3d-23.9899877!4d-46.2444653",
       },
     ] as { name: string; score: string; count?: string; url: string }[],
-    /** O que os hóspedes mais destacam nas avaliações (resumo, sem citação). */
-    highlights: [
-      { icon: "heart", title: "Atendimento atencioso", text: "Recepção calorosa e dicas para aproveitar a região." },
-      { icon: "map", title: "Localização", text: "Perto da Praia da Enseada, de restaurantes e mercados." },
-      { icon: "home", title: "Conforto de casa", text: "Frigobar, chuveiro externo e suítes bem cuidadas." },
-    ],
     /**
      * Avaliações reais do Google, copiadas com a autorização da pousada.
      * Troque os textos entre [colchetes]; itens sem texto real não devem ir ao ar.

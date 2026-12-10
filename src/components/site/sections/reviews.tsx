@@ -1,8 +1,6 @@
-import { Heart, House, MapPin, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
-
-const icons = { heart: Heart, map: MapPin, home: House } as const;
 
 function Stars({ rating, className }: { rating: number; className?: string }) {
   return (
@@ -33,9 +31,9 @@ function GoogleMark({ className }: { className?: string }) {
   );
 }
 
-/** Avaliações: nota do Google, o que os hóspedes destacam e depoimentos reais. */
+/** Avaliações: nota do Google e depoimentos reais. */
 export function ReviewsSection() {
-  const { platforms, highlights, items } = site.reviews;
+  const { platforms, items } = site.reviews;
   if (!items.length && !platforms.length) return null;
   const google = platforms[0];
   const score = google ? Number(google.score.replace(",", ".")) : 5;
@@ -78,22 +76,6 @@ export function ReviewsSection() {
           </div>
         )}
 
-        {highlights.length > 0 && (
-          <ul className="mt-12 grid gap-4 tab:grid-cols-3">
-            {highlights.map((h) => {
-              const Icon = icons[h.icon as keyof typeof icons];
-              return (
-                <li key={h.title} className="flex flex-col items-center px-4 text-center">
-                  <span className="grid size-12 place-items-center rounded-full bg-sun/60 text-navy">
-                    <Icon className="size-5" aria-hidden />
-                  </span>
-                  <h3 className="mt-4 font-serif text-[22px] leading-tight">{h.title}</h3>
-                  <p className="mt-1.5 max-w-[30ch] text-[15px] text-mut">{h.text}</p>
-                </li>
-              );
-            })}
-          </ul>
-        )}
 
         {items.length > 0 && (
           <ul
