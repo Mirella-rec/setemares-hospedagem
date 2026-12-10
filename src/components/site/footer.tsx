@@ -38,9 +38,6 @@ export function Footer() {
         <p>
           © {site.name}
         </p>
-        <Link href="/login" className="hover:text-white">
-          Acesso da equipe
-        </Link>
       </div>
     </footer>
   );

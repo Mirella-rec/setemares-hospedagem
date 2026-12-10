@@ -60,7 +60,7 @@ export const site = {
     highlights: [
       { icon: "waves", title: "5 min da Praia da Enseada", text: "Dá para ir e voltar da praia a pé." },
       { icon: "home", title: "Suítes e casas", text: "Opções para casais e para famílias." },
-      { icon: "chat", title: "Atendimento pelo WhatsApp", text: "Fale direto com a pousada, do pedido ao check-out." },
+      { icon: "chat", title: "Atendimento pelo WhatsApp", text: "Fale direto com a proprietária, do pedido ao check-out." },
       { icon: "wifi", title: "Wi-Fi e ar-condicionado", text: "Conforto para os dias quentes do litoral." },
     ],
   },
@@ -181,10 +181,6 @@ export const site = {
     {
       q: "Tem estacionamento?",
       a: "Temos estacionamento apenas para motos. Para carros, há opções na rua e estacionamentos pagos na região.",
-    },
-    {
-      q: "Existe estadia mínima?",
-      a: "Na alta temporada (15/12 a 05/03) a estadia mínima é de 3 noites, e no Réveillon, de 4 noites. Nas demais datas você pode reservar a partir de 1 noite.",
     },
   ],
 
