@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Serif_Display, Geist_Mono, Nunito_Sans, Sacramento } from "next/font/google";
+import { DM_Serif_Display, Geist, Geist_Mono, Inter, Manrope, Nunito_Sans, Sacramento } from "next/font/google";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
@@ -27,6 +27,14 @@ const script = Sacramento({
   subsets: ["latin"],
   weight: "400",
 });
+
+/**
+ * Fontes em teste para os títulos (seletor em components/site/font-tester.tsx).
+ * Sem preload: o navegador só baixa a que estiver em uso.
+ */
+const geist = Geist({ variable: "--font-geist", subsets: ["latin"], preload: false });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], preload: false });
+const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], preload: false });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -73,7 +81,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${nunito.variable} ${serif.variable} ${script.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${nunito.variable} ${serif.variable} ${script.variable} ${geist.variable} ${inter.variable} ${manrope.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">{children}</body>
     </html>

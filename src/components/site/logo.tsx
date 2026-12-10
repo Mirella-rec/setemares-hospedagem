@@ -29,7 +29,7 @@ export function Logo({
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            "font-serif tracking-[0.5px] uppercase",
+            "font-brand tracking-[0.5px] uppercase",
             { sm: "text-[17px]", md: "text-[21px]", lg: "text-[30px]" }[size],
           )}
         >

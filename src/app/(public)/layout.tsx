@@ -1,6 +1,7 @@
 import { BookingModal } from "@/components/site/booking/booking-modal";
 import { BookingProvider } from "@/components/site/booking/booking-provider";
 import { FloatingActions } from "@/components/site/floating-actions";
+import { FontTester } from "@/components/site/font-tester";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
 import { ToastProvider } from "@/components/site/toast";
@@ -20,6 +21,7 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <FloatingActions fromPrice={minPrice} />
           <BookingModal />
+          <FontTester />
         </BookingProvider>
       </ToastProvider>
     </div>
