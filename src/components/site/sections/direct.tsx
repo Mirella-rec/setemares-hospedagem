@@ -6,6 +6,7 @@ import { SectionHeading } from "../section-heading";
 
 export function DirectSection() {
   const { direct } = site;
+  if (!direct.visible) return null;
   return (
     <section id="reserve-direto" className="bg-navy px-5 py-20 text-white tab:px-8 tab:py-24">
       <div className="mx-auto grid max-w-[1180px] gap-10 desk:grid-cols-[1.2fr_1fr] desk:items-center">

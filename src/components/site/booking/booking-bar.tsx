@@ -24,7 +24,6 @@ export function BookingBar({ className }: { className?: string }) {
     <section id="busca" aria-label="Buscar disponibilidade" className={cn("overflow-hidden rounded-2xl bg-white text-ink shadow-[0_10px_40px_rgba(12,53,83,0.14)]", className)}>
       <div className="flex items-center justify-between gap-4 bg-navy px-5 py-3 text-white">
         <span className="eyebrow text-sun">Reserve direto</span>
-        <span className="font-serif text-lg italic">Melhor tarifa garantida</span>
       </div>
 
       <div ref={anchor} className="grid grid-cols-2 border-b border-line">

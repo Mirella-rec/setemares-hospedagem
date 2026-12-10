@@ -81,6 +81,8 @@ export const site = {
 
   /** Faixa "Reserve direto" */
   direct: {
+    /** Seção oculta por enquanto; troque para true para exibir de novo (e o link no rodapé). */
+    visible: false,
     eyebrow: "Reserve direto",
     title: "Reservando aqui, você paga menos",
     text: "Sem taxas de plataforma: o valor vai direto para a pousada, e você fala com a gente pelo WhatsApp do pedido até o check-out.",
