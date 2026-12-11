@@ -31,7 +31,7 @@ export const site = {
     titleLine1: "Temporada de praia",
     titleLine2: "do jeito que você gosta",
     subtitle:
-      "Suítes aconchegantes na Praia da Enseada, a cerca de 5 minutos a pé do mar. Ar-condicionado, Wi-Fi e aquele clima de casa de praia. Reserve direto, sem taxas de plataforma.",
+      "Suítes aconchegantes na Praia da Enseada, a cerca de 5 minutos a pé do mar. Ar-condicionado, Wi-Fi e aquele clima de casa de praia.",
     // Fotos de public/img/acomodacoes (geradas por scripts/import-photos.py). Sem foto, usa o degradê.
     slides: [
       { src: "/img/acomodacoes/guaiuba/03.webp", alt: "Área externa colorida da Casa Guaiuba", placeholder: g.sky },
