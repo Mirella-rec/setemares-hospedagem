@@ -14,7 +14,7 @@ export function ServicesSection() {
             id={svc.id}
             className={cn("grid scroll-mt-[100px] gap-8 desk:grid-cols-2 desk:items-center desk:gap-16", i % 2 === 1 && "desk:[&>*:first-child]:order-2")}
           >
-            <Photo src={null} alt={`[Foto: ${svc.eyebrow}]`} placeholder={svc.placeholder} className="aspect-[5/4]" />
+            <Photo src={svc.photo} alt={svc.photoAlt || `Foto: ${svc.eyebrow}`} placeholder={svc.placeholder} className="aspect-[5/4] rounded-2xl" />
             <div>
               <SectionHeading eyebrow={svc.eyebrow} title={svc.title} />
               <p className="mt-5 text-[17.5px] font-light leading-relaxed text-ink2">{svc.text}</p>

@@ -11,7 +11,7 @@ export function StructureSection() {
         <div className="mt-10 grid gap-5 tab:grid-cols-2 desk:grid-cols-3">
           {structure.items.map((item) => (
             <article key={item.title} className="overflow-hidden rounded-2xl border border-line bg-white shadow-card">
-              <Photo src={null} alt={`Foto: ${item.title}`} placeholder={item.placeholder} className="aspect-[4/3]" />
+              <Photo src={item.photo} alt={item.photoAlt || `Foto: ${item.title}`} placeholder={item.placeholder} className="aspect-[4/3]" sizes="(max-width: 760px) 100vw, (max-width: 1080px) 50vw, 33vw" />
               <div className="p-6">
                 <h3 className="font-serif text-[26px] leading-tight">{item.title}</h3>
                 <p className="mt-2 text-[15px] text-mut">{item.text}</p>
