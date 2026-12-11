@@ -124,8 +124,8 @@ export const site = {
     { src: "/img/acomodacoes/asturias/02.webp", alt: "Rede e cadeira de vime na Casa Asturias", placeholder: g.sky },
     { src: "/img/acomodacoes/guaiuba/03.webp", alt: "Área externa da Casa Guaiuba", placeholder: g.sea },
     { src: "/img/acomodacoes/enseada/01.webp", alt: "Detalhe da Casa Enseada", placeholder: g.sunset },
-    { src: "/img/acomodacoes/suite-1/03.webp", alt: "Suíte 1, de casal", placeholder: g.sand },
-    { src: "/img/acomodacoes/suite-2/05.webp", alt: "Beliche da Suíte 2", placeholder: g.sky },
+    { src: "/img/acomodacoes/guaiuba/08.webp", alt: "Cama de casal com prancha de surf decorativa na Casa Guaiuba", placeholder: g.sand },
+    { src: "/img/acomodacoes/enseada/09.webp", alt: "Placa de madeira da Casa Enseada", placeholder: g.sky },
   ] as { src: string | null; alt: string; placeholder: string }[],
 
   /**
