@@ -15,7 +15,6 @@ export type BookingMessage = {
   total: number;
   deposit: number;
   balance: number;
-  coupon?: string | null;
   arrival?: string | null;
   notes?: string | null;
 };
@@ -48,7 +47,7 @@ export function bookingMessage(b: BookingMessage): string {
     `🏷️ ${b.rate === "pix" ? "Pix Antecipado" : "Tarifa Flexível"}`,
     `📅 ${formatDate(b.checkIn)} → ${formatDate(b.checkOut)} (${plural(b.nights, "noite", "noites")})`,
     `👥 ${people.join(" e ")}`,
-    `💰 Total: ${formatBRL(b.total)}${b.coupon ? ` (cupom ${b.coupon})` : ""}`,
+    `💰 Total: ${formatBRL(b.total)}`,
     payment,
   ];
   if (b.arrival) lines.push(`🕒 Chegada prevista: ${b.arrival}`);

@@ -43,7 +43,7 @@ export function BookingModal() {
 }
 
 function ModalContent() {
-  const { state, open, setCoupon } = useBooking();
+  const { state, open } = useBooking();
   const { notify } = useToast();
   const [step, setStep] = useState<Step>(1);
   const [selection, setSelection] = useState<{ slug: string; rate: Rate } | null>(null);
@@ -57,17 +57,7 @@ function ModalContent() {
     checkOut,
     adults: state.adults,
     children: state.children,
-    coupon: state.coupon,
   });
-
-  // Avisa o resultado do cupom uma vez por código aplicado
-  const lastCoupon = useRef<string | null>(null);
-  useEffect(() => {
-    const c = data?.coupon;
-    if (!c || lastCoupon.current === `${c.code}:${c.applied}`) return;
-    lastCoupon.current = `${c.code}:${c.applied}`;
-    if (c.applied) notify({ title: "Cupom aplicado", body: c.message });
-  }, [data?.coupon, notify]);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: 0 });
@@ -137,8 +127,6 @@ function ModalContent() {
             option={option}
             rate={selection.rate}
             quote={data}
-            couponValue={state.coupon}
-            onCoupon={setCoupon}
             onBack={() => setStep(1)}
             onSoldOut={() => {
               notify({ tone: "error", title: "Datas indisponíveis", body: "Essas datas acabaram de ser reservadas. Escolha outra opção." });
@@ -210,9 +198,6 @@ function StepRooms({
   return (
     <div className="grid gap-4">
       <h2 className="font-serif text-[28px] leading-tight">Escolha a acomodação e a tarifa</h2>
-      {data.coupon && !data.coupon.applied && (
-        <p className="text-sm text-err">{data.coupon.message}</p>
-      )}
       {sorted.map((o) => (
         <RoomCard key={o.slug} option={o} settings={data.settings} onSelect={onSelect} />
       ))}
@@ -237,7 +222,6 @@ function RoomCard({
     o.highlight,
   ].filter(Boolean) as string[];
   const pct = Math.round(settings.pixDiscount * 100);
-  const couponNote = o.coupon?.applied ? o.coupon.message : null;
 
   return (
     <article className={cn("grid overflow-hidden rounded-2xl border border-line bg-white shadow-card tab:grid-cols-[240px_1fr]", !o.available && "opacity-60")}>
@@ -277,7 +261,6 @@ function RoomCard({
                 <span key="c" className="text-ok">✓ Cancelamento grátis até {settings.freeCancelDays} dias antes</span>,
                 `Sinal de ${Math.round(settings.depositRate * 100)}% via Pix, restante no check-in`,
               ]}
-              note={couponNote}
               total={q.flex}
               perNight={`${plural(q.nights, "noite", "noites")} · ${formatReais(Math.round(q.flex / q.nights))}/noite`}
               onSelect={() => onSelect(o.slug, "flex")}
@@ -291,7 +274,6 @@ function RoomCard({
                 </>
               }
               lines={["Pagamento integral via Pix · não reembolsável"]}
-              note={couponNote}
               strike={q.flex}
               total={q.pix}
               perNight={`${plural(q.nights, "noite", "noites")} · ${formatReais(Math.round(q.pix / q.nights))}/noite`}
@@ -309,7 +291,6 @@ function RoomCard({
 function Plan({
   title,
   lines,
-  note,
   strike,
   total,
   perNight,
@@ -319,7 +300,6 @@ function Plan({
 }: {
   title: React.ReactNode;
   lines: React.ReactNode[];
-  note: string | null;
   strike?: number;
   total: number;
   perNight: string;
@@ -338,7 +318,6 @@ function Plan({
         ))}
       </div>
       <div className="tab:text-right">
-        {note && <p className="text-[12px] font-bold text-sea">{note}</p>}
         {strike !== undefined && <p className="text-sm text-mut line-through">{formatReais(strike)}</p>}
         <p className="font-serif text-[30px] leading-none">{formatReais(total)}</p>
         <p className="mt-1 text-[12px] text-mut">{perNight}</p>
@@ -374,8 +353,6 @@ function StepDetails({
   option,
   rate,
   quote,
-  couponValue,
-  onCoupon,
   onBack,
   onSoldOut,
   onDone,
@@ -383,8 +360,6 @@ function StepDetails({
   option: QuoteOption;
   rate: Rate;
   quote: QuoteResponse;
-  couponValue: string;
-  onCoupon: (c: string) => void;
   onBack: () => void;
   onSoldOut: () => void;
   onDone: (r: BookingResponse) => void;
@@ -392,7 +367,6 @@ function StepDetails({
   const { state } = useBooking();
   const { notify } = useToast();
   const [phone, setPhone] = useState("");
-  const [couponDraft, setCouponDraft] = useState(couponValue);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -422,9 +396,7 @@ function StepDetails({
           children: state.children,
           roomType: option.slug,
           rate,
-          coupon: couponValue || undefined,
           name: form.get("name"),
-          email: form.get("email"),
           whatsapp: phone,
           arrival: form.get("arrival") || undefined,
           notes: form.get("notes") || undefined,
@@ -451,26 +423,21 @@ function StepDetails({
         <Field label="Nome completo" name="name" error={errors.name}>
           <input id="name" name="name" autoComplete="name" required maxLength={120} className={inputClass} aria-invalid={!!errors.name} />
         </Field>
-        <div className="grid gap-4 tab:grid-cols-2">
-          <Field label="E-mail" name="email" error={errors.email}>
-            <input id="email" name="email" type="email" autoComplete="email" required className={inputClass} aria-invalid={!!errors.email} />
-          </Field>
-          <Field label="WhatsApp" name="whatsapp" error={errors.whatsapp}>
-            <input
-              id="whatsapp"
-              name="whatsapp"
-              type="tel"
-              autoComplete="tel"
-              inputMode="numeric"
-              placeholder="(00) 00000-0000"
-              required
-              value={phone}
-              onChange={(e) => setPhone(maskPhone(e.target.value))}
-              className={inputClass}
-              aria-invalid={!!errors.whatsapp}
-            />
-          </Field>
-        </div>
+        <Field label="WhatsApp" name="whatsapp" error={errors.whatsapp}>
+          <input
+            id="whatsapp"
+            name="whatsapp"
+            type="tel"
+            autoComplete="tel"
+            inputMode="numeric"
+            placeholder="(00) 00000-0000"
+            required
+            value={phone}
+            onChange={(e) => setPhone(maskPhone(e.target.value))}
+            className={inputClass}
+            aria-invalid={!!errors.whatsapp}
+          />
+        </Field>
         <Field label="Previsão de chegada" name="arrival" optional>
           <select id="arrival" name="arrival" defaultValue="" className={inputClass}>
             <option value="">Selecione</option>
@@ -530,37 +497,9 @@ function StepDetails({
           <p className="text-sm text-mut">{rate === "pix" ? "Pix Antecipado" : "Tarifa Flexível"}</p>
         </div>
 
-        <div className="border-t border-line pt-4">
-          <label htmlFor="coupon" className="text-[10.5px] font-medium uppercase tracking-[2px] text-mut">
-            Cupom de desconto
-          </label>
-          <div className="mt-1 flex gap-2">
-            <input
-              id="coupon"
-              value={couponDraft}
-              onChange={(e) => setCouponDraft(e.target.value.toUpperCase())}
-              maxLength={20}
-              autoComplete="off"
-              className={cn(inputClass, "h-11 uppercase")}
-            />
-            <button type="button" className="btn-site border border-ink text-ink hover:bg-sand" onClick={() => onCoupon(couponDraft)}>
-              Aplicar
-            </button>
-          </div>
-          {option.coupon && (
-            <p className={cn("mt-1.5 text-[13px]", option.coupon.applied ? "text-ok" : "text-err")}>{option.coupon.message}</p>
-          )}
-        </div>
-
         <dl className="grid grid-cols-[1fr_auto] gap-y-1.5 border-t border-line pt-4 text-sm">
           <dt className="text-mut">{plural(q.nights, "noite", "noites")}</dt>
           <dd className="text-right">{formatReais(q.subtotal)}</dd>
-          {q.discount > 0 && (
-            <>
-              <dt className="text-mut">Cupom</dt>
-              <dd className="text-right text-ok">−{formatReais(q.discount)}</dd>
-            </>
-          )}
           {rate === "pix" && (
             <>
               <dt className="text-mut">Pix Antecipado</dt>

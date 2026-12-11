@@ -38,14 +38,13 @@ describe("bookingMessage", () => {
       rate: "pix",
       total: 1490,
       children: 1,
-      coupon: "DIRETO10",
       arrival: "16h às 18h",
       notes: "Aniversário",
     });
     expect(text).toContain("Pix Antecipado");
     expect(text).toContain("2 adultos e 1 criança");
     expect(text).toMatch(/Pagamento integral via Pix \(R\$\s1\.490\)/);
-    expect(text).toContain("(cupom DIRETO10)");
+    expect(text).not.toContain("cupom");
     expect(text).toContain("Chegada prevista: 16h às 18h");
     expect(text).toContain("📝 Aniversário");
   });

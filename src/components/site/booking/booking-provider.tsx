@@ -11,7 +11,6 @@ export type BookingState = {
   checkOut: string | null;
   adults: number;
   children: number;
-  coupon: string;
   open: Panel;
   /** Ao abrir o calendário pela barra, qual campo originou (para o foco voltar a ele). */
   origin: HTMLElement | null;
@@ -24,7 +23,6 @@ export type BookingState = {
 type Action =
   | { type: "dates"; checkIn: string | null; checkOut: string | null }
   | { type: "guests"; adults: number; children: number }
-  | { type: "coupon"; coupon: string }
   | { type: "open"; panel: Panel; origin?: HTMLElement | null; resume?: boolean }
   | { type: "hydrate"; state: Partial<BookingState> };
 
@@ -35,7 +33,6 @@ const initial: BookingState = {
   checkOut: null,
   adults: 2,
   children: 0,
-  coupon: "",
   open: null,
   origin: null,
   ready: false,
@@ -48,8 +45,6 @@ function reducer(state: BookingState, action: Action): BookingState {
       return { ...state, checkIn: action.checkIn, checkOut: action.checkOut };
     case "guests":
       return { ...state, adults: action.adults, children: action.children };
-    case "coupon":
-      return { ...state, coupon: action.coupon.toUpperCase().replace(/\s+/g, "") };
     case "open":
       return {
         ...state,
@@ -67,14 +62,13 @@ type BookingContextValue = {
   settings: BookingSettings;
   setDates: (checkIn: string | null, checkOut: string | null) => void;
   setGuests: (adults: number, children: number) => void;
-  setCoupon: (coupon: string) => void;
   open: (panel: Exclude<Panel, null>, origin?: HTMLElement | null, opts?: { resume?: boolean }) => void;
   close: () => void;
   /** "Reservar": abre o calendário se faltam datas, senão o modal. */
   reserve: (origin?: HTMLElement | null) => void;
-  /** Reservar já com cupom e/ou datas definidos (pacotes, links de campanha). */
+  /** Reservar já com datas definidas (pacotes, links de campanha). */
   reserveWith: (
-    preset: { coupon?: string | null; checkIn?: string | null; checkOut?: string | null },
+    preset: { checkIn?: string | null; checkOut?: string | null },
     origin?: HTMLElement | null,
   ) => void;
 };
@@ -83,7 +77,7 @@ const BookingContext = createContext<BookingContextValue | null>(null);
 
 const STORAGE_KEY = "csm:busca";
 
-/** Lê ?in&out&adultos&criancas&cupom (e os nomes antigos check_in/check_out/guests). */
+/** Lê ?in&out&adultos&criancas (e os nomes antigos check_in/check_out/guests). */
 function fromUrl(params: URLSearchParams, settings: BookingSettings): Partial<BookingState> {
   const out: Partial<BookingState> = {};
   const checkIn = params.get("in") ?? params.get("check_in");
@@ -100,8 +94,6 @@ function fromUrl(params: URLSearchParams, settings: BookingSettings): Partial<Bo
   if (childrenParam && Number.isInteger(children) && children >= 0 && (out.adults ?? 2) + children <= settings.maxGuests) {
     out.children = children;
   }
-  const coupon = params.get("cupom");
-  if (coupon) out.coupon = coupon.toUpperCase().slice(0, 20);
   return out;
 }
 
@@ -138,7 +130,6 @@ export function BookingProvider({
     if (state.checkOut) params.set("out", state.checkOut);
     if (state.adults !== 2) params.set("adultos", String(state.adults));
     if (state.children) params.set("criancas", String(state.children));
-    if (state.coupon) params.set("cupom", state.coupon);
     const query = params.toString();
     const url = `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`;
     if (url !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
@@ -149,7 +140,7 @@ export function BookingProvider({
     } catch {
       // ignora
     }
-  }, [state.ready, state.checkIn, state.checkOut, state.adults, state.children, state.coupon]);
+  }, [state.ready, state.checkIn, state.checkOut, state.adults, state.children]);
 
   const value = useMemo<BookingContextValue>(() => {
     // Sem datas: leva até a barra de busca e abre o calendário ancorado nela
@@ -168,11 +159,9 @@ export function BookingProvider({
       settings,
       setDates: (checkIn, checkOut) => dispatch({ type: "dates", checkIn, checkOut }),
       setGuests: (adults, children) => dispatch({ type: "guests", adults, children }),
-      setCoupon: (coupon) => dispatch({ type: "coupon", coupon }),
       open: (panel, origin, opts) => dispatch({ type: "open", panel, origin, resume: opts?.resume }),
       close: () => dispatch({ type: "open", panel: null }),
       reserveWith: (preset, origin) => {
-        if (preset.coupon) dispatch({ type: "coupon", coupon: preset.coupon });
         const hasDates = Boolean(preset.checkIn && preset.checkOut && preset.checkIn >= todayISO());
         if (hasDates) dispatch({ type: "dates", checkIn: preset.checkIn!, checkOut: preset.checkOut! });
         if (hasDates || (state.checkIn && state.checkOut)) {
