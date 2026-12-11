@@ -39,6 +39,9 @@ export function HeroSlider() {
         ))}
         {/* Escurece para o texto branco ter contraste */}
         <div className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/25 to-ink/65" />
+        {/* Lado do texto: desfoque suave + sombra que se dissolvem para a direita */}
+        <div className="absolute inset-y-0 left-0 w-full backdrop-blur-[3px] [mask-image:linear-gradient(to_right,black_0%,black_25%,transparent_80%)] tab:w-[75%] tab:backdrop-blur-[6px]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/75 via-ink/40 via-45% to-transparent to-80%" />
       </div>
       <div className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 gap-2 tab:bottom-auto tab:left-auto tab:right-8 tab:top-1/2 tab:translate-x-0 tab:flex-col">
         {slides.map((s, i) => (

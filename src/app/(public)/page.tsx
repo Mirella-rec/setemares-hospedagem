@@ -26,14 +26,14 @@ export default async function HomePage() {
       <section id="topo" className="relative flex min-h-[100svh] items-center overflow-hidden bg-ink text-white">
         <HeroSlider />
         <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 pb-40 pt-32 tab:px-8">
-          <h1 className="max-w-3xl font-hero text-[clamp(44px,7vw,65px)] font-normal leading-[1.02]">
+          <h1 className="max-w-3xl font-hero text-[clamp(44px,7vw,65px)] font-normal leading-[1.02] [text-shadow:0_2px_24px_rgba(12,53,83,0.45)]">
             {/* A linha de localização faz parte do título principal (palavras-chave da busca) */}
             <span className="eyebrow mb-5 block font-site text-sun">{site.hero.eyebrow}</span>
             {site.hero.titleLine1}
             <br />
             <em>{site.hero.titleLine2}</em>
           </h1>
-          <p className="mt-6 max-w-xl text-[17.5px] font-light leading-relaxed text-white/90">{site.hero.subtitle}</p>
+          <p className="mt-6 max-w-xl text-[17.5px] font-light leading-relaxed text-white/95 [text-shadow:0_1px_12px_rgba(12,53,83,0.6)]">{site.hero.subtitle}</p>
         </div>
       </section>
 
