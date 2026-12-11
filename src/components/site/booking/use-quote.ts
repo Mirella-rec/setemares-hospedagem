@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { QuoteResponse } from "@/lib/booking-server";
 
-type Params = { checkIn: string; checkOut: string; adults: number; children: number; coupon: string };
+type Params = { checkIn: string; checkOut: string; adults: number; children: number };
 type Result = { key: string; data: QuoteResponse | null; error: string | null };
 
 /** Cotação por acomodação para o modal (POST /api/quote). */
@@ -12,7 +12,7 @@ export function useQuote(params: Params | null) {
   const body = params ? JSON.stringify(params) : null;
   const key = `${body}#${version}`;
   const [result, setResult] = useState<Result | null>(null);
-  // Mantém a última cotação na tela enquanto a nova carrega (ex.: ao aplicar cupom)
+  // Mantém a última cotação na tela enquanto a nova carrega (ex.: ao mudar os hóspedes)
   const [last, setLast] = useState<QuoteResponse | null>(null);
 
   useEffect(() => {

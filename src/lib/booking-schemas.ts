@@ -22,10 +22,7 @@ export const availabilityQuerySchema = z
   .refine((v) => v.to > v.from, { error: "Intervalo inválido", path: ["to"] });
 
 export const quoteRequestSchema = z
-  .object({
-    ...stayFields,
-    coupon: z.string().trim().max(20).optional(),
-  })
+  .object(stayFields)
   .refine(checkOutAfterCheckIn, datesIssue);
 
 export const ARRIVAL_WINDOWS = ["14h às 16h", "16h às 18h", "18h às 20h", "Após as 20h", "Ainda não sei"] as const;
@@ -41,9 +38,7 @@ export const bookingRequestSchema = z
     ...stayFields,
     roomType: z.string().trim().min(1).max(60),
     rate: z.enum(["flex", "pix"]),
-    coupon: z.string().trim().max(20).optional(),
     name: z.string().trim().min(3, { error: "Informe seu nome completo" }).max(120),
-    email: z.email({ error: "Informe um e-mail válido" }).max(160),
     whatsapp,
     arrival: z.enum(ARRIVAL_WINDOWS).optional(),
     notes: z.string().trim().max(500).optional(),

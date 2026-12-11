@@ -142,13 +142,27 @@ export const site = {
       },
     ] as { name: string; score: string; count?: string; url: string }[],
     /**
-     * Avaliações reais do Google, copiadas com a autorização da pousada.
-     * Troque os textos entre [colchetes]; itens sem texto real não devem ir ao ar.
+     * Avaliações reais do Google (5/5), copiadas com a autorização da pousada.
      */
     items: [
-      { text: "[Cole aqui o texto de uma avaliação do Google]", author: "[Nome do hóspede]", date: "[mês/ano]", rating: 5, source: "Google" },
-      { text: "[Cole aqui o texto de uma avaliação do Google]", author: "[Nome do hóspede]", date: "[mês/ano]", rating: 5, source: "Google" },
-      { text: "[Cole aqui o texto de uma avaliação do Google]", author: "[Nome do hóspede]", date: "[mês/ano]", rating: 5, source: "Google" },
+      {
+        text: "Gostei demais de ficar hospedado aí, a menos de 100m da areia, espaço bacana, ar condicionado gelando, chuveiro muito bom, e a dona admistradora muito receptiva, consegui combinar diretamente com ela um horário flexível para mim e minha esposa aproveitarmos o final de semana no Guarujá. Certeza que voltarei mais vezes.",
+        author: "Lucas Nascimento",
+        rating: 5,
+        source: "Google",
+      },
+      {
+        text: "Como eu fiquei apaixonada por este lugar. Me senti tão em paz hospedada nessa pousada. Foi um único dia, mas muito especial. Nunca vou esquecer do cheirinho do quarto, super limpinho, o espaço super aconchegante. E a anfitriã, um amor de pessoa. Nota mil.",
+        author: "Bianca Ozório",
+        rating: 5,
+        source: "Google",
+      },
+      {
+        text: "A pousada é maravilhosa, segura, aconchegante, os quartos e utensílios são muito limpos, resumindo voltarei mais vezes, é na rua da praia indico que vocês que estão lendo venham conhecer também, a dona da pousada é uma pessoa muito tranquila, adorável.",
+        author: "Junior Xavier",
+        rating: 5,
+        source: "Google",
+      },
     ] as { text: string; author: string; date?: string; rating: number; source: string; url?: string }[],
   },
 

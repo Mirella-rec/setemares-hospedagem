@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, Tag, Users } from "lucide-react";
+import { CalendarDays, Users } from "lucide-react";
 import { useRef } from "react";
 import { brDate, guestsLabel, plural, shortDate } from "@/lib/calendar";
 import { nightsBetween } from "@/lib/pricing";
@@ -10,7 +10,7 @@ import { CalendarPopover } from "./calendar-popover";
 import { GuestsPopover } from "./guests-popover";
 
 export function BookingBar({ className }: { className?: string }) {
-  const { state, open, reserve, setCoupon } = useBooking();
+  const { state, open, reserve } = useBooking();
   const anchor = useRef<HTMLDivElement>(null);
   const guestsAnchor = useRef<HTMLButtonElement>(null);
   const { checkIn, checkOut, adults, children } = state;
@@ -50,22 +50,8 @@ export function BookingBar({ className }: { className?: string }) {
           label="Hóspedes"
           value={guestsLabel(adults, children)}
           onClick={(e) => open("guests", e.currentTarget)}
-          className="border-r border-line"
+          className="col-span-2"
         />
-        <label className="flex cursor-text items-center gap-3 px-4 py-3 focus-within:bg-sand">
-          <Tag className="size-5 shrink-0 text-sea" aria-hidden />
-          <span className="min-w-0 flex-1">
-            <span className="block text-[10.5px] font-medium uppercase tracking-[2px] text-mut">Cupom</span>
-            <input
-              value={state.coupon}
-              onChange={(e) => setCoupon(e.target.value)}
-              placeholder="Opcional"
-              maxLength={20}
-              autoComplete="off"
-              className="w-full bg-transparent text-[15px] uppercase outline-none placeholder:normal-case placeholder:text-mut/70"
-            />
-          </span>
-        </label>
       </div>
 
       <button type="button" className="btn-site btn-ink w-full" onClick={(e) => reserve(e.currentTarget)}>
