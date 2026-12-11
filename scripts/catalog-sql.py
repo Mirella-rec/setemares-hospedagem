@@ -11,7 +11,7 @@ start = src.index("{", src.index("photosBySlug"))
 data = json.loads(src[start:src.rindex(";")])
 
 # Capa de cada acomodação (posição na pasta, começando em 1): fotos com a cama em destaque
-COVERS = {"guaiuba": 1, "asturias": 3, "enseada": 2, "suite-1": 5, "suite-2": 6, "suite-3": 4, "suite-6": 3, "suite-9": 3}
+COVERS = {"guaiuba": 1, "asturias": 8, "enseada": 2, "suite-1": 5, "suite-2": 6, "suite-3": 4, "suite-6": 3, "suite-9": 3}
 
 # slug, nome, unidade, capacidade, diária (ESTIMATIVA), camas, destaque, descrição
 ROOMS = [

@@ -34,10 +34,11 @@ export const site = {
       "Suítes aconchegantes na Praia da Enseada, a cerca de 5 minutos a pé do mar. Ar-condicionado, Wi-Fi e aquele clima de casa de praia. Reserve direto, sem taxas de plataforma.",
     // Fotos de public/img/acomodacoes (geradas por scripts/import-photos.py). Sem foto, usa o degradê.
     slides: [
+      { src: "/img/praia/enseada-1.webp", alt: "Vista aérea da Praia da Enseada, no Guarujá", placeholder: g.sky },
       { src: "/img/acomodacoes/guaiuba/03.webp", alt: "Área externa colorida da Casa Guaiuba", placeholder: g.sky },
       { src: "/img/acomodacoes/asturias/02.webp", alt: "Rede e cadeira de vime na Casa Asturias", placeholder: g.sunset },
       { src: "/img/acomodacoes/enseada/02.webp", alt: "Suíte de parede amarela na Casa Enseada", placeholder: g.sea },
-      { src: "/img/acomodacoes/suite-2/06.webp", alt: "Suíte familiar com beliche", placeholder: g.sand },
+      { src: "/img/acomodacoes/asturias/08.webp", alt: "Cama de casal da Casa Asturias", placeholder: g.sand },
     ] as { src: string | null; alt: string; placeholder: string }[],
   },
 
@@ -70,9 +71,9 @@ export const site = {
     eyebrow: "Estrutura",
     title: "Tudo pensado para os dias de praia",
     items: [
-      { title: "Pertinho do mar", text: "A Praia da Enseada fica a cerca de 5 minutos de caminhada.", placeholder: g.sky },
-      { title: "Chuveiro externo", text: "Para tirar a areia antes de entrar na suíte.", placeholder: g.sunset },
-      { title: "Varanda com jardim", text: "Bancos, plantas e sombra para relaxar no fim de tarde.", placeholder: g.sea },
+      { title: "Pertinho do mar", text: "A Praia da Enseada fica a cerca de 5 minutos de caminhada.", placeholder: g.sky, photo: "/img/praia/enseada-2.webp", photoAlt: "Espreguiçadeiras na areia da Praia da Enseada" },
+      { title: "Chuveiro externo", text: "Para tirar a areia antes de entrar na suíte.", placeholder: g.sunset, photo: null, photoAlt: "" },
+      { title: "Varanda com jardim", text: "Bancos, plantas e sombra para relaxar no fim de tarde.", placeholder: g.sea, photo: null, photoAlt: "" },
     ],
   },
 
@@ -103,6 +104,8 @@ export const site = {
       text: "As suítes têm ar-condicionado, Wi-Fi e frigobar, e você conta com chuveiro externo para chegar da praia sem levar areia para dentro.",
       items: ["Ar-condicionado e Wi-Fi", "Frigobar [e micro-ondas]", "Chuveiro externo", "Estacionamento para motos"],
       placeholder: g.sand,
+      photo: null,
+      photoAlt: "",
     },
     {
       id: "lazer",
@@ -111,6 +114,8 @@ export const site = {
       text: "A Praia da Enseada fica a poucos minutos de caminhada, com quiosques, restaurantes e comércio por perto. Para os dias de descanso, a varanda com rede e o jardim da pousada.",
       items: ["Praia da Enseada a ~5 min a pé", "Varanda com rede e jardim", "Restaurantes e mercados próximos"],
       placeholder: g.sky,
+      photo: "/img/praia/enseada-3.webp",
+      photoAlt: "Coqueiros e guarda-sóis na Praia da Enseada",
     },
   ],
 
@@ -119,8 +124,8 @@ export const site = {
     { src: "/img/acomodacoes/asturias/02.webp", alt: "Rede e cadeira de vime na Casa Asturias", placeholder: g.sky },
     { src: "/img/acomodacoes/guaiuba/03.webp", alt: "Área externa da Casa Guaiuba", placeholder: g.sea },
     { src: "/img/acomodacoes/enseada/01.webp", alt: "Detalhe da Casa Enseada", placeholder: g.sunset },
-    { src: "/img/acomodacoes/suite-1/03.webp", alt: "Suíte 1, de casal", placeholder: g.sand },
-    { src: "/img/acomodacoes/suite-2/05.webp", alt: "Beliche da Suíte 2", placeholder: g.sky },
+    { src: "/img/acomodacoes/guaiuba/08.webp", alt: "Cama de casal com prancha de surf decorativa na Casa Guaiuba", placeholder: g.sand },
+    { src: "/img/acomodacoes/enseada/09.webp", alt: "Placa de madeira da Casa Enseada", placeholder: g.sky },
   ] as { src: string | null; alt: string; placeholder: string }[],
 
   /**
