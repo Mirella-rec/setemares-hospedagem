@@ -67,7 +67,7 @@ export default async function AdminReservasPage({ searchParams }: PageProps<"/ad
             <TableHead>Check-out</TableHead>
             <TableHead className="text-right">Pessoas</TableHead>
             <TableHead className="text-right">Total</TableHead>
-            <TableHead>Status</TableHead>
+            <TableHead className="text-center">Status</TableHead>
             <TableHead className="text-right">Ações</TableHead>
           </TableRow>
         </TableHeader>
@@ -87,7 +87,7 @@ export default async function AdminReservasPage({ searchParams }: PageProps<"/ad
               <TableCell>{formatDate(r.check_out)}</TableCell>
               <TableCell className="text-right tabular-nums">{r.adults + r.children}</TableCell>
               <TableCell className="text-right tabular-nums">{formatBRL(r.total_amount)}</TableCell>
-              <TableCell>
+              <TableCell className="text-center">
                 <ReservationStatusBadge status={r.status} />
               </TableCell>
               <TableCell>
