@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Eye } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { PageHeader } from "@/components/page-header";
 import { ReservationStatusBadge } from "@/components/reservation-status-badge";
@@ -8,13 +9,14 @@ import { formatBRL, formatDate, reservationStatusLabel } from "@/lib/format";
 import type { ReservationStatus } from "@/lib/reservations";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
+import { StatusActions } from "./status-actions";
 
 export const metadata: Metadata = { title: "Reservas" };
 
-const filters = ["pending", "deposit_paid", "confirmed", "checked_in", "checked_out", "cancelled", "expired"] as const;
+const filters = ["pending", "confirmed", "checked_in", "checked_out", "rejected", "cancelled", "expired"] as const;
 
 export default async function AdminReservasPage({ searchParams }: PageProps<"/admin/reservas">) {
-  const { status } = await searchParams;
+  const { status, erro } = await searchParams;
   const active = filters.find((f) => f === status) as ReservationStatus | undefined;
 
   const supabase = await createClient();
@@ -50,6 +52,11 @@ export default async function AdminReservasPage({ searchParams }: PageProps<"/ad
           </Link>
         ))}
       </nav>
+      {typeof erro === "string" && (
+        <p role="alert" className="mb-4 rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive">
+          {erro}
+        </p>
+      )}
       {error && <p className="text-destructive">{error.message}</p>}
       <Table>
         <TableHeader>
@@ -61,6 +68,7 @@ export default async function AdminReservasPage({ searchParams }: PageProps<"/ad
             <TableHead className="text-right">Pessoas</TableHead>
             <TableHead className="text-right">Total</TableHead>
             <TableHead>Status</TableHead>
+            <TableHead className="text-right">Ações</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -82,11 +90,24 @@ export default async function AdminReservasPage({ searchParams }: PageProps<"/ad
               <TableCell>
                 <ReservationStatusBadge status={r.status} />
               </TableCell>
+              <TableCell>
+                <div className="flex items-center justify-end gap-2">
+                  {r.status === "pending" && <StatusActions id={r.id} status={r.status} compact />}
+                  <Link
+                    href={`/admin/reservas/${r.id}`}
+                    className={buttonVariants({ variant: "ghost", size: "icon-sm" })}
+                    aria-label={`Ver pedido de ${r.guests?.full_name ?? "hóspede"}`}
+                    title="Ver pedido"
+                  >
+                    <Eye />
+                  </Link>
+                </div>
+              </TableCell>
             </TableRow>
           ))}
           {reservations?.length === 0 && (
             <TableRow>
-              <TableCell colSpan={7} className="text-center text-muted-foreground">
+              <TableCell colSpan={8} className="text-center text-muted-foreground">
                 Nenhuma reserva.
               </TableCell>
             </TableRow>

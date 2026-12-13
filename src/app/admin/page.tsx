@@ -25,7 +25,7 @@ export default async function AdminDashboardPage() {
     { label: "Chegadas hoje", value: arrivals.data?.length ?? 0 },
     { label: "Saídas pendentes", value: departures.data?.length ?? 0 },
     { label: "Quartos ocupados", value: `${occupied.count ?? 0} / ${rooms.count ?? 0}` },
-    { label: "Reservas pendentes", value: pending.count ?? 0, href: "/admin/reservas?status=pending" },
+    { label: "Aguardando aprovação", value: pending.count ?? 0, href: "/admin/reservas?status=pending" },
   ];
 
   return (

@@ -84,7 +84,7 @@ export default async function NovaReservaPage({ searchParams }: PageProps<"/admi
           <Field name="status" label="Status inicial">
             <NativeSelect id="status" name="status" defaultValue="confirmed" className="w-full">
               <NativeSelectOption value="confirmed">Confirmada</NativeSelectOption>
-              <NativeSelectOption value="pending">Pendente</NativeSelectOption>
+              <NativeSelectOption value="pending">Aguardando aprovação</NativeSelectOption>
             </NativeSelect>
           </Field>
         </div>

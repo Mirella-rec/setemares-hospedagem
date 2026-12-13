@@ -10,6 +10,7 @@ const styles: Record<ReservationStatus, string> = {
   checked_in: "bg-emerald-100 text-emerald-900 dark:bg-emerald-500/20 dark:text-emerald-200",
   checked_out: "bg-muted text-muted-foreground",
   cancelled: "bg-destructive/10 text-destructive",
+  rejected: "bg-destructive/10 text-destructive",
   expired: "bg-muted text-muted-foreground line-through",
 };
 

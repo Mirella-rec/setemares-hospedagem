@@ -20,7 +20,10 @@ export class BookingError extends Error {
   }
 }
 
-/** Reservas que ocupam quartos no intervalo [from, to). Pedidos vencidos não contam. */
+/**
+ * Reservas que ocupam quartos no intervalo [from, to).
+ * Pedidos aguardando aprovação seguram as datas; os antigos com prazo vencido não contam.
+ */
 export async function getOccupancy(from: string, to: string): Promise<Occupancy[]> {
   const db = createAdminClient();
   const { data, error } = await db
@@ -74,7 +77,7 @@ export type QuoteResponse = {
   nights: number;
   minNights: number;
   options: QuoteOption[];
-  settings: { depositRate: number; pixDiscount: number; freeCancelDays: number; holdHours: number };
+  settings: { depositRate: number; pixDiscount: number; freeCancelDays: number };
 };
 
 export async function getQuoteOptions(req: QuoteRequest): Promise<QuoteResponse> {
@@ -124,7 +127,6 @@ export async function getQuoteOptions(req: QuoteRequest): Promise<QuoteResponse>
       depositRate: catalog.ctx.settings.depositRate,
       pixDiscount: catalog.ctx.settings.pixDiscount,
       freeCancelDays: catalog.ctx.settings.freeCancelDays,
-      holdHours: catalog.ctx.settings.holdHours,
     },
   };
 }
@@ -135,7 +137,6 @@ export async function getQuoteOptions(req: QuoteRequest): Promise<QuoteResponse>
 
 export type BookingResponse = {
   code: string;
-  expiresAt: string;
   waUrl: string;
   summary: BookingMessage;
 };
@@ -161,9 +162,6 @@ export async function createBooking(req: BookingRequest): Promise<BookingRespons
   );
   if (q.errors.length) throw new BookingError(q.errors[0], 422, "invalid");
 
-  // Libera pedidos vencidos antes de procurar quarto (o cron roda a cada 5 min)
-  await db.rpc("expire_stale_reservations");
-
   // Disponibilidade antes de gravar qualquer coisa
   const occupied = await getOccupancy(req.checkIn, req.checkOut);
   const free = freeUnitsForStay(acc.id, catalog.units, occupied, req.checkIn, req.checkOut);
@@ -187,8 +185,7 @@ export async function createBooking(req: BookingRequest): Promise<BookingRespons
       .select("id", { count: "exact", head: true })
       .eq("guest_id", guestId)
       .eq("source", "site")
-      .eq("status", "pending")
-      .gt("expires_at", new Date().toISOString());
+      .eq("status", "pending");
     if ((count ?? 0) >= MAX_OPEN_REQUESTS_PER_CONTACT) {
       throw new BookingError(
         "Você já tem pedidos aguardando confirmação. Fale com a gente pelo WhatsApp.",
@@ -209,7 +206,6 @@ export async function createBooking(req: BookingRequest): Promise<BookingRespons
   const total = req.rate === "pix" ? q.pix : q.flex;
   const deposit = req.rate === "pix" ? q.pix : q.deposit;
   const balance = req.rate === "pix" ? 0 : q.balance;
-  const expiresAt = new Date(Date.now() + catalog.ctx.settings.holdHours * 3_600_000).toISOString();
   const prefix = process.env.BOOKING_CODE_PREFIX || "CSM";
   const notes = req.notes || null;
 
@@ -239,7 +235,6 @@ export async function createBooking(req: BookingRequest): Promise<BookingRespons
         },
         status: "pending",
         source: "site",
-        expires_at: expiresAt,
         arrival_window: req.arrival ?? null,
         notes,
       });
@@ -261,7 +256,7 @@ export async function createBooking(req: BookingRequest): Promise<BookingRespons
           arrival: req.arrival ?? null,
           notes,
         };
-        return { code, expiresAt, waUrl: waLink("pedido", summary), summary };
+        return { code, waUrl: waLink("pedido", summary), summary };
       }
       if (error.code === "23505") continue; // código repetido: gera outro
       if (error.code === "23P01") break; // unidade acabou de ser ocupada: tenta a próxima

@@ -491,6 +491,7 @@ export type Database = {
         | "checked_in"
         | "checked_out"
         | "cancelled"
+        | "rejected"
         | "expired"
       room_status: "available" | "maintenance" | "inactive"
       user_role: "admin" | "staff" | "guest"
@@ -631,6 +632,7 @@ export const Constants = {
         "checked_in",
         "checked_out",
         "cancelled",
+        "rejected",
         "expired",
       ],
       room_status: ["available", "maintenance", "inactive"],

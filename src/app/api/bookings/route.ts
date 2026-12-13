@@ -3,9 +3,9 @@ import { createBooking } from "@/lib/booking-server";
 import { bookingRequestSchema } from "@/lib/booking-schemas";
 
 /**
- * POST /api/bookings → registra o pedido (status "pending", segura as datas
- * por algumas horas) e devolve o código e o link do WhatsApp.
- * Não confirma a reserva: a pousada confirma na conversa após o sinal.
+ * POST /api/bookings → registra o pedido (status "pending", aguardando
+ * aprovação da anfitriã, segurando as datas) e devolve o código e o link do WhatsApp.
+ * Não confirma a reserva: a anfitriã aprova ou recusa no painel.
  */
 export async function POST(request: Request) {
   const body = await readJson(request);

@@ -68,11 +68,13 @@ export async function createReservation(_: FormState, formData: FormData): Promi
 export async function updateReservationStatus(
   id: string,
   to: keyof typeof statusTransitions,
+  returnTo: "list" | "detail" = "detail",
 ): Promise<void> {
   await requireStaff();
   const transition = statusTransitions[to];
   if (!transition) throw new Error("Status inválido");
 
+  const back = returnTo === "list" ? "/admin/reservas" : `/admin/reservas/${id}`;
   const supabase = await createClient();
   // O filtro por status de origem torna a transição atômica
   const { data, error } = await supabase
@@ -82,11 +84,9 @@ export async function updateReservationStatus(
     .in("status", transition.from)
     .select("id");
 
-  if (error) redirect(`/admin/reservas/${id}?erro=${encodeURIComponent(dbErrorMessage(error))}`);
+  if (error) redirect(`${back}?erro=${encodeURIComponent(dbErrorMessage(error))}`);
   if (!data?.length) {
-    redirect(
-      `/admin/reservas/${id}?erro=${encodeURIComponent("A reserva mudou de status. Atualize a página e tente novamente.")}`,
-    );
+    redirect(`${back}?erro=${encodeURIComponent("A reserva mudou de status. Atualize a página e tente novamente.")}`);
   }
   refresh();
 }
