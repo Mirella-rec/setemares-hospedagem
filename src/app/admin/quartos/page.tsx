@@ -13,7 +13,7 @@ export default async function AdminQuartosPage() {
   const supabase = await createClient();
   const { data: rooms, error } = await supabase
     .from("rooms")
-    .select("id, number, floor, status, room_types(name, capacity, base_price)")
+    .select("id, number, status, room_types(name, capacity, base_price)")
     .order("number");
 
   return (
@@ -36,7 +36,6 @@ export default async function AdminQuartosPage() {
         <TableHeader>
           <TableRow>
             <TableHead>Número</TableHead>
-            <TableHead>Andar</TableHead>
             <TableHead>Tipo</TableHead>
             <TableHead className="text-right">Capacidade</TableHead>
             <TableHead className="text-right">Diária</TableHead>
@@ -51,7 +50,6 @@ export default async function AdminQuartosPage() {
                   {room.number}
                 </Link>
               </TableCell>
-              <TableCell>{room.floor ?? "—"}</TableCell>
               <TableCell>{room.room_types?.name}</TableCell>
               <TableCell className="text-right tabular-nums">{room.room_types?.capacity}</TableCell>
               <TableCell className="text-right tabular-nums">
@@ -66,7 +64,7 @@ export default async function AdminQuartosPage() {
           ))}
           {rooms?.length === 0 && (
             <TableRow>
-              <TableCell colSpan={6} className="text-center text-muted-foreground">
+              <TableCell colSpan={5} className="text-center text-muted-foreground">
                 Nenhum quarto cadastrado.
               </TableCell>
             </TableRow>

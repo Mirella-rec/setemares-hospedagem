@@ -17,14 +17,9 @@ export function RoomForm({
 }) {
   return (
     <ActionForm action={saveRoom.bind(null, room?.id ?? null)} className="max-w-xl">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field name="number" label="Número">
-          <Input id="number" name="number" defaultValue={room?.number} required />
-        </Field>
-        <Field name="floor" label="Andar">
-          <Input id="floor" name="floor" type="number" defaultValue={room?.floor ?? ""} />
-        </Field>
-      </div>
+      <Field name="number" label="Número">
+        <Input id="number" name="number" defaultValue={room?.number} required />
+      </Field>
       <Field name="room_type_id" label="Tipo de quarto">
         <NativeSelect id="room_type_id" name="room_type_id" defaultValue={room?.room_type_id ?? ""} required className="w-full">
           <NativeSelectOption value="" disabled>Selecione…</NativeSelectOption>
