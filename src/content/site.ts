@@ -187,7 +187,7 @@ export const site = {
     },
     {
       q: "Como funciona a reserva pelo site?",
-      a: "Você escolhe as datas, a acomodação e a tarifa, preenche seus dados e envia o pedido pelo WhatsApp. Seguramos as datas por 2 horas enquanto confirmamos a disponibilidade e combinamos o pagamento via Pix. A reserva só está confirmada depois da nossa resposta.",
+      a: "Você escolhe as datas, a acomodação e a tarifa, preenche seus dados e envia o pedido pelo WhatsApp. Seguramos as datas enquanto analisamos o pedido e combinamos o pagamento via Pix. A reserva só está confirmada depois da nossa aprovação.",
     },
     {
       q: "Qual a diferença entre a Tarifa Flexível e o Pix Antecipado?",

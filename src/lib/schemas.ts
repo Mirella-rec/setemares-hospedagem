@@ -44,7 +44,6 @@ export const roomTypeSchema = z.object({
 export const roomSchema = z.object({
   number: z.string().trim().min(1, { error: "Informe o número" }).max(20),
   room_type_id: z.uuid({ error: "Selecione o tipo" }),
-  floor: optionalNumber(z.coerce.number().int().min(-5).max(100)).transform((v) => v ?? null),
   status: z.enum(["available", "maintenance", "inactive"]),
   notes: optionalText(),
 });

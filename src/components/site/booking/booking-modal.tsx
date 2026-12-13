@@ -514,7 +514,7 @@ function StepDetails({
           </dd>
         </dl>
         <p className="text-[12px] leading-snug text-mut">
-          Ao solicitar, seguramos essas datas por {settings.holdHours} horas enquanto a pousada confirma pelo WhatsApp. Nada é cobrado agora.
+          Ao solicitar, seguramos essas datas até a anfitriã aprovar o pedido. Nada é cobrado agora.
         </p>
       </aside>
     </form>
@@ -553,9 +553,6 @@ function Field({
 function StepDone({ result }: { result: BookingResponse }) {
   const { close } = useBooking();
   const s = result.summary;
-  const expires = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" }).format(
-    new Date(result.expiresAt),
-  );
 
   return (
     <div className="mx-auto max-w-lg py-6 text-center">
@@ -564,7 +561,7 @@ function StepDone({ result }: { result: BookingResponse }) {
       </span>
       <h2 className="mt-5 font-serif text-[34px] leading-tight">Pronto! O pedido está montado</h2>
       <p className="mt-3 text-mut">
-        Envie pelo WhatsApp para a pousada confirmar a disponibilidade e combinar o pagamento. Seguramos as datas até as {expires}.
+        Envie pelo WhatsApp para a pousada analisar o pedido e combinar o pagamento. As datas ficam reservadas para você até a resposta da anfitriã.
       </p>
 
       <dl className="mx-auto mt-6 grid max-w-sm grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 rounded-2xl border border-line bg-white p-5 text-left text-sm">
@@ -591,7 +588,7 @@ function StepDone({ result }: { result: BookingResponse }) {
       <button type="button" onClick={close} className="btn-site mx-auto mt-2 flex text-mut hover:text-ink">
         Fechar
       </button>
-      <p className="mt-4 text-[12px] text-mut">A reserva só é confirmada depois da resposta da pousada.</p>
+      <p className="mt-4 text-[12px] text-mut">A reserva só é confirmada depois da aprovação da anfitriã.</p>
     </div>
   );
 }

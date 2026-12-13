@@ -14,12 +14,13 @@ export function formatDate(isoDate: string) {
 }
 
 export const reservationStatusLabel = {
-  pending: "Pendente",
+  pending: "Aguardando aprovação",
   deposit_paid: "Sinal pago",
   confirmed: "Confirmada",
   checked_in: "Check-in",
   checked_out: "Check-out",
   cancelled: "Cancelada",
+  rejected: "Recusada",
   expired: "Expirada",
 } as const;
 
