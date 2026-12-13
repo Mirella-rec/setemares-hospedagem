@@ -73,7 +73,6 @@ function ModalContent() {
         <div className="min-w-0">
           <Dialog.Title className="sr-only">{site.name} · solicitação de reserva</Dialog.Title>
           <Logo tone="sun" size="sm" />
-          <p className="eyebrow mt-1.5 text-[10px] text-white/70">Solicitação de reserva</p>
         </div>
         <ol className="hidden items-center gap-5 text-[12px] uppercase tracking-[1.5px] tab:flex" aria-label="Etapas">
           {STEPS.map((label, i) => {
@@ -420,8 +419,8 @@ function StepDetails({
     <form onSubmit={submit} noValidate className="grid gap-6 tab:grid-cols-[1fr_320px] tab:items-start">
       <div className="grid gap-4">
         <h2 className="font-serif text-[28px] leading-tight">Seus dados</h2>
-        <Field label="Nome completo" name="name" error={errors.name}>
-          <input id="name" name="name" autoComplete="name" required maxLength={120} className={inputClass} aria-invalid={!!errors.name} />
+        <Field label="Nome" name="name" error={errors.name}>
+          <input id="name" name="name" autoComplete="name"  placeholder="Seu nome completo" required maxLength={120} className={inputClass} aria-invalid={!!errors.name} />
         </Field>
         <Field label="WhatsApp" name="whatsapp" error={errors.whatsapp}>
           <input
@@ -448,7 +447,7 @@ function StepDetails({
             ))}
           </select>
         </Field>
-        <Field label="Pedidos especiais" name="notes" optional error={errors.notes}>
+        <Field label="Observações" name="notes" optional error={errors.notes}>
           <textarea
             id="notes"
             name="notes"
