@@ -6,7 +6,7 @@ import { SectionHeading } from "../section-heading";
 /** Acordeão nativo (details/summary): funciona sem JavaScript. */
 export function FaqSection() {
   return (
-    <section id="duvidas" className="scroll-mt-[78px] bg-sand px-5 py-20 tab:px-8 tab:py-28">
+    <section id="duvidas" className="scroll-mt-[78px] bg-white px-5 py-20 tab:px-8 tab:py-28">
       <div className="mx-auto max-w-[860px]">
         <SectionHeading eyebrow="Dúvidas" title="Perguntas frequentes" />
         <div className="mt-10 border-t border-line">

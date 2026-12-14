@@ -42,13 +42,13 @@ export default async function HomePage() {
       </div>
 
       <AboutSection />
-      <StructureSection />
       <RoomsSection catalog={catalog} />
       <DirectSection />
       <ServicesSection />
       <GallerySection />
       <ReviewsSection />
       <LocationSection />
+      <StructureSection />
       <FaqSection />
     </>
   );
