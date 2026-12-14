@@ -25,6 +25,8 @@ export const site = {
   },
   googleMapsPlaceUrl:
     "https://www.google.com/maps/place/Suites+sete+mares/@-23.9899877,-46.2444653,17z/data=!4m6!3m5!1s0x94d1ffd25b55093f:0xc5a566c4a289659!8m2!3d-23.9899877!4d-46.2444653",
+  /** Mapa embedado (#localizacao): o cid é o ID do perfil no Google Meu Negócio (mesmo lugar do link acima) */
+  googleMapsEmbedUrl: "https://www.google.com/maps?cid=890118899459724889&z=16&hl=pt-BR&output=embed",
 
   hero: {
     eyebrow: "Suítes no Guarujá · Praia da Enseada",
@@ -35,8 +37,6 @@ export const site = {
     // Fotos de public/img/acomodacoes (geradas por scripts/import-photos.py). Sem foto, usa o degradê.
     slides: [
       { src: "/img/praia/enseada-1.webp", alt: "Vista aérea da Praia da Enseada, no Guarujá", placeholder: g.sky },
-      { src: "/img/acomodacoes/guaiuba/03.webp", alt: "Área externa colorida da Casa Guaiuba", placeholder: g.sky },
-      { src: "/img/acomodacoes/asturias/02.webp", alt: "Rede e cadeira de vime na Casa Asturias", placeholder: g.sunset },
       { src: "/img/acomodacoes/enseada/02.webp", alt: "Suíte de parede amarela na Casa Enseada", placeholder: g.sea },
       { src: "/img/acomodacoes/asturias/08.webp", alt: "Cama de casal da Casa Asturias", placeholder: g.sand },
     ] as { src: string | null; alt: string; placeholder: string }[],
@@ -104,8 +104,8 @@ export const site = {
       text: "As suítes têm ar-condicionado, Wi-Fi e frigobar, e você conta com chuveiro externo para chegar da praia sem levar areia para dentro.",
       items: ["Ar-condicionado e Wi-Fi", "Frigobar [e micro-ondas]", "Chuveiro externo", "Estacionamento para motos"],
       placeholder: g.sand,
-      photo: null,
-      photoAlt: "",
+      photo: "/img/acomodacoes/enseada/04.webp",
+      photoAlt: "Cama de casal com toalhas e luminárias pendentes na Casa Enseada",
     },
     {
       id: "lazer",

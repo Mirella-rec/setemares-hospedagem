@@ -1,8 +1,6 @@
 import { MapPin } from "lucide-react";
 import { site } from "@/content/site";
-import { waLink } from "@/lib/whatsapp";
 import { SectionHeading } from "../section-heading";
-import { WhatsAppIcon } from "../whatsapp-icon";
 
 export function LocationSection() {
   const { location } = site;
@@ -17,14 +15,6 @@ export function LocationSection() {
             <br />
             {site.address.city}
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href={site.googleMapsPlaceUrl} target="_blank" rel="noopener noreferrer" className="btn-site bg-sea text-white hover:bg-sea/90">
-              <MapPin className="size-5" aria-hidden /> Ver no Google Maps
-            </a>
-            <a href={waLink("localizacao")} target="_blank" rel="noopener noreferrer" className="btn-site bg-wa text-ink hover:brightness-95">
-              <WhatsAppIcon className="size-5" /> Como chegar
-            </a>
-          </div>
         </div>
         <dl className="grid grid-cols-2 gap-px bg-line">
           {location.distances.map((d) => (
@@ -35,6 +25,16 @@ export function LocationSection() {
             </div>
           ))}
         </dl>
+        <div className="overflow-hidden rounded-2xl border border-line bg-sand2 desk:col-span-2">
+          <iframe
+            src={site.googleMapsEmbedUrl}
+            title={`Mapa: ${site.name} no Google Maps`}
+            className="block h-[360px] w-full tab:h-[440px]"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        </div>
       </div>
     </section>
   );
