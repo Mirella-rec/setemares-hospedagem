@@ -55,7 +55,6 @@ export type QuoteOption = {
   capacity: number;
   description: string | null;
   beds: string | null;
-  areaM2: number | null;
   highlight: string | null;
   badge: string | null;
   photo: string | null;
@@ -65,10 +64,7 @@ export type QuoteOption = {
   unitsLeft: number;
   /** Motivo de indisponibilidade/bloqueio (capacidade, estadia mínima, esgotado). */
   reason: string | null;
-  quote: Pick<
-    Quote,
-    "nights" | "perNight" | "subtotal" | "flex" | "pix" | "pixSavings" | "deposit" | "balance"
-  >;
+  quote: Pick<Quote, "nights" | "perNight" | "subtotal" | "total">;
 };
 
 export type QuoteResponse = {
@@ -77,7 +73,6 @@ export type QuoteResponse = {
   nights: number;
   minNights: number;
   options: QuoteOption[];
-  settings: { depositRate: number; pixDiscount: number; freeCancelDays: number };
 };
 
 export async function getQuoteOptions(req: QuoteRequest): Promise<QuoteResponse> {
@@ -95,7 +90,6 @@ export async function getQuoteOptions(req: QuoteRequest): Promise<QuoteResponse>
       capacity: acc.capacity,
       description: acc.description,
       beds: acc.beds,
-      areaM2: acc.areaM2,
       highlight: acc.highlight,
       badge: acc.badge,
       photo: acc.photos[0] ?? null,
@@ -107,11 +101,7 @@ export async function getQuoteOptions(req: QuoteRequest): Promise<QuoteResponse>
         nights: q.nights,
         perNight: q.perNight,
         subtotal: q.subtotal,
-        flex: q.flex,
-        pix: q.pix,
-        pixSavings: q.pixSavings,
-        deposit: q.deposit,
-        balance: q.balance,
+        total: q.total,
       },
     };
   });
@@ -123,11 +113,6 @@ export async function getQuoteOptions(req: QuoteRequest): Promise<QuoteResponse>
     nights: first.nights,
     minNights: first.minNights,
     options,
-    settings: {
-      depositRate: catalog.ctx.settings.depositRate,
-      pixDiscount: catalog.ctx.settings.pixDiscount,
-      freeCancelDays: catalog.ctx.settings.freeCancelDays,
-    },
   };
 }
 
@@ -203,9 +188,7 @@ export async function createBooking(req: BookingRequest): Promise<BookingRespons
     guestId = data.id;
   }
 
-  const total = req.rate === "pix" ? q.pix : q.flex;
-  const deposit = req.rate === "pix" ? q.pix : q.deposit;
-  const balance = req.rate === "pix" ? 0 : q.balance;
+  const total = q.total;
   const prefix = process.env.BOOKING_CODE_PREFIX || "CSM";
   const notes = req.notes || null;
 
@@ -222,16 +205,11 @@ export async function createBooking(req: BookingRequest): Promise<BookingRespons
         adults: req.adults,
         children: req.children,
         total_amount: total,
-        discount: req.rate === "pix" ? q.pixSavings : 0,
-        deposit,
-        rate: req.rate,
+        discount: q.discount,
         price_breakdown: {
           perNight: q.perNight,
           subtotal: q.subtotal,
-          flex: q.flex,
-          pix: q.pix,
-          deposit: q.deposit,
-          balance: q.balance,
+          total: q.total,
         },
         status: "pending",
         source: "site",
@@ -244,15 +222,12 @@ export async function createBooking(req: BookingRequest): Promise<BookingRespons
           code,
           guestName: req.name,
           roomName: acc.name,
-          rate: req.rate,
           checkIn: req.checkIn,
           checkOut: req.checkOut,
           nights: q.nights,
           adults: req.adults,
           children: req.children,
           total,
-          deposit,
-          balance,
           arrival: req.arrival ?? null,
           notes,
         };

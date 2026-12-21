@@ -6,15 +6,12 @@ export type BookingMessage = {
   code: string;
   guestName: string;
   roomName: string;
-  rate: "flex" | "pix";
   checkIn: string;
   checkOut: string;
   nights: number;
   adults: number;
   children: number;
   total: number;
-  deposit: number;
-  balance: number;
   arrival?: string | null;
   notes?: string | null;
 };
@@ -33,22 +30,16 @@ export function bookingMessage(b: BookingMessage): string {
   const people = [plural(b.adults, "adulto", "adultos")];
   if (b.children) people.push(plural(b.children, "criança", "crianças"));
 
-  const payment =
-    b.rate === "pix"
-      ? `💳 Pagamento integral via Pix (${formatBRL(b.total)})`
-      : `💳 Sinal de 30% via Pix (${formatBRL(b.deposit)}) + ${formatBRL(b.balance)} no check-in`;
-
   const lines = [
     "Olá! Quero solicitar uma reserva pelo site 🌴",
     "",
     `🔖 Pedido: ${b.code}`,
     `👤 ${b.guestName}`,
     `🛏️ ${b.roomName}`,
-    `🏷️ ${b.rate === "pix" ? "Pix Antecipado" : "Tarifa Flexível"}`,
     `📅 ${formatDate(b.checkIn)} → ${formatDate(b.checkOut)} (${plural(b.nights, "noite", "noites")})`,
     `👥 ${people.join(" e ")}`,
     `💰 Total: ${formatBRL(b.total)}`,
-    payment,
+    "💳 Pagamento combinado por aqui (Pix)",
   ];
   if (b.arrival) lines.push(`🕒 Chegada prevista: ${b.arrival}`);
   if (b.notes) lines.push(`📝 ${b.notes}`);

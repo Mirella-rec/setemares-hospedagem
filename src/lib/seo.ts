@@ -62,7 +62,6 @@ export function lodgingJsonLd(catalog: Catalog, siteUrl: string) {
       image: a.photos[0] ? abs(a.photos[0]) : undefined,
       bed: a.beds && !a.beds.startsWith("[") ? a.beds : undefined,
       occupancy: { "@type": "QuantitativeValue", maxValue: a.capacity, unitCode: "C62" },
-      floorSize: a.areaM2 ? { "@type": "QuantitativeValue", value: a.areaM2, unitCode: "MTK" } : undefined,
     })),
     sameAs: [site.googleMapsPlaceUrl],
   };

@@ -26,7 +26,6 @@ export function RoomsSection({ catalog }: { catalog: Catalog }) {
             const chips = [
               `até ${acc.capacity} ${acc.capacity === 1 ? "pessoa" : "pessoas"}`,
               acc.beds,
-              acc.areaM2 ? `${acc.areaM2} m²` : null,
               acc.highlight,
             ].filter(Boolean) as string[];
             return (

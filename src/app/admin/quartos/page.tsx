@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { PageHeader } from "@/components/page-header";
@@ -11,66 +12,89 @@ export const metadata: Metadata = { title: "Quartos" };
 
 export default async function AdminQuartosPage() {
   const supabase = await createClient();
-  const { data: rooms, error } = await supabase
+  const { data, error } = await supabase
     .from("rooms")
-    .select("id, number, status, room_types(name, capacity, base_price)")
-    .order("number");
+    .select("id, number, status, room_types(name, capacity, base_price, sort_order)");
+
+  // Mesma ordem do site
+  const rooms = [...(data ?? [])].sort(
+    (a, b) =>
+      (a.room_types?.sort_order ?? 0) - (b.room_types?.sort_order ?? 0) ||
+      (a.room_types?.name ?? a.number).localeCompare(b.room_types?.name ?? b.number, "pt-BR"),
+  );
 
   return (
     <>
       <PageHeader
         title="Quartos"
         actions={
-          <>
-            <Link href="/admin/quartos/tipos" className={buttonVariants({ variant: "outline" })}>
-              Tipos de quarto
-            </Link>
-            <Link href="/admin/quartos/novo" className={buttonVariants()}>
-              Novo quarto
-            </Link>
-          </>
+          <Link href="/admin/quartos/novo" className={buttonVariants()}>
+            Novo quarto
+          </Link>
         }
       />
       {error && <p className="text-destructive">{error.message}</p>}
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Número</TableHead>
-            <TableHead>Tipo</TableHead>
-            <TableHead className="text-right">Capacidade</TableHead>
-            <TableHead className="text-right">Diária</TableHead>
-            <TableHead>Status</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {rooms?.map((room) => (
-            <TableRow key={room.id}>
-              <TableCell className="font-medium">
-                <Link href={`/admin/quartos/${room.id}`} className="hover:underline">
-                  {room.number}
-                </Link>
-              </TableCell>
-              <TableCell>{room.room_types?.name}</TableCell>
-              <TableCell className="text-right tabular-nums">{room.room_types?.capacity}</TableCell>
-              <TableCell className="text-right tabular-nums">
-                {room.room_types && formatBRL(room.room_types.base_price)}
-              </TableCell>
-              <TableCell>
-                <Badge variant={room.status === "available" ? "secondary" : "outline"}>
-                  {roomStatusLabel[room.status]}
-                </Badge>
-              </TableCell>
-            </TableRow>
-          ))}
-          {rooms?.length === 0 && (
+
+      {/* Celular: cards (a tabela cortava o nome) */}
+      <ul className="grid gap-2 sm:hidden">
+        {rooms.map((room) => (
+          <li key={room.id}>
+            <Link
+              href={`/admin/quartos/${room.id}`}
+              className="flex items-center gap-3 rounded-lg border p-3 active:bg-muted"
+            >
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-medium">{room.room_types?.name ?? room.number}</p>
+                <p className="text-sm text-muted-foreground">
+                  {room.room_types && formatBRL(room.room_types.base_price)}/noite · até {room.room_types?.capacity} pessoas
+                </p>
+              </div>
+              <Badge variant={room.status === "available" ? "secondary" : "outline"}>
+                {roomStatusLabel[room.status]}
+              </Badge>
+              <ChevronRight className="size-4 text-muted-foreground" aria-hidden />
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      <div className="hidden sm:block">
+        <Table>
+          <TableHeader>
             <TableRow>
-              <TableCell colSpan={5} className="text-center text-muted-foreground">
-                Nenhum quarto cadastrado.
-              </TableCell>
+              <TableHead>Quarto</TableHead>
+              <TableHead className="text-right">Capacidade</TableHead>
+              <TableHead className="text-right">Diária</TableHead>
+              <TableHead>Status</TableHead>
             </TableRow>
-          )}
-        </TableBody>
-      </Table>
+          </TableHeader>
+          <TableBody>
+            {rooms.map((room) => (
+              <TableRow key={room.id} className="relative cursor-pointer">
+                <TableCell className="font-medium">
+                  {/* O link cobre a linha inteira */}
+                  <Link href={`/admin/quartos/${room.id}`} className="after:absolute after:inset-0 hover:underline">
+                    {room.room_types?.name ?? room.number}
+                  </Link>
+                </TableCell>
+                <TableCell className="text-right tabular-nums">{room.room_types?.capacity}</TableCell>
+                <TableCell className="text-right tabular-nums">
+                  {room.room_types && formatBRL(room.room_types.base_price)}
+                </TableCell>
+                <TableCell>
+                  <Badge variant={room.status === "available" ? "secondary" : "outline"}>
+                    {roomStatusLabel[room.status]}
+                  </Badge>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+
+      {rooms.length === 0 && !error && (
+        <p className="py-6 text-center text-muted-foreground">Nenhum quarto cadastrado.</p>
+      )}
     </>
   );
 }

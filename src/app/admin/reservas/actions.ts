@@ -40,7 +40,7 @@ export async function createReservation(_: FormState, formData: FormData): Promi
     const catalog = await getCatalog();
     const acc = catalog.accommodations.find((a) => a.id === room.room_type_id);
     total = acc
-      ? quote(acc, input.check_in, input.check_out, { adults: input.adults, children: input.children }, null, catalog.ctx).flex
+      ? quote(acc, input.check_in, input.check_out, { adults: input.adults, children: input.children }, null, catalog.ctx).total
       : 0;
   }
 

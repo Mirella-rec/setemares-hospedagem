@@ -37,9 +37,6 @@ const ctx: PricingContext = {
   settings: {
     weekendDays: [5, 6],
     weekendMultiplier: 1.15,
-    pixDiscount: 0.08,
-    depositRate: 0.3,
-    freeCancelDays: 15,
     holdHours: 2,
     maxGuests: 4,
   },
@@ -141,11 +138,8 @@ describe("quote", () => {
     const q = quote(jardim, "2026-12-08", "2026-12-11", twoAdults, null, ctx);
     expect(q.nights).toBe(3);
     expect(q.perNight.map((n) => n.price)).toEqual([540, 540, 540]);
-    expect(q.flex).toBe(1620);
-    expect(q.pix).toBe(1490); // 1620 × 0,92 = 1490,4
-    expect(q.pixSavings).toBe(130);
-    expect(q.deposit).toBe(486);
-    expect(q.balance).toBe(1134);
+    expect(q.subtotal).toBe(1620);
+    expect(q.total).toBe(1620);
     expect(q.errors).toEqual([]);
   });
 
@@ -188,25 +182,22 @@ describe("arredondamento", () => {
 });
 
 describe("cupons", () => {
-  it("DIRETO10: 10% sobre o total, e o Pix incide depois do cupom", () => {
+  it("DIRETO10: 10% sobre o total", () => {
     const q = quote(jardim, "2026-12-08", "2026-12-11", twoAdults, "direto10", ctx);
     expect(q.coupon?.applied).toBe(true);
     expect(q.discount).toBe(162); // 1620 × 0,9 = 1458
-    expect(q.flex).toBe(1458);
-    expect(q.pix).toBe(1341); // 1458 × 0,92 = 1341,36
-    expect(q.deposit).toBe(437); // 437,4
-    expect(q.balance).toBe(1021);
+    expect(q.total).toBe(1458);
   });
 
   it("LUADEMEL: só na Suíte Master", () => {
     const ok = quote(master, "2026-12-08", "2026-12-09", twoAdults, "LUADEMEL", ctx);
     expect(ok.coupon?.applied).toBe(true);
-    expect(ok.flex).toBe(587); // 690 × 0,85 = 586,5 → 587 (arredonda o preço final)
+    expect(ok.total).toBe(587); // 690 × 0,85 = 586,5 → 587 (arredonda o preço final)
     expect(ok.discount).toBe(103);
 
     const no = quote(jardim, "2026-12-08", "2026-12-11", twoAdults, "LUADEMEL", ctx);
     expect(no.coupon).toMatchObject({ applied: false, message: "Cupom válido só para a Suíte Master" });
-    expect(no.flex).toBe(1620); // nada muda
+    expect(no.total).toBe(1620); // nada muda
     expect(no.errors).toEqual([]); // cupom inválido não bloqueia a reserva
   });
 
@@ -215,7 +206,7 @@ describe("cupons", () => {
     const q = quote(jardim, "2026-12-07", "2026-12-12", twoAdults, "FIQUE5", ctx);
     expect(q.subtotal).toBe(2780);
     expect(q.discount).toBe(540);
-    expect(q.flex).toBe(2240);
+    expect(q.total).toBe(2240);
 
     const short = quote(jardim, "2026-12-07", "2026-12-11", twoAdults, "FIQUE5", ctx);
     expect(short.coupon).toMatchObject({

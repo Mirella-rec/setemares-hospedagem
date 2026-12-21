@@ -10,40 +10,36 @@ const base = {
   code: "CSM-9TFJK",
   guestName: "Maria Souza",
   roomName: "Vista Mar",
-  rate: "flex" as const,
   checkIn: "2026-12-08",
   checkOut: "2026-12-11",
   nights: 3,
   adults: 2,
   children: 0,
   total: 1620,
-  deposit: 486,
-  balance: 1134,
 };
 
 describe("bookingMessage", () => {
-  it("monta o pedido da tarifa Flexível", () => {
+  it("monta o pedido com total único", () => {
     const text = bookingMessage(base);
     expect(text).toContain("🔖 Pedido: CSM-9TFJK");
     expect(text).toContain("08/12/2026 → 11/12/2026 (3 noites)");
     expect(text).toContain("👥 2 adultos");
     expect(text).toMatch(/Total: R\$\s1\.620/);
-    expect(text).toMatch(/Sinal de 30% via Pix \(R\$\s486\) \+ R\$\s1\.134 no check-in/);
+    expect(text).toContain("Pagamento combinado por aqui (Pix)");
+    expect(text).not.toMatch(/Flexível|Antecipado|Sinal/);
     expect(text).not.toContain("Chegada");
   });
 
-  it("Pix Antecipado, crianças, cupom, chegada e pedidos especiais", () => {
+  it("crianças, chegada e pedidos especiais", () => {
     const text = bookingMessage({
       ...base,
-      rate: "pix",
       total: 1490,
       children: 1,
       arrival: "16h às 18h",
       notes: "Aniversário",
     });
-    expect(text).toContain("Pix Antecipado");
     expect(text).toContain("2 adultos e 1 criança");
-    expect(text).toMatch(/Pagamento integral via Pix \(R\$\s1\.490\)/);
+    expect(text).toMatch(/Total: R\$\s1\.490/);
     expect(text).not.toContain("cupom");
     expect(text).toContain("Chegada prevista: 16h às 18h");
     expect(text).toContain("📝 Aniversário");

@@ -337,7 +337,6 @@ export type Database = {
       room_types: {
         Row: {
           active: boolean
-          area_m2: number | null
           badge: string | null
           base_price: number
           beds: string | null
@@ -355,7 +354,6 @@ export type Database = {
         ComputedFields: never
         Insert: {
           active?: boolean
-          area_m2?: number | null
           badge?: string | null
           base_price: number
           beds?: string | null
@@ -372,7 +370,6 @@ export type Database = {
         }
         Update: {
           active?: boolean
-          area_m2?: number | null
           badge?: string | null
           base_price?: number
           beds?: string | null
@@ -479,6 +476,10 @@ export type Database = {
       }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
+      save_room: {
+        Args: { p_room_id: string | null; p_data: Json }
+        Returns: string
+      }
     }
     Enums: {
       booking_rate: "flex" | "pix"

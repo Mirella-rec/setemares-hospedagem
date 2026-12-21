@@ -20,12 +20,12 @@ export function useAvailability(from: string, to: string, guests: number, enable
     fetch(`/api/availability?from=${from}&to=${to}&guests=${guests}`, { signal: ctrl.signal })
       .then(async (res) => {
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error ?? "Erro ao carregar as tarifas");
+        if (!res.ok) throw new Error(data.error ?? "Erro ao carregar os preços");
         cache.set(key, data.days);
         setResult({ key, days: data.days, error: null });
       })
       .catch((err: Error) => {
-        if (err.name !== "AbortError") setResult({ key, days: [], error: "Não foi possível carregar as tarifas." });
+        if (err.name !== "AbortError") setResult({ key, days: [], error: "Não foi possível carregar os preços." });
       });
     return () => ctrl.abort();
   }, [key, from, to, guests, enabled]);

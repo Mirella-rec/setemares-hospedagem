@@ -7,7 +7,6 @@ import { createAdminClient } from "./supabase/admin";
 export type CatalogAccommodation = Accommodation & {
   description: string | null;
   beds: string | null;
-  areaM2: number | null;
   highlight: string | null;
   badge: string | null;
   photos: string[];
@@ -46,7 +45,7 @@ export async function getCatalog(): Promise<Catalog> {
   const [types, rooms, seasons, settings, coupons, packages] = await Promise.all([
     db
       .from("room_types")
-      .select("id, slug, name, description, capacity, base_price, beds, area_m2, highlight, badge, photos")
+      .select("id, slug, name, description, capacity, base_price, beds, highlight, badge, photos")
       .eq("active", true)
       .order("sort_order")
       .order("base_price"),
@@ -72,7 +71,6 @@ export async function getCatalog(): Promise<Catalog> {
       baseRate: Number(t.base_price),
       description: t.description,
       beds: t.beds,
-      areaM2: t.area_m2,
       highlight: t.highlight,
       badge: t.badge,
       photos: t.photos,
@@ -93,9 +91,6 @@ export async function getCatalog(): Promise<Catalog> {
       settings: {
         weekendDays: s.weekend_days,
         weekendMultiplier: Number(s.weekend_multiplier),
-        pixDiscount: Number(s.pix_discount),
-        depositRate: Number(s.deposit_rate),
-        freeCancelDays: s.free_cancel_days,
         holdHours: s.hold_hours,
         maxGuests: s.max_guests,
       },
