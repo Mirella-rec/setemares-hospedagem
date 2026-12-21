@@ -11,6 +11,7 @@ import { formatBRL, formatDate, nightsBetween } from "@/lib/format";
 import type { ReservationStatus } from "@/lib/reservations";
 import { cn } from "@/lib/utils";
 import { updateReservationStatus } from "./actions";
+import { DeleteReservation } from "./delete-reservation";
 
 export type ReservationRow = {
   id: string;
@@ -66,6 +67,8 @@ export function ReservationsList({ rows }: { rows: ReservationRow[] }) {
             <div className="flex items-center gap-2 pr-3">
               {r.status === "pending" ? (
                 <QuickActions row={r} onOpen={openRow} />
+              ) : r.status === "rejected" ? (
+                <RowDelete row={r} />
               ) : (
                 <ChevronRight className="size-4 text-muted-foreground" aria-hidden />
               )}
@@ -117,6 +120,8 @@ export function ReservationsList({ rows }: { rows: ReservationRow[] }) {
                   <div className="flex items-center justify-end gap-2">
                     {r.status === "pending" ? (
                       <QuickActions row={r} onOpen={openRow} />
+                    ) : r.status === "rejected" ? (
+                      <RowDelete row={r} />
                     ) : (
                       <ChevronRight className="size-4 text-muted-foreground" aria-hidden />
                     )}
@@ -134,6 +139,18 @@ export function ReservationsList({ rows }: { rows: ReservationRow[] }) {
         {selected && <ApprovalContent row={selected} onDone={() => setOpen(false)} />}
       </Dialog>
     </>
+  );
+}
+
+/**
+ * Excluir pedido recusado. O wrapper barra a propagação: eventos do modal (que fica
+ * num portal) ainda sobem pela árvore do React e abririam os detalhes da linha.
+ */
+function RowDelete({ row }: { row: ReservationRow }) {
+  return (
+    <span className="contents" onClick={(e) => e.stopPropagation()}>
+      <DeleteReservation id={row.id} guestName={row.guestName} code={row.code} icon />
+    </span>
   );
 }
 

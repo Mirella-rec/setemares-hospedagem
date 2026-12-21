@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/page-header";
 import { ReservationStatusBadge } from "@/components/reservation-status-badge";
 import { formatBRL, formatDate, formatDateTime, nightsBetween } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
+import { DeleteReservation } from "../delete-reservation";
 import { StatusActions } from "../status-actions";
 
 export const metadata: Metadata = { title: "Reserva" };
@@ -33,8 +34,11 @@ export default async function ReservaPage({ params, searchParams }: PageProps<"/
           {erro}
         </p>
       )}
-      <div className="mb-6">
+      <div className="mb-6 flex flex-wrap gap-2">
         <StatusActions id={r.id} status={r.status} />
+        {r.status === "rejected" && (
+          <DeleteReservation id={r.id} guestName={r.guests?.full_name ?? "Hóspede"} code={r.code} returnTo="detail" />
+        )}
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
