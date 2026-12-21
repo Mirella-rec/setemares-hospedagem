@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { Pencil } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { PageHeader } from "@/components/page-header";
@@ -52,7 +52,9 @@ export default async function AdminQuartosPage() {
               <Badge variant={room.status === "available" ? "secondary" : "outline"}>
                 {roomStatusLabel[room.status]}
               </Badge>
-              <ChevronRight className="size-4 text-muted-foreground" aria-hidden />
+              <span className="inline-flex items-center gap-1 text-sm font-medium text-primary">
+                <Pencil className="size-3.5" aria-hidden /> Editar
+              </span>
             </Link>
           </li>
         ))}
@@ -66,6 +68,7 @@ export default async function AdminQuartosPage() {
               <TableHead className="text-right">Capacidade</TableHead>
               <TableHead className="text-right">Diária</TableHead>
               <TableHead>Status</TableHead>
+              <TableHead className="text-right">Ações</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -85,6 +88,16 @@ export default async function AdminQuartosPage() {
                   <Badge variant={room.status === "available" ? "secondary" : "outline"}>
                     {roomStatusLabel[room.status]}
                   </Badge>
+                </TableCell>
+                <TableCell className="text-right">
+                  {/* relative z-10: fica acima do link que cobre a linha */}
+                  <Link
+                    href={`/admin/quartos/${room.id}`}
+                    className={buttonVariants({ variant: "outline", size: "sm", className: "relative z-10" })}
+                    aria-label={`Editar ${room.room_types?.name ?? room.number}`}
+                  >
+                    <Pencil /> Editar
+                  </Link>
                 </TableCell>
               </TableRow>
             ))}
