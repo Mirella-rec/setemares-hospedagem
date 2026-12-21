@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { AddButton } from "@/components/add-button";
 import { PageHeader } from "@/components/page-header";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { createClient } from "@/lib/supabase/server";
@@ -30,9 +30,7 @@ export default async function AdminHospedesPage({ searchParams }: PageProps<"/ad
       <PageHeader
         title="Hóspedes"
         actions={
-          <Link href="/admin/hospedes/novo" className={buttonVariants()}>
-            Novo hóspede
-          </Link>
+          <AddButton href="/admin/hospedes/novo">Novo hóspede</AddButton>
         }
       />
       <form className="mb-4 max-w-sm">

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
+import { AddButton } from "@/components/add-button";
 import { PageHeader } from "@/components/page-header";
 import { reservationStatusLabel } from "@/lib/format";
 import type { ReservationStatus } from "@/lib/reservations";
@@ -42,9 +42,7 @@ export default async function AdminReservasPage({ searchParams }: PageProps<"/ad
       <PageHeader
         title="Reservas"
         actions={
-          <Link href="/admin/reservas/nova" className={buttonVariants()}>
-            Nova reserva
-          </Link>
+          <AddButton href="/admin/reservas/nova">Nova reserva</AddButton>
         }
       />
       <nav className="mb-4 flex flex-wrap gap-1 text-sm">
