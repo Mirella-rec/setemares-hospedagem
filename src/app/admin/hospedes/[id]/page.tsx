@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
+import { AddButton } from "@/components/add-button";
 import { PageHeader } from "@/components/page-header";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatBRL, formatDate, reservationStatusLabel } from "@/lib/format";
@@ -30,9 +30,7 @@ export default async function HospedePage({ params }: PageProps<"/admin/hospedes
         title={guest.full_name}
         description={guest.profile_id ? "Possui conta no site" : "Cadastrado pela recepção"}
         actions={
-          <Link href={`/admin/reservas/nova?hospede=${guest.id}`} className={buttonVariants()}>
-            Nova reserva
-          </Link>
+          <AddButton href={`/admin/reservas/nova?hospede=${guest.id}`}>Nova reserva</AddButton>
         }
       />
       <div className="grid gap-10 xl:grid-cols-2">

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Pencil } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
+import { AddButton } from "@/components/add-button";
 import { PageHeader } from "@/components/page-header";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatBRL, roomStatusLabel } from "@/lib/format";
@@ -28,9 +29,7 @@ export default async function AdminQuartosPage() {
       <PageHeader
         title="Quartos"
         actions={
-          <Link href="/admin/quartos/novo" className={buttonVariants()}>
-            Novo quarto
-          </Link>
+          <AddButton href="/admin/quartos/novo">Novo quarto</AddButton>
         }
       />
       {error && <p className="text-destructive">{error.message}</p>}
