@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Novo quarto" };
 export default function NovoQuartoPage() {
   return (
     <>
-      <PageHeader title="Novo quarto" />
+      <PageHeader title="Novo quarto" backHref="/admin/quartos" backLabel="Voltar para os quartos" />
       <RoomForm />
     </>
   );
