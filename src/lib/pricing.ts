@@ -30,9 +30,6 @@ export type Season = {
 export type PricingSettings = {
   weekendDays: number[]; // 0=dom ... 6=sáb
   weekendMultiplier: number;
-  pixDiscount: number; // 0.08 = 8%
-  depositRate: number; // 0.30 = 30%
-  freeCancelDays: number;
   holdHours: number;
   maxGuests: number;
 };
@@ -202,14 +199,8 @@ export type Quote = {
   perNight: { date: DateISO; price: number; season: string | null }[];
   subtotal: number;
   discount: number;
-  /** Tarifa Flexível: total com cupom. */
-  flex: number;
-  /** Pix Antecipado: total Flexível com desconto Pix, em reais inteiros. */
-  pix: number;
-  pixSavings: number;
-  /** Sinal da Flexível e restante no check-in. */
-  deposit: number;
-  balance: number;
+  /** Total da estadia (com cupom). Pagamento e condições são combinados pelo WhatsApp. */
+  total: number;
   minNights: number;
   minNightsOk: boolean;
   coupon: CouponResult | null;
@@ -261,20 +252,13 @@ export function quote(
       : null;
   const discount = coupon?.applied ? Math.min(coupon.discount, subtotal) : 0;
 
-  const flex = subtotal - discount;
-  const pix = roundReais(flex * (1 - ctx.settings.pixDiscount));
-  const deposit = roundReais(flex * ctx.settings.depositRate);
 
   return {
     nights: nightsList.length,
     perNight,
     subtotal,
     discount,
-    flex,
-    pix,
-    pixSavings: flex - pix,
-    deposit,
-    balance: flex - deposit,
+    total: subtotal - discount,
     minNights,
     minNightsOk,
     coupon,

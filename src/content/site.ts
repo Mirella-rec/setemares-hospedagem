@@ -33,7 +33,7 @@ export const site = {
     titleLine1: "Temporada de praia",
     titleLine2: "do jeito que você gosta",
     subtitle:
-      "Suítes aconchegantes na Praia da Enseada, a cerca de 5 minutos a pé do mar. Ar-condicionado, Wi-Fi e aquele clima de casa de praia.",
+      "Suítes aconchegantes na Praia da Enseada, a cerca de 3 minutos a pé do mar, com ar-condicionado e Wi-Fi.",
     // Fotos de public/img/acomodacoes (geradas por scripts/import-photos.py). Sem foto, usa o degradê.
     slides: [
       { src: "/img/praia/enseada-1.webp", alt: "Vista aérea da Praia da Enseada, no Guarujá", placeholder: g.sky },
@@ -55,7 +55,7 @@ export const site = {
     eyebrow: "A pousada",
     title: "Um cantinho de praia para chamar de seu",
     text: [
-      "As Suítes Sete Mares ficam na Praia da Enseada, no Guarujá, a cerca de 5 minutos a pé do mar. São suítes de temporada simples, limpas e aconchegantes, para quem quer aproveitar o mar e descansar sem complicação.",
+      "As Suítes Sete Mares ficam na Praia da Enseada, no Guarujá, a cerca de 3 minutos a pé do mar. São suítes de temporada simples, limpas e aconchegantes, para quem quer aproveitar o mar e descansar sem complicação.",
       "[Conte quem recebe os hóspedes e um pouco da história da pousada — as avaliações elogiam muito o atendimento atencioso e as dicas para conhecer a região.]",
     ],
     highlights: [
@@ -71,7 +71,7 @@ export const site = {
     eyebrow: "Estrutura",
     title: "Tudo pensado para os dias de praia",
     items: [
-      { title: "Pertinho do mar", text: "A Praia da Enseada fica a cerca de 5 minutos de caminhada.", placeholder: g.sky, photo: "/img/praia/enseada-2.webp", photoAlt: "Espreguiçadeiras na areia da Praia da Enseada" },
+      { title: "Pertinho do mar", text: "A Praia da Enseada fica a cerca de 3 minutos de caminhada.", placeholder: g.sky, photo: "/img/praia/enseada-2.webp", photoAlt: "Espreguiçadeiras na areia da Praia da Enseada" },
       { title: "Chuveiro externo", text: "Para tirar a areia antes de entrar na suíte.", placeholder: g.sunset, photo: null, photoAlt: "" },
       { title: "Varanda com jardim", text: "Bancos, plantas e sombra para relaxar no fim de tarde.", placeholder: g.sea, photo: null, photoAlt: "" },
     ],
@@ -90,8 +90,6 @@ export const site = {
     perks: [
       "Sem taxas de plataforma",
       "Atendimento direto pelo WhatsApp",
-      "Cancelamento grátis na Tarifa Flexível",
-      "8% de desconto pagando com Pix Antecipado",
     ],
   },
 
@@ -170,7 +168,7 @@ export const site = {
   location: {
     eyebrow: "Localização",
     title: "Praia da Enseada, Guarujá",
-    text: "Estamos na Av. Santa Maria, na Praia da Enseada, a cerca de 5 minutos a pé do mar, com restaurantes, mercados e farmácias por perto.",
+    text: "Estamos na Av. Santa Maria, na Praia da Enseada, a cerca de 3 minutos a pé do mar, com restaurantes, mercados e farmácias por perto.",
     distances: [
       { label: "Praia da Enseada", value: "~5 min a pé" },
       { label: "Estacionamento", value: "Só para motos" },
@@ -187,11 +185,11 @@ export const site = {
     },
     {
       q: "Como funciona a reserva pelo site?",
-      a: "Você escolhe as datas, a acomodação e a tarifa, preenche seus dados e envia o pedido pelo WhatsApp. Seguramos as datas enquanto analisamos o pedido e combinamos o pagamento via Pix. A reserva só está confirmada depois da nossa aprovação.",
+      a: "Você escolhe as datas e a acomodação, preenche seus dados e envia o pedido pelo WhatsApp. Seguramos as datas enquanto analisamos o pedido e, pela conversa, combinamos o pagamento. A reserva só está confirmada depois da nossa aprovação.",
     },
     {
-      q: "Qual a diferença entre a Tarifa Flexível e o Pix Antecipado?",
-      a: "Na Tarifa Flexível você paga um sinal de 30% via Pix e o restante no check-in, com cancelamento grátis até 15 dias antes. No Pix Antecipado o pagamento é integral via Pix, com 8% de desconto, e não é reembolsável.",
+      q: "Como é feito o pagamento?",
+      a: "Depois do pedido, combinamos o pagamento e as condições pelo WhatsApp. Na maioria das vezes o pagamento é feito via Pix.",
     },
     {
       q: "Posso levar meu pet?",
@@ -205,7 +203,7 @@ export const site = {
 
   /** Rodapé */
   footer: {
-    tagline: "Suítes de temporada a cerca de 5 minutos da Praia da Enseada, no Guarujá – SP.",
+    tagline: "Suítes de temporada a cerca de 3 minutos da Praia da Enseada, no Guarujá – SP.",
     hours: ["Check-in: a partir das 14h", "Check-out: até as 11h", "Atendimento pelo WhatsApp"],
   },
 } as const;

@@ -21,7 +21,7 @@ export function packagePrice(pkg: CatalogPackage, catalog: Catalog): PackagePric
     const totals = catalog.accommodations
       .map((acc) => quote(acc, pkg.checkIn!, pkg.checkOut!, guests, pkg.couponCode, catalog.ctx))
       .filter((q) => q.errors.length === 0)
-      .map((q) => q.flex);
+      .map((q) => q.total);
     return totals.length ? { value: Math.min(...totals), unit: "total" } : null;
   }
 

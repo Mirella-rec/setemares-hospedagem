@@ -37,12 +37,10 @@ export const bookingRequestSchema = z
   .object({
     ...stayFields,
     roomType: z.string().trim().min(1).max(60),
-    rate: z.enum(["flex", "pix"]),
     name: z.string().trim().min(3, { error: "Informe seu nome completo" }).max(120),
     whatsapp,
     arrival: z.enum(ARRIVAL_WINDOWS).optional(),
     notes: z.string().trim().max(500).optional(),
-    acceptPolicy: z.literal(true, { error: "É preciso aceitar a política de cancelamento" }),
     /** Honeypot: deve chegar vazio. */
     website: z.string().max(0).optional(),
   })

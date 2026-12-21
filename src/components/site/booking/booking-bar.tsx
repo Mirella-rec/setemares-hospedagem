@@ -18,7 +18,7 @@ export function BookingBar({ className }: { className?: string }) {
   const summary =
     checkIn && checkOut
       ? `${plural(nightsBetween(checkIn, checkOut), "noite", "noites")} · ${brDate(checkIn)} a ${brDate(checkOut)} · ${guestsLabel(adults, children)}`
-      : "Selecione as datas para ver as tarifas e a disponibilidade";
+      : "Selecione as datas para ver os preços e a disponibilidade";
 
   return (
     <section id="busca" aria-label="Buscar disponibilidade" className={cn("overflow-hidden rounded-2xl bg-white text-ink shadow-[0_10px_40px_rgba(12,53,83,0.14)]", className)}>

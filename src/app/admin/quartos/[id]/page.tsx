@@ -9,16 +9,13 @@ export const metadata: Metadata = { title: "Editar quarto" };
 export default async function EditarQuartoPage({ params }: PageProps<"/admin/quartos/[id]">) {
   const { id } = await params;
   const supabase = await createClient();
-  const [{ data: room }, { data: roomTypes }] = await Promise.all([
-    supabase.from("rooms").select("*").eq("id", id).maybeSingle(),
-    supabase.from("room_types").select("id, name").order("name"),
-  ]);
+  const { data: room } = await supabase.from("rooms").select("*, room_types(*)").eq("id", id).maybeSingle();
   if (!room) notFound();
 
   return (
     <>
-      <PageHeader title={`Quarto ${room.number}`} />
-      <RoomForm room={room} roomTypes={roomTypes ?? []} />
+      <PageHeader title={room.room_types?.name ?? room.number} />
+      <RoomForm room={room} />
     </>
   );
 }

@@ -14,9 +14,6 @@ const ctx: PricingContext = {
   settings: {
     weekendDays: [5, 6],
     weekendMultiplier: 1.15,
-    pixDiscount: 0.08,
-    depositRate: 0.3,
-    freeCancelDays: 15,
     holdHours: 2,
     maxGuests: 4,
   },

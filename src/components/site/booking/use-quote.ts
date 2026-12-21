@@ -26,13 +26,13 @@ export function useQuote(params: Params | null) {
     })
       .then(async (res) => {
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error ?? "Não foi possível carregar as tarifas.");
+        if (!res.ok) throw new Error(data.error ?? "Não foi possível carregar os preços.");
         setResult({ key, data, error: null });
         setLast(data);
       })
       .catch((err: Error) => {
         if (err.name !== "AbortError") {
-          setResult({ key, data: null, error: err.message || "Não foi possível carregar as tarifas." });
+          setResult({ key, data: null, error: err.message || "Não foi possível carregar os preços." });
         }
       });
     return () => ctrl.abort();

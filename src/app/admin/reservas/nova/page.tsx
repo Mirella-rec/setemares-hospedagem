@@ -59,7 +59,7 @@ export default async function NovaReservaPage({ searchParams }: PageProps<"/admi
             <NativeSelectOption value="" disabled>Selecione…</NativeSelectOption>
             {rooms?.map((r) => (
               <NativeSelectOption key={r.id} value={r.id}>
-                {r.number} · {r.room_types?.name} — até {r.room_types?.capacity} pessoas,{" "}
+                {r.room_types?.name ?? r.number} — até {r.room_types?.capacity} pessoas,{" "}
                 {r.room_types && formatBRL(r.room_types.base_price)}/noite
               </NativeSelectOption>
             ))}

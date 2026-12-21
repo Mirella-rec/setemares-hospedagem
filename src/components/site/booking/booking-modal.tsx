@@ -18,7 +18,6 @@ import { clearAvailabilityCache } from "./use-availability";
 import { useQuote } from "./use-quote";
 import { Logo } from "../logo";
 
-type Rate = "flex" | "pix";
 type Step = 1 | 2 | 3;
 
 const STEPS = ["Acomodação", "Seus dados", "WhatsApp"] as const;
@@ -46,7 +45,7 @@ function ModalContent() {
   const { state, open } = useBooking();
   const { notify } = useToast();
   const [step, setStep] = useState<Step>(1);
-  const [selection, setSelection] = useState<{ slug: string; rate: Rate } | null>(null);
+  const [selection, setSelection] = useState<{ slug: string } | null>(null);
   const [result, setResult] = useState<BookingResponse | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -115,17 +114,15 @@ function ModalContent() {
             loading={loading}
             error={error}
             onRetry={refresh}
-            onSelect={(slug, rate) => {
-              setSelection({ slug, rate });
+            onSelect={(slug) => {
+              setSelection({ slug });
               setStep(2);
             }}
           />
         )}
-        {step === 2 && option && selection && data && (
+        {step === 2 && option && (
           <StepDetails
             option={option}
-            rate={selection.rate}
-            quote={data}
             onBack={() => setStep(1)}
             onSoldOut={() => {
               notify({ tone: "error", title: "Datas indisponíveis", body: "Essas datas acabaram de ser reservadas. Escolha outra opção." });
@@ -156,7 +153,7 @@ function Summary({ label, value }: { label: string; value: string }) {
 }
 
 // -----------------------------------------------------------------------------
-// Etapa 1 — Acomodação e tarifa
+// Etapa 1 — Acomodação
 // -----------------------------------------------------------------------------
 
 function StepRooms({
@@ -170,7 +167,7 @@ function StepRooms({
   loading: boolean;
   error: string | null;
   onRetry: () => void;
-  onSelect: (slug: string, rate: Rate) => void;
+  onSelect: (slug: string) => void;
 }) {
   if (error) {
     return (
@@ -188,7 +185,7 @@ function StepRooms({
         {[0, 1, 2].map((i) => (
           <div key={i} className="h-52 animate-pulse rounded-2xl border border-line bg-white" />
         ))}
-        <span className="sr-only">Carregando tarifas…</span>
+        <span className="sr-only">Carregando acomodações…</span>
       </div>
     );
   }
@@ -196,9 +193,9 @@ function StepRooms({
   const sorted = [...data.options].sort((a, b) => Number(b.available) - Number(a.available));
   return (
     <div className="grid gap-4">
-      <h2 className="font-serif text-[28px] leading-tight">Escolha a acomodação e a tarifa</h2>
+      <h2 className="font-serif text-[28px] leading-tight">Escolha a acomodação</h2>
       {sorted.map((o) => (
-        <RoomCard key={o.slug} option={o} settings={data.settings} onSelect={onSelect} />
+        <RoomCard key={o.slug} option={o} onSelect={onSelect} />
       ))}
     </div>
   );
@@ -206,21 +203,17 @@ function StepRooms({
 
 function RoomCard({
   option: o,
-  settings,
   onSelect,
 }: {
   option: QuoteOption;
-  settings: QuoteResponse["settings"];
-  onSelect: (slug: string, rate: Rate) => void;
+  onSelect: (slug: string) => void;
 }) {
   const q = o.quote;
   const chips = [
     `até ${o.capacity} ${o.capacity === 1 ? "pessoa" : "pessoas"}`,
     o.beds,
-    o.areaM2 ? `${o.areaM2} m²` : null,
     o.highlight,
   ].filter(Boolean) as string[];
-  const pct = Math.round(settings.pixDiscount * 100);
 
   return (
     <article className={cn("grid overflow-hidden rounded-2xl border border-line bg-white shadow-card tab:grid-cols-[240px_1fr]", !o.available && "opacity-60")}>
@@ -253,83 +246,25 @@ function RoomCard({
         {!o.available ? (
           <p className="mt-4 border-t border-line pt-4 text-sm font-medium text-err">{o.reason}</p>
         ) : (
-          <div className="mt-4 divide-y divide-line border-t border-line">
-            <Plan
-              title="Tarifa Flexível"
-              lines={[
-                <span key="c" className="text-ok">✓ Cancelamento grátis até {settings.freeCancelDays} dias antes</span>,
-                `Sinal de ${Math.round(settings.depositRate * 100)}% via Pix, restante no check-in`,
-              ]}
-              total={q.flex}
-              perNight={`${plural(q.nights, "noite", "noites")} · ${formatReais(Math.round(q.flex / q.nights))}/noite`}
-              onSelect={() => onSelect(o.slug, "flex")}
-              tone="ink"
-              label={`Selecionar ${o.name}, tarifa flexível, ${formatReais(q.flex)}`}
-            />
-            <Plan
-              title={
-                <>
-                  Pix Antecipado <span className="text-coral">−{pct}%</span>
-                </>
-              }
-              lines={["Pagamento integral via Pix · não reembolsável"]}
-              strike={q.flex}
-              total={q.pix}
-              perNight={`${plural(q.nights, "noite", "noites")} · ${formatReais(Math.round(q.pix / q.nights))}/noite`}
-              onSelect={() => onSelect(o.slug, "pix")}
-              tone="sun"
-              label={`Selecionar ${o.name}, Pix antecipado, ${formatReais(q.pix)}`}
-            />
+          <div className="mt-4 grid gap-3 border-t border-line pt-4 tab:grid-cols-[1fr_auto] tab:items-center tab:gap-6">
+            <div>
+              <p className="font-serif text-[30px] leading-none">{formatReais(q.total)}</p>
+              <p className="mt-1 text-[12px] text-mut">
+                {plural(q.nights, "noite", "noites")} · {formatReais(Math.round(q.total / q.nights))}/noite
+              </p>
+            </div>
+            <button
+              type="button"
+              aria-label={`Selecionar ${o.name}, ${formatReais(q.total)}`}
+              onClick={() => onSelect(o.slug)}
+              className="btn-site bg-ink text-white hover:bg-ink2"
+            >
+              Selecionar
+            </button>
           </div>
         )}
       </div>
     </article>
-  );
-}
-
-function Plan({
-  title,
-  lines,
-  strike,
-  total,
-  perNight,
-  onSelect,
-  tone,
-  label,
-}: {
-  title: React.ReactNode;
-  lines: React.ReactNode[];
-  strike?: number;
-  total: number;
-  perNight: string;
-  onSelect: () => void;
-  tone: "ink" | "sun";
-  label: string;
-}) {
-  return (
-    <div className="grid gap-3 py-4 tab:grid-cols-[1fr_auto_auto] tab:items-center tab:gap-6">
-      <div className="text-sm">
-        <p className="text-[15px] font-medium">{title}</p>
-        {lines.map((l, i) => (
-          <p key={i} className="mt-0.5 text-mut">
-            {l}
-          </p>
-        ))}
-      </div>
-      <div className="tab:text-right">
-        {strike !== undefined && <p className="text-sm text-mut line-through">{formatReais(strike)}</p>}
-        <p className="font-serif text-[30px] leading-none">{formatReais(total)}</p>
-        <p className="mt-1 text-[12px] text-mut">{perNight}</p>
-      </div>
-      <button
-        type="button"
-        aria-label={label}
-        onClick={onSelect}
-        className={cn("btn-site", tone === "ink" ? "bg-ink text-white hover:bg-ink2" : "bg-sun text-ink hover:brightness-95")}
-      >
-        Selecionar
-      </button>
-    </div>
   );
 }
 
@@ -350,15 +285,11 @@ const inputClass =
 
 function StepDetails({
   option,
-  rate,
-  quote,
   onBack,
   onSoldOut,
   onDone,
 }: {
   option: QuoteOption;
-  rate: Rate;
-  quote: QuoteResponse;
   onBack: () => void;
   onSoldOut: () => void;
   onDone: (r: BookingResponse) => void;
@@ -371,12 +302,6 @@ function StepDetails({
   const [submitting, setSubmitting] = useState(false);
 
   const q = option.quote;
-  const total = rate === "pix" ? q.pix : q.flex;
-  const settings = quote.settings;
-  const policy =
-    rate === "pix"
-      ? "Pix Antecipado: pagamento integral via Pix, não reembolsável."
-      : `Tarifa Flexível: cancelamento grátis até ${settings.freeCancelDays} dias antes do check-in. Sinal de ${Math.round(settings.depositRate * 100)}% via Pix; restante no check-in.`;
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -394,12 +319,10 @@ function StepDetails({
           adults: state.adults,
           children: state.children,
           roomType: option.slug,
-          rate,
           name: form.get("name"),
           whatsapp: phone,
           arrival: form.get("arrival") || undefined,
           notes: form.get("notes") || undefined,
-          acceptPolicy: form.get("accept") === "on",
           website: form.get("website") || undefined,
         }),
       });
@@ -464,15 +387,6 @@ function StepDetails({
           <input id="website" name="website" tabIndex={-1} autoComplete="off" />
         </div>
 
-        <label className="flex items-start gap-3 text-sm">
-          <input type="checkbox" name="accept" required className="mt-0.5 size-4 accent-ink" aria-invalid={!!errors.acceptPolicy} />
-          <span>
-            Li e aceito a política de cancelamento da tarifa escolhida.
-            <span className="mt-0.5 block text-mut">{policy}</span>
-            {errors.acceptPolicy && <span className="mt-1 block text-err">{errors.acceptPolicy}</span>}
-          </span>
-        </label>
-
         {formError && (
           <p role="alert" className="border-l-4 border-err bg-err/5 px-3 py-2 text-sm text-err">
             {formError}
@@ -493,24 +407,15 @@ function StepDetails({
         <div>
           <p className="eyebrow text-mut">Sua escolha</p>
           <p className="mt-1 font-serif text-2xl leading-tight">{option.name}</p>
-          <p className="text-sm text-mut">{rate === "pix" ? "Pix Antecipado" : "Tarifa Flexível"}</p>
         </div>
 
         <dl className="grid grid-cols-[1fr_auto] gap-y-1.5 border-t border-line pt-4 text-sm">
           <dt className="text-mut">{plural(q.nights, "noite", "noites")}</dt>
           <dd className="text-right">{formatReais(q.subtotal)}</dd>
-          {rate === "pix" && (
-            <>
-              <dt className="text-mut">Pix Antecipado</dt>
-              <dd className="text-right text-ok">−{formatReais(q.pixSavings)}</dd>
-            </>
-          )}
           <dt className="mt-2 border-t border-line pt-2 font-medium">Total</dt>
-          <dd className="mt-2 border-t border-line pt-2 text-right font-serif text-2xl leading-none">{formatReais(total)}</dd>
+          <dd className="mt-2 border-t border-line pt-2 text-right font-serif text-2xl leading-none">{formatReais(q.total)}</dd>
           <dd className="col-span-2 mt-1 text-[13px] text-mut">
-            {rate === "pix"
-              ? `Pagamento integral via Pix (${formatReais(q.pix)})`
-              : `Sinal de ${formatReais(q.deposit)} via Pix + ${formatReais(q.balance)} no check-in`}
+            Pagamento e condições combinados pelo WhatsApp após a aprovação. A maioria dos hóspedes paga via Pix.
           </dd>
         </dl>
         <p className="text-[12px] leading-snug text-mut">

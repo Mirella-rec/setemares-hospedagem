@@ -195,7 +195,7 @@ function CalendarBody() {
             disabled={!state.checkIn || !state.checkOut}
             onClick={() => open("modal", state.origin)}
           >
-            Ver tarifas
+            Ver preços
           </button>
         </div>
       </div>
