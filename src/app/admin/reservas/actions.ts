@@ -90,3 +90,33 @@ export async function updateReservationStatus(
   }
   refresh();
 }
+
+/**
+ * Exclui de vez um pedido recusado (não há como desfazer).
+ * Só pedidos recusados podem ser excluídos; a RLS permite exclusão apenas a administradores.
+ */
+export async function deleteRejectedReservation(
+  id: string,
+  returnTo: "list" | "detail" = "list",
+): Promise<{ error: string } | undefined> {
+  const user = await requireStaff();
+  if (user.role !== "admin") {
+    return { error: "Somente administradores podem excluir reservas." };
+  }
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("reservations")
+    .delete()
+    .eq("id", id)
+    .eq("status", "rejected")
+    .select("id");
+
+  if (error) return { error: dbErrorMessage(error) };
+  if (!data?.length) {
+    return { error: "Não foi possível excluir: o pedido não existe mais ou não está recusado. Atualize a página." };
+  }
+
+  if (returnTo === "detail") redirect("/admin/reservas");
+  refresh();
+}
