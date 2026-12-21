@@ -14,7 +14,7 @@ export default async function EditarQuartoPage({ params }: PageProps<"/admin/qua
 
   return (
     <>
-      <PageHeader title={room.room_types?.name ?? room.number} />
+      <PageHeader title={room.room_types?.name ?? room.number} backHref="/admin/quartos" backLabel="Voltar para os quartos" />
       <RoomForm room={room} />
     </>
   );

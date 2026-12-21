@@ -9,10 +9,10 @@ import { saveRoom } from "./actions";
 
 export type RoomWithDetails = Tables<"rooms"> & { room_types: Tables<"room_types"> | null };
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, children }: { title?: string; children: React.ReactNode }) {
   return (
     <fieldset className="grid gap-4">
-      <legend className="mb-1 text-sm font-medium text-muted-foreground">{title}</legend>
+      {title && <legend className="mb-1 text-sm font-medium text-muted-foreground">{title}</legend>}
       {children}
     </fieldset>
   );
@@ -22,7 +22,7 @@ export function RoomForm({ room }: { room?: RoomWithDetails }) {
   const t = room?.room_types;
   return (
     <ActionForm action={saveRoom.bind(null, room?.id ?? null)} className="max-w-xl">
-      <Section title="No site">
+      <Section>
         <Field name="name" label="Nome">
           <Input id="name" name="name" placeholder="Suíte 4" defaultValue={t?.name ?? room?.number} required />
         </Field>
